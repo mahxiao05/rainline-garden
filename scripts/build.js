@@ -362,7 +362,11 @@ const bodyOf = h => { const m = h.indexOf("<main"), e = h.lastIndexOf("</main>")
   .replace(/<figure class="photo-banner">[\s\S]*?<\/figure>\n?/g, "").replace(/ has-photo/g, "")
   .replace(/Town or ZIP/g, "ZIP code or town").replace(/<script>[\s\S]*?<\/script>/g, "").replace(/<details class="fold"[^>]*>|<\/details>|<\/?summary>/g, "").replace(/<h2>([^<]*)<\/h2>/g, "<h2 id>$1</h2>").replace(/<h2 id="[^"]*">/g, "<h2 id>").replace(/\n{2,}/g, "\n"); };
 // Glossary links are ignored too: adding them doesn't change what a page says.
-const sameBut = (a, b) => unGlossary(bodyOf(a)).replace(DATE_RE, "D") === unGlossary(bodyOf(b)).replace(DATE_RE, "D");
+// Only the words count: markup-only changes (new CSS classes, wrappers, attributes, image sizes) don't change what a
+// page says, so they keep the page's "Updated" date and sitemap lastmod. Google sees a date change only when the
+// text really changed (Dec 2026: every deploy was re-dating nearly every page).
+const wordsOf = h => unGlossary(bodyOf(h)).replace(/<[^>]*>/g, " ").replace(/&nbsp;|\s+/g, " ").replace(DATE_RE, "D").trim();
+const sameBut = (a, b) => wordsOf(a) === wordsOf(b);
 // Pages built before dates went month-and-year printed full dates; read them as the new format so they keep their date.
 const toMonthYear = s => s.replace(/(Updated|Last updated) (\d{4}-\d\d-\d\d)\./g, (m, w, d) => `${w} ${w === "Updated" ? stamp(d) : monthYear(d)}.`)
   .replace(/(<time datetime="(\d{4}-\d\d-\d\d)">)[A-Z][a-z]+ \d{1,2}, \d{4}</g, (m, t, d) => t + monthYear(d) + "<");
