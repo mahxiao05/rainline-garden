@@ -1478,8 +1478,8 @@ ${ad("crop-mid")}
 <ol class="steps pair-steps">${p.steps.map(t => `<li>${t}</li>`).join("")}</ol>
 <h2 id="prune">Pruning, and why it differs</h2>
 <p>${esc(p.prune.lede)}</p>
-<div class="prune-pair">${[[p.prune.a, stemBush(4, 8, false, "A bush with four new stems and eight older ones. The berries are on the older stems.")], [p.prune.b, stemBush(6, 6, true, "A bush with six new shoots and six older stems. The berries are on the new shoots.")]].map(([[h, t], svg]) => `<section class="prune-card">${svg}<h3>${esc(h)}</h3><p>${esc(t)}</p></section>`).join("")}</div>
-<p class="prune-key"><span class="pk pk-young">Last year's shoots</span><span class="pk pk-old">2 and 3 years old</span><span class="pk pk-fruit">Where most fruit grows</span></p>
+<div class="prune-pair">${[[p.prune.a, stemBush(4, 8, false, "A bush with four one-year-old stems and eight older ones. The berries are on the older stems.")], [p.prune.b, stemBush(6, 6, true, "A bush with six one-year-old stems and six two-year-old stems. The berries are on the one-year-old stems.")]].map(([[h, t], svg]) => `<section class="prune-card">${svg}<h3>${esc(h)}</h3><p>${esc(t)}</p></section>`).join("")}</div>
+<p class="prune-key"><span class="pk pk-young">1 year old</span><span class="pk pk-old">2 or 3 years old</span><span class="pk pk-fruit">Where most fruit grows</span></p>
 ${phoneFold("regions", "In your part of the Northwest", `<div class="sci-cards region-cards">${regions.map(([k, h, where]) => `<section class="sci-card region-card region-${k}" data-k="${k}">${miniMap(k)}<h3>${h}</h3><p class="region-where">${where}</p><p>${esc(p.regions[k])}</p></section>`).join("\n")}</div>
 ${regionShared()}`)}
 <h2 id="varieties">Varieties worth buying</h2>
