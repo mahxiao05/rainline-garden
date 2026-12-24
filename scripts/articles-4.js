@@ -280,7 +280,6 @@ ${fig(1)}
     description: "Green caterpillars chew holes, gray aphids cluster under leaves. Row cover, hand-picking and other low-spray ways to protect kale and broccoli.",
     crops: ["kale", "broccoli", "cabbage", "brussels-sprouts", "collards", "cauliflower"],
     published: "2026-10-23",
-    gardenPhoto: "janelle-red-cabbage-bed",
     quick: () => [
       ["Best defense", "Row cover from planting day, sealed at the edges. Cabbage-family crops don't need bees, so it can stay on."],
       ["Worms", "Check leaf undersides once or twice a week and pick off caterpillars and eggs. Bt if needed."],

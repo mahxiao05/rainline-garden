@@ -192,7 +192,8 @@ const CONTRIBUTORS = {
     bio: "Janelle Burklund is a Portland local and an Oregonian who gardens as a hobby and grows her own food. She shares photos from her garden so you can see these plants growing in a Northwest yard." }
 };
 // Contributor photos from their own gardens, used with permission: assets/img/results/{img}-480/-800 (.jpg + .webp, 4:3).
-// by: a CONTRIBUTORS id. crops: plant pages that show it; home: shown on the home page.
+// by: a CONTRIBUTORS id. crops: plant pages that show it; home: shown on the home page. With neither, it shows only in
+// the contributor's own gallery on the About page.
 const GARDEN_PHOTOS = [
   { by: "janelle-burklund", img: "janelle-broccoli-head", crops: ["broccoli"], alt: "Top-down view of a broccoli plant in a wooden raised bed, with a small green head forming among wide blue-green leaves",
     caption: ["A broccoli head starting to form in the middle of the plant."] },
@@ -200,7 +201,7 @@ const GARDEN_PHOTOS = [
     caption: ["A full-size head, ready to cut while the buds are still tight."] },
   { by: "janelle-burklund", img: "janelle-kohlrabi-bed", crops: ["kohlrabi"], alt: "Young kohlrabi plants in a raised bed, with pale green bulbs swelling at the base of their leaves",
     caption: ["Kohlrabi bulbs swelling just above the soil in a raised bed."] },
-  { by: "janelle-burklund", img: "janelle-red-cabbage-bed", crops: ["cabbage"], alt: "Red cabbage heads in a metal raised bed edged with orange marigolds, beside a wood-chip path",
+  { by: "janelle-burklund", img: "janelle-red-cabbage-bed", alt: "Red cabbage heads in a metal raised bed edged with orange marigolds, beside a wood-chip path",
     caption: ["Red cabbage in a raised bed, with marigolds planted along the edge."] },
   { by: "janelle-burklund", img: "janelle-raised-beds", home: true, alt: "A backyard vegetable garden of raised beds with red and green cabbage, tomatoes and marigolds, backed by tall arborvitae",
     caption: ["Raised beds of ", ["cabbage", "cabbage"], ", ", ["tomatoes", "tomatoes"], " and marigolds in late summer."] },
