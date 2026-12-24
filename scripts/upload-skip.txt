@@ -175,9 +175,6 @@ assets/img/photos/crop-artichokes-720.webp
 assets/img/photos/crop-arugula-1200.webp
 assets/img/photos/crop-arugula-720.jpg
 assets/img/photos/crop-arugula-720.webp
-assets/img/photos/crop-asian-pears-1200.webp
-assets/img/photos/crop-asian-pears-720.jpg
-assets/img/photos/crop-asian-pears-720.webp
 assets/img/photos/crop-asparagus-1200.webp
 assets/img/photos/crop-asparagus-720.jpg
 assets/img/photos/crop-asparagus-720.webp
@@ -234,9 +231,6 @@ assets/img/photos/crop-chives-720.webp
 assets/img/photos/crop-cilantro-1200.webp
 assets/img/photos/crop-cilantro-720.jpg
 assets/img/photos/crop-cilantro-720.webp
-assets/img/photos/crop-collards-1200.webp
-assets/img/photos/crop-collards-720.jpg
-assets/img/photos/crop-collards-720.webp
 assets/img/photos/crop-corn-1200.webp
 assets/img/photos/crop-corn-720.jpg
 assets/img/photos/crop-corn-720.webp
@@ -274,15 +268,9 @@ assets/img/photos/crop-figs-720.jpg
 assets/img/photos/crop-figs-720.webp
 assets/img/photos/crop-garlic-1200.webp
 assets/img/photos/crop-garlic-720.jpg
-assets/img/photos/crop-gooseberries-1200.webp
-assets/img/photos/crop-gooseberries-720.jpg
-assets/img/photos/crop-gooseberries-720.webp
 assets/img/photos/crop-grapes-1200.webp
 assets/img/photos/crop-grapes-720.jpg
 assets/img/photos/crop-grapes-720.webp
-assets/img/photos/crop-ground-cherries-1200.webp
-assets/img/photos/crop-ground-cherries-720.jpg
-assets/img/photos/crop-ground-cherries-720.webp
 assets/img/photos/crop-hazelnuts-1200.webp
 assets/img/photos/crop-hazelnuts-720.jpg
 assets/img/photos/crop-hazelnuts-720.webp
@@ -373,9 +361,6 @@ assets/img/photos/crop-persimmons-720.webp
 assets/img/photos/crop-plums-1200.webp
 assets/img/photos/crop-plums-720.jpg
 assets/img/photos/crop-plums-720.webp
-assets/img/photos/crop-pole-beans-1200.webp
-assets/img/photos/crop-pole-beans-720.jpg
-assets/img/photos/crop-pole-beans-720.webp
 assets/img/photos/crop-potatoes-1200.webp
 assets/img/photos/crop-potatoes-720.jpg
 assets/img/photos/crop-pumpkins-1200.webp
