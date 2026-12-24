@@ -2920,3 +2920,45 @@ body:has(.nf-hero), body:has(.nf-hero) > main { background: var(--night); }
 .gp-k-water .gp-kind { background: #2878B0; }
 .field input, .field select { border-color: color-mix(in srgb, var(--muted) 45%, var(--bg)); }
 .bd-step button:disabled { color: color-mix(in srgb, var(--muted) 50%, var(--bg)); }
+
+/* Plants that share one page (scripts/pair-pages.js) */
+.pair-add { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 1.75rem; }
+.pair-pick { margin: 0 0 1.75rem; border-top: 1px solid var(--line); }
+.pair-pick > div { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.pair-pick dt { font-weight: 700; color: var(--fir); }
+.pair-pick dd { margin: 2px 0 0; }
+.pair-table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.4; margin-bottom: 1.5rem; }
+.pair-table th, .pair-table td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.pair-table thead th { color: var(--fir); border-bottom: 2px solid var(--moss); }
+.pair-table tbody th { font-weight: 700; color: var(--muted); }
+.prune-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 16px; }
+.prune-card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px 4px; }
+.prune-card h3 { font-size: 1.1rem; }
+.stem-bush { display: block; width: 100%; max-width: 20rem; height: auto; margin: 0 auto 10px; }
+.stem-bush path { fill: none; stroke-width: 4; stroke-linecap: round; }
+.stem-bush .sb-young { stroke: #6FB07F; }
+.stem-bush .sb-old { stroke: #8A6A4A; }
+.stem-bush .sb-soil { stroke: var(--line); stroke-width: 3; }
+.stem-bush .sb-fruit { fill: #C2363B; }
+:root[data-theme="dark"] .stem-bush .sb-old { stroke: #B08E6A; }
+:root[data-theme="dark"] .stem-bush .sb-fruit { fill: #E8696B; }
+.prune-key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 0; font-size: .95rem; color: var(--muted); }
+.pk::before { content: ""; display: inline-block; width: 18px; height: 5px; border-radius: 3px; margin-right: 7px; vertical-align: middle; }
+.pk-young::before { background: #6FB07F; }
+.pk-old::before { background: #8A6A4A; }
+.pk-fruit::before { width: 10px; height: 10px; border-radius: 50%; background: #C2363B; }
+.pair-vars { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+.pair-vars li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.pv-tag { display: inline-block; background: var(--moss-soft); color: var(--moss); font-size: .82rem; font-weight: 600; padding: 1px 9px; border-radius: 999px; margin-left: 4px; }
+@media (max-width: 40rem) {
+  /* The row label sits on its own line above the three answers, so each answer gets a third of the screen. */
+  .pair-table, .pair-table tbody { display: block; }
+  .pair-table thead { display: block; position: sticky; top: 60px; z-index: 2; background: var(--bg); }
+  .pair-table tr { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .pair-table thead th:first-child { display: none; }
+  .pair-table th, .pair-table td { padding: 6px 8px 10px 0; font-size: .92rem; border: 0; }
+  .pair-table tbody th { grid-column: 1 / -1; padding: 10px 0 0; font-size: .82rem; }
+  .pair-table tbody tr { border-bottom: 1px solid var(--line); }
+  .pair-table thead tr { border-bottom: 2px solid var(--moss); }
+}
+.pair-steps > li { padding: 12px 14px 12px 58px; min-height: 58px; }

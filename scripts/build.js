@@ -43,6 +43,8 @@ var el=s&&s.nextElementSibling;if(el&&/fall-bar/.test(el.className))el.querySele
 const PHOTOS = require("./photos.js");
 const SCIENCE = require("./crop-science.js");
 const NOTES = require("./crop-notes.js");
+const PAIRS = require("./pair-pages.js");
+const PAIR_OF = Object.fromEntries(Object.entries(PAIRS).map(([into, p]) => [p.with, into])); // folded plant -> page it lives on
 const TRICKY = require("./tricky-crops.js");
 const GL_TERMS = Object.fromEntries(G.glossary.map(g => [g[1], g]));
 const CARE_TIPS = require("./care-tips.js");
@@ -424,6 +426,8 @@ function glossaryLinks(html, rel, file = "") {
 const unGlossary = h => h.replace(/<a class="gl" href="[^"]*" data-gl="[^"]*">([^<]*)<\/a>/g, "$1");
 
 function write(rel, file, html, priority, lastmod) {
+  // Links to a plant that was folded into another plant's page go straight to that page.
+  Object.entries(PAIR_OF).forEach(([id, into]) => { html = html.split(`when-to-plant/${id}/`).join(`when-to-plant/${into}/`).split(`href="../${id}/"`).join(`href="../${into}/"`); });
   if (file !== "glossary/index.html") html = glossaryLinks(html, rel, file);
   const out = path.join(ROOT, file);
   fs.mkdirSync(path.dirname(out), { recursive: true });
@@ -1443,7 +1447,59 @@ function quickFacts(c, g) {
   return `<dl class="qf">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
 }
 
+/* One page for two plants (scripts/pair-pages.js). Same dates table, town box and regional cards as other plant pages. */
+// Which stems to keep, drawn as a bush: berries sit on the stems that fruit. young/old = how many stems of each age.
+function stemBush(young, old, fruitOnYoung, label) {
+  const n = young + old, stems = [];
+  for (let i = 0; i < n; i++) {
+    const isYoung = old > young ? i % 3 === 1 : i % 2 === 0, t = i / (n - 1) * 2 - 1;
+    const x = 150 + t * 118, y = 34 + Math.abs(t) * 46, bx = 150 + t * 20, cx = 150 + t * 40;
+    const at = k => [(1 - k) ** 2 * bx + 2 * k * (1 - k) * cx + k * k * x, (1 - k) ** 2 * 176 + 2 * k * (1 - k) * 100 + k * k * y];
+    const fruit = isYoung === fruitOnYoung ? [.55, .72, .88].map(k => at(k)).map(([a, b]) => `<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="4.5" class="sb-fruit"/>`).join("") : "";
+    stems.push(`<path d="M${bx.toFixed(1)} 176Q${cx.toFixed(1)} 100 ${x.toFixed(1)} ${y.toFixed(1)}" class="${isYoung ? "sb-young" : "sb-old"}"/>${fruit}`);
+  }
+  return `<svg class="stem-bush" viewBox="0 0 300 190" role="img" aria-label="${esc(label)}"><path d="M20 177h260" class="sb-soil"/>${stems.join("")}</svg>`;
+}
+function pairBody(c, p, { head, dates, plans, port, faq }) {
+  const o = cropById(p.with), both = [c, o];
+  const cap = p.name.replace(/^./, x => x.toUpperCase());
+  const regions = REGION_LABELS.filter(([k]) => p.regions[k]);
+  return `<nav class="jump" aria-label="On this page"><span>On this page:</span><a href="#which">Which to grow</a><a href="#dates">Planting dates</a><a href="#grow">How to plant</a><a href="#prune">Pruning</a><a href="#regions">By region</a><a href="#varieties">Varieties</a><a href="#pests">Pests</a><a href="#harvest">Harvest</a><a href="#faq">Questions</a></nav>
+<h2 id="which">Which one should you grow?</h2>
+<dl class="pair-pick">${p.pick.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
+<h3>Side by side</h3>
+<table class="pair-table"><thead><tr><th scope="col"><span class="sr-only">Compare</span></th>${p.compareHead.map(h => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead>
+<tbody>${p.compare.map(([h, ...tds]) => `<tr><th scope="row">${esc(h)}</th>${tds.map(t => `<td>${esc(t)}</td>`).join("")}</tr>`).join("")}</tbody></table>
+<h2 id="dates">Planting dates for both</h2>
+${areaTables(head, dates, plans)}
+${yearStrip(c, EXTRAS[c.id], port).replace(/<h2 id="year">[^<]*<\/h2>/, `<h2 id="year">The year at a glance</h2>`)}
+${ad("crop-mid")}
+<h2 id="grow">How to plant them</h2>
+<ol class="steps pair-steps">${p.steps.map(t => `<li>${t}</li>`).join("")}</ol>
+<h2 id="prune">Pruning, and why it differs</h2>
+<p>${esc(p.prune.lede)}</p>
+<div class="prune-pair">${[[p.prune.a, stemBush(4, 8, false, "A bush with four new stems and eight older ones. The berries are on the older stems.")], [p.prune.b, stemBush(6, 6, true, "A bush with six new shoots and six older stems. The berries are on the new shoots.")]].map(([[h, t], svg]) => `<section class="prune-card">${svg}<h3>${esc(h)}</h3><p>${esc(t)}</p></section>`).join("")}</div>
+<p class="prune-key"><span class="pk pk-young">Last year's shoots</span><span class="pk pk-old">2 and 3 years old</span><span class="pk pk-fruit">Where most fruit grows</span></p>
+${phoneFold("regions", "In your part of the Northwest", `<div class="sci-cards region-cards">${regions.map(([k, h, where]) => `<section class="sci-card region-card region-${k}" data-k="${k}">${miniMap(k)}<h3>${h}</h3><p class="region-where">${where}</p><p>${esc(p.regions[k])}</p></section>`).join("\n")}</div>
+${regionShared()}`)}
+<h2 id="varieties">Varieties worth buying</h2>
+${photo("crop:" + o.id, "../../", { big: "banner", small: "bannerSm", cls: "photo-inline pair-photo", sizes: "(min-width: 44rem) 40rem, calc(100vw - 32px)" })}
+${p.varieties.map(([h, vs]) => `<h3>${esc(h)}</h3>
+<ul class="pair-vars">${vs.map(([n, t, tag]) => `<li><strong>${esc(n)}</strong>${tag ? ` <span class="pv-tag">${esc(tag)}</span>` : ""}<br>${esc(t)}</li>`).join("")}</ul>`).join("\n")}
+${phoneFold("pests", "Pests and problems", `<div class="sci-cards">${p.pests.map(([h, signs, fix]) => `<section class="sci-card pest-card">${pestPhoto(h)}<h3>${esc(h)}</h3><p><strong>Signs:</strong> ${esc(signs)}</p><p><strong>What to do:</strong> ${esc(fix)}</p></section>`).join("\n")}
+<section class="sci-card pest-card"><h3>White pine blister rust</h3><p>${esc(p.rust)}</p></section></div>`)}
+<h2 id="harvest">Picking and storing</h2>
+<div class="hm-grid">${p.harvest.map(([h, t]) => `<section class="hm-card"><h3>${esc(h)}</h3><p>${esc(t)}</p></section>`).join("")}</div>
+${gearBox(p.gear)}
+${phoneFold("faq", "Common questions", faqHtml(faq))}
+${relatedArticles("../../", c.id, 4)}
+${PHONE_FOLD_JS}
+${PLANT_TOWN_JS}`;
+}
+
 D.crops.forEach(c => {
+  if (PAIR_OF[c.id]) return; // lives on another plant's page
+  const pair = PAIRS[c.id];
   const g = G.crops[c.id];
   const plans = D.places.map(pl => P.plan(D, pl));
 
@@ -1460,6 +1516,35 @@ D.crops.forEach(c => {
   const hb = crumbs("../../", [["When to plant", WHEN_INDEX], [catById(c.cat).name, `${WHEN_INDEX}${c.cat}/`], [c.name, null]]);
   const sci0 = SCIENCE[c.id] || NOTES[c.id];
   const sci = sci0 && sci0.faq ? { ...sci0, faq: whenQuestion(c, g, ledeTowns).concat(sci0.faq) } : sci0;
+  if (pair) {
+    // Folding only works when the dates are the same everywhere, so check that rather than trust the list.
+    plans.forEach(p => { const w = id => JSON.stringify(rowFor(p, id).windows); if (w(c.id) !== w(pair.with)) throw new Error(`${c.id} and ${pair.with} have different dates in ${p.place.slug}`); });
+    const dts = cityDates(c, ledeTowns), faq = [[`When should I plant ${pair.name} in Oregon, Washington and Idaho?`, `Same dates for both: ${dts}.`]].concat(pair.faq);
+    const crumb = crumbs("../../", [["When to plant", WHEN_INDEX], [catById(c.cat).name, `${WHEN_INDEX}${c.cat}/`], [pair.name.replace(/^./, x => x.toUpperCase()), null]]);
+    write("../../", `when-to-plant/${c.id}/index.html`, layout({
+      rel: "../../", canonical: `when-to-plant/${c.id}/`, current: WHEN_INDEX,
+      title: fitTitle(`When to Plant ${pair.title} in Oregon & Washington`, `When to Plant ${pair.title} in OR & WA`, `When to Plant ${pair.title}`),
+      description: fitDesc(...[4, 3, 2, 1].map(n => `Plant ${pair.name} ${cityDates(c, ledeTowns.slice(0, n))}. Which one to grow, and how to prune each.`)),
+      image: photoFile("crop:" + c.id, "banner"), jsonld: [crumb.ld, faqLd(faq)],
+      body: `${crumb.html}
+<section class="hero hero-crop has-photo">${banner("crop:" + c.id, "../../")}<div>
+<p class="eyebrow">Planting dates and growing guide</p>
+<h1>When to plant ${pair.name}</h1>
+<p class="lede">${hubLede(c, ledeTowns)}</p>
+<script>try{if(/^[a-z0-9-]+$/.test(localStorage.getItem("rainline-place")||""))document.currentScript.previousElementSibling.hidden=true}catch(e){}</script>
+${yourDates()}</div></section>
+<p class="plant-intro">${esc(pair.intro)}</p>
+<div class="pair-add">${[c, cropById(pair.with)].map(x => `<a class="btn btn-ghost" href="../../my-garden/?add=${x.id}">${PLUS_SVG}<span>Add ${lc(x.name)} to my plan</span></a>`).join("")}</div>
+${pairBody(c, pair, { head, dates, plans: sorted, port, faq })}
+${newsletter()}
+${plantMonthLinks(c, port)}
+<h2>More ${catById(c.cat).name.toLowerCase()}</h2>
+<ul class="chips">${catById(c.cat).crops.filter(id => id !== c.id && id !== pair.with).map(id => `<li><a href="../${id}/">${R.icon(id, "../../", 24)}${cropById(id).name}</a></li>`).join("")}</ul>
+<p><a href="../">See all ${D.crops.length} plants</a></p>`,
+      scripts: ["townbox.js"]
+    }), "0.8");
+    return;
+  }
   const dk = g.fall ? "fall" : "spring", lead = n => cityDates(c, ledeTowns.slice(0, n), dk);
   write("../../", `when-to-plant/${c.id}/index.html`, layout({
     rel: "../../", canonical: `when-to-plant/${c.id}/`, current: WHEN_INDEX,
@@ -2473,7 +2558,7 @@ fs.writeFileSync(path.join(ROOT, "assets/glossary-data.js"),
 
 /* Header search index: plants, towns, articles and pages. Loaded by assets/nav.js the first time search opens. */
 const searchIndex = [
-  ...D.crops.map(c => ({ t: c.name, s: "Plant · " + (D.categories.find(k => k.crops.includes(c.id)) || {}).name, u: "when-to-plant/" + c.id + "/", k: "crop", c: c.id, i: "assets/img/crops/" + c.id + ".webp" })),
+  ...D.crops.map(c => ({ t: c.name, s: "Plant · " + (D.categories.find(k => k.crops.includes(c.id)) || {}).name, u: "when-to-plant/" + (PAIR_OF[c.id] || c.id) + "/", k: "crop", c: c.id, i: "assets/img/crops/" + c.id + ".webp" })),
   ...D.places.map(p => ({ t: p.city + ", " + p.state, s: "Town calendar: frost and planting dates", u: "frost-dates/" + p.slug + "/", k: "town", p: p.slug })),
   ...D.categories.map(k => ({ t: k.name, s: k.crops.length + " plants", u: "when-to-plant/" + k.id + "/", k: "group", i: "assets/img/crops/" + k.crops[0] + ".webp" })),
   ...ARTICLES.map(a => ({ t: a.title, s: "Article", u: "articles/" + a.slug + "/", k: "article", i: a.icon ? "assets/img/topics/" + a.icon + ".svg" : a.crops && a.crops[0] ? "assets/img/crops/" + a.crops[0] + ".webp" : "" })),
@@ -2484,6 +2569,10 @@ const searchIndex = [
 ];
 fs.writeFileSync(path.join(ROOT, "assets/search-index.js"),
   `/* Generated by scripts/build.js. Do not edit by hand. */\nwindow.RainlineSearch = ${JSON.stringify(searchIndex)};\n`);
+
+/* Old addresses of plants that now share a page. Cloudflare Pages reads _redirects and sends a permanent (301) redirect. */
+fs.writeFileSync(path.join(ROOT, "_redirects"), Object.entries(PAIR_OF).map(([id, into]) => `/when-to-plant/${id} /when-to-plant/${into}/ 301\n/when-to-plant/${id}/ /when-to-plant/${into}/ 301\n`).join(""));
+Object.keys(PAIR_OF).forEach(id => fs.rmSync(path.join(ROOT, "when-to-plant", id), { recursive: true, force: true }));
 
 /* sitemap, robots */
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
