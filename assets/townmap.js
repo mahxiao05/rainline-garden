@@ -168,6 +168,13 @@
   fullBtn.addEventListener("click", function () { setFull(!root.classList.contains("is-full")); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && root.classList.contains("is-full")) setFull(false); });
   addEventListener("resize", function () { setVB(fit(vb)); queueDraw(); });
+  // Inside a closed fold the map has no size yet, so it is laid out again the first time the fold opens.
+  var fold = root.closest("details");
+  if (fold) fold.addEventListener("toggle", function opened() {
+    if (!fold.open) return;
+    fold.removeEventListener("toggle", opened);
+    if (area) setArea(area, { sel: sel, now: true }); else { setVB(full()); draw(); }
+  });
 
   function showTip(msg) {
     tip.textContent = msg; tip.hidden = false; clearTimeout(tipTimer);

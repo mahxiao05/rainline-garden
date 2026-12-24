@@ -523,13 +523,27 @@ const SEARCH_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden=
 const PIN_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>';
 function townBox({ id, rel, button = "Show my dates", label = "Town or ZIP", browse = false, lite = false, savedLine = true, cls = "" }) {
   const lazy = lite ? ` data-lazy="${["data.js", "plan.js", "near.js"].map(f => `${rel}assets/${f}?v=${ver(f)}`).join("|")}" data-towns="${esc(D.places.map(p => `${p.slug}|${placeLabel(p)}`).join(";"))}"` : "";
-  return `<div class="tbox${cls ? " " + cls : ""}" id="${id}"${lazy}>
+  return `<div class="tbox${cls ? " " + cls : ""}" id="${id}"${lazy} data-nearby="${rel}assets/nearby.js?v=${ver("nearby.js")}">
 <form class="home-find" novalidate><div class="home-find-box"><label class="home-find-in" for="${id}-in">${SEARCH_SVG}<span class="sr">${label}</span><input id="${id}-in" type="text" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="${label}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}-list"></label><button class="btn" type="submit">${button}</button></div>
 <ul id="${id}-list" class="where-list" role="listbox" aria-label="Matching towns" hidden></ul></form>
 <p class="home-find-alt"><button type="button" class="link-btn tbox-near" hidden>${PIN_SVG}<span>Use my location</span></button>${browse ? `<a href="${rel}frost-dates/">Browse all ${D.places.length} towns</a>` : ""}</p>
 <p class="msg tbox-msg" role="status" aria-live="polite"></p>${savedLine ? `
 <p class="tbox-saved" hidden><span class="tbox-saved-text"></span> <button type="button" class="link-btn tbox-change">Change town</button></p>` : ""}
 </div>`;
+}
+// assets/nearby.js: places we don't have a page for (Bellevue, Lake Oswego), each with the town its ZIP codes already use, so
+// typing the name gives the same answer as typing the ZIP. Places whose ZIPs have no town close enough are left out.
+{
+  const own = new Set(D.places.flatMap(p => p.city.split(/,| and |\(|\)/).map(t => `${t.trim()}|${p.state}`)));
+  const out = {};
+  for (const [state, cities] of Object.entries(require("./zip-cities.js"))) for (const [city, zips] of Object.entries(cities)) {
+    if (own.has(`${city}|${state}`)) continue;
+    const n = {};
+    for (const z of zips.split(" ")) { const r = P.placeForZip(D, z); if (r.place) n[r.place.slug] = (n[r.place.slug] || 0) + 1; }
+    const slug = Object.keys(n).sort((a, b) => n[b] - n[a])[0];
+    if (slug) (out[slug] = out[slug] || []).push(`${city}, ${state}`);
+  }
+  fs.writeFileSync(path.join(__dirname, "../assets/nearby.js"), `/* Built by scripts/build.js from scripts/zip-cities.js: town page -> places that use its dates. */\nwindow.RainlineNearby=${JSON.stringify(out)};\n`);
 }
 // "Tomatoes" -> "tomato", "Apple trees" -> "apple", for headings like "Popular tomato varieties".
 const singular = n => { const s = lc(n).replace(/ trees$/, ""); return /^(asparagus|camas)$/.test(s) ? s : s.replace(/ies$/, "y").replace(/(sh|ch|o)es$/, "$1").replace(/([^s])s$/, "$1"); };
@@ -2039,8 +2053,6 @@ const placeItem = x => {
   const st = D.stations[x.station];
   return `<li data-q="${esc((x.city + " " + x.state).toLowerCase())}"><a href="${x.slug}/">${esc(x.city)}</a> <span>last frost ${P.fmt(P.doy(st.spring50))}, first frost ${P.fmt(P.doy(st.fall50))}</span></li>`;
 };
-// Areas are open in the HTML and folded on phones by the script below, so the page is a short list of areas there.
-const areaLists = s => P.byArea(D).filter(g => g.area.state === s).map(g => `<details class="area-list" open><summary><h3>${esc(g.area.name)}</h3><span>${g.places.length} ${g.places.length === 1 ? "town" : "towns"}</span></summary><ul class="places">${g.places.map(placeItem).join("")}</ul></details>`).join("");
 // Town map: Census state outlines plus a dot per town (scripts/map-proj.js, scripts/map-states.js). Dots are plain links,
 // so the map works without JavaScript; assets/townmap.js adds the area picker, zoom, labels and town list.
 const MAP = require("./map-proj.js"), MAP_STATES = require("./map-states.js"), MAP_PHYS = require("./map-physical.js"), MAP_REGIONS = require("./map-regions.js");
@@ -2059,7 +2071,7 @@ const townMap = ({ rel = "", zones = false } = {}) => {
   const seasons = D.places.map(x => [P.plan(D, x).frost.season, x]).sort((a, b) => a[0] - b[0]), short = seasons[0], long = seasons[seasons.length - 1];
   const opts = s => D.areas.filter(a => a.state === s).map(a => `<option value="${a.id}">${esc(a.name)}</option>`).join("");
   const chips = s => D.areas.filter(a => a.state === s).map(a => `<button type="button" data-area="${a.id}" aria-pressed="false">${esc(a.name)}</button>`).join("");
-  return `<section class="town-map${zones ? " tm-zmode" : ""}" aria-labelledby="tm-h">${zones ? "" : `<h2 id="tm-h">Explore the map</h2>`}
+  return `<section class="town-map${zones ? " tm-zmode" : ""}" aria-label="Map of towns">
 <div class="tm-grid"><div class="tm-card">
 <svg class="tm-svg" viewBox="0 0 ${MAP.W} ${MAP.H}" aria-hidden="true"><g class="tm-states">${Object.values(MAP_STATES).map(d => `<path d="${d}"/>`).join("")}</g>
 <defs><clipPath id="tm-clip">${Object.values(MAP_STATES).map(d => `<path d="${d}"/>`).join("")}</clipPath>
@@ -2078,36 +2090,26 @@ const townMap = ({ rel = "", zones = false } = {}) => {
 <p class="tm-credit tm-area-note">Region areas are shaded by the nearest town, so their borders are approximate.</p>
 <p class="tm-credit">State outlines: US Census Bureau. Town locations: GeoNames. Rivers and the Cascade Range: Natural Earth.</p></section>`;
 };
-/* Town calendars hub (2026-11-07 redo): your saved town's card (or popular towns), a three-line guide to the
- * dates, and every town by state with its frost-free season on a year bar. The map comes after, for exploring. */
+/* Town calendars hub (simplified 2026-12-24): the search box up top, your saved town's card if you have one, then every
+ * town by state, one line each. The map and the notes about the dates are folded away below. */
 const townHub = () => {
   const yr = d => (Math.max(0, Math.min(365, d - 1)) / 365 * 100).toFixed(2);
   const STATES = [["OR", "Oregon"], ["WA", "Washington"], ["ID", "Idaho"]];
-  const row = x => { const st = D.stations[x.station], a = P.doy(st.spring50), b = P.doy(st.fall50), safe = P.doy(st.spring10);
-    const days = P.plan(D, x).frost.season, band = SEASON_BANDS.findIndex(([lo, hi]) => days >= lo && days <= hi) + 1;
-    return `<li data-slug="${x.slug}" data-name="${esc(placeLabel(x).toLowerCase())}" data-safe="${P.fmt(safe)}"><a href="${x.slug}/"><span class="th-name"><i class="th-dot tm-s${band}" aria-hidden="true"></i>${esc(placeLabel(x).replace(/, [A-Z]{2}$/, ""))}</span>` +
-      `<span class="th-dates"><span>Last frost <b>${P.fmt(a)}</b></span><span>First frost <b>${P.fmt(b)}</b></span></span>` +
-      `<span class="th-bar" aria-hidden="true"><i style="left:${yr(a)}%;width:${(Math.min(b, 366) - a) / 365 * 100}%"></i></span></a></li>`; };
-  const popular = ["portland-or", "seattle-wa", "spokane-wa", "boise-id", "eugene-or", "bend-or"].map(sl => P.findPlace(D, sl)).filter(Boolean);
-  return `<section class="th-you" id="th-you"><h2>Popular towns</h2><p class="th-pop">${popular.map(x => `<a href="${x.slug}/">${esc(placeLabel(x))}</a>`).join("")}</p></section>
-<section class="th-guide" aria-labelledby="th-g"><h2 id="th-g">Reading the dates</h2><ul>
-<li><b>Last frost</b> is typical: in half of years frost comes later. Fine for hardy crops like peas and lettuce.</li>
-<li><b>Safe date</b> (on each town page) is when frost is over 9 years in 10. Wait for it with tomatoes, peppers and basil.</li>
-<li><b>Cold spot or hilltop?</b> Add a week in spring and take a week off in fall.</li></ul></section>
-<section class="th-all" aria-labelledby="th-h"><div class="th-head"><h2 id="th-h">All ${D.places.length} towns</h2>
-<label class="th-filter"><span class="sr">Filter towns</span><input type="search" placeholder="Filter by name" autocomplete="off" spellcheck="false"></label></div>
-<div class="th-tabs" role="tablist" hidden>${STATES.map(([k, n], i) => `<button type="button" role="tab" data-st="${k}" aria-selected="${i === 0}">${n} <small>${D.places.filter(x => x.state === k).length}</small></button>`).join("")}</div>
-${STATES.map(([k, n]) => `<div class="th-st" data-st="${k}"><h3>${n}</h3><ul class="th-list">${D.places.filter(x => x.state === k).slice().sort((a, b) => placeLabel(a).localeCompare(placeLabel(b))).map(row).join("")}</ul></div>`).join("")}
-<p class="th-none" hidden>No town by that name. Try the search box at the top: it takes any ZIP code.</p>
-<p class="th-key"><i class="k-free" aria-hidden="true"></i>Green bar: the frost-free season, January to December. The dot matches the map: darker means a longer season.</p></section>
-<script>(function(){var root=document.querySelector(".th-all"),tabs=root.querySelector(".th-tabs"),sts=[].slice.call(root.querySelectorAll(".th-st")),inp=root.querySelector(".th-filter input"),none=root.querySelector(".th-none"),cur="OR";
+  const row = x => { const st = D.stations[x.station], a = P.doy(st.spring50), b = P.doy(st.fall50);
+    return `<li data-slug="${x.slug}" data-safe="${P.fmt(P.doy(st.spring10))}" data-bar="${yr(a)},${((Math.min(b, 366) - a) / 365 * 100).toFixed(2)}"><a href="${x.slug}/"><span class="th-name">${esc(placeLabel(x).replace(/, [A-Z]{2}$/, ""))}</span> ` +
+      `<span class="th-dates"><b>${P.fmt(a)}</b> – <b>${P.fmt(b)}</b></span></a></li>`; };
+  return `<section class="th-you" id="th-you" hidden></section>
+<section class="th-all" aria-labelledby="th-h"><h2 id="th-h">Or pick from the list</h2>
+<div class="th-tabs" role="tablist" aria-label="State" hidden>${STATES.map(([k, n], i) => `<button type="button" role="tab" data-st="${k}" aria-selected="${i === 0}">${n} <small>${D.places.filter(x => x.state === k).length}</small></button>`).join("")}</div>
+${STATES.map(([k, n]) => `<div class="th-st" data-st="${k}"><h3>${n}</h3><p class="th-cols"><span>Town</span> <span>Last frost – first frost</span></p><ul class="th-list">${D.places.filter(x => x.state === k).slice().sort((a, b) => placeLabel(a).localeCompare(placeLabel(b))).map(row).join("")}</ul></div>`).join("")}</section>
+<script>(function(){var root=document.querySelector(".th-all"),tabs=root.querySelector(".th-tabs"),sts=[].slice.call(root.querySelectorAll(".th-st")),cur="OR";
 var slug=null;try{slug=localStorage.getItem("rainline-place")}catch(e){}
-var mine=slug&&/^[a-z0-9-]+$/.test(slug)&&root.querySelector('li[data-slug="'+slug+'"]');if(mine){cur=mine.closest(".th-st").getAttribute("data-st");var you=document.getElementById("th-you"),c=mine.cloneNode(true);
-var bs=mine.querySelectorAll(".th-dates b"),nm=mine.querySelector(".th-name").textContent,bar=mine.querySelector(".th-bar").outerHTML;
-you.innerHTML='<h2>Your town</h2><div class="yt"><div class="yt-top"><p class="yt-name">'+nm+'</p><a class="yt-change" href="../?change=1#where">Change town</a></div><dl class="yt-stats"><div><dt>Last frost</dt><dd>'+bs[0].textContent+'</dd></div><div><dt>First frost</dt><dd>'+bs[1].textContent+'</dd></div><div><dt>Safe for tomatoes</dt><dd>'+mine.getAttribute("data-safe")+'</dd></div></dl>'+bar+'<p class="yt-months" aria-hidden="true"><span>Jan</span><span>Apr</span><span>Jul</span><span>Oct</span><span>Dec</span></p><a class="btn yt-go" href="'+slug+'/">Open '+nm+'\u2019s planting calendar</a></div>';}
-function show(){var q=inp.value.trim().toLowerCase(),any=0;sts.forEach(function(d){var on=q?1:d.getAttribute("data-st")===cur,n=0;[].forEach.call(d.querySelectorAll("li"),function(li){var m=!q||li.getAttribute("data-name").indexOf(q)>=0;li.hidden=!m;if(m)n++});d.hidden=!on||!n;if(on&&n)any=1});
-tabs.hidden=!!q;none.hidden=!!any;[].forEach.call(tabs.children,function(b){b.setAttribute("aria-selected",b.getAttribute("data-st")===cur)});}
-tabs.hidden=false;root.classList.add("is-live");tabs.addEventListener("click",function(e){var b=e.target.closest("button");if(b){cur=b.getAttribute("data-st");show()}});inp.addEventListener("input",show);show();})();</script>`;
+var mine=slug&&/^[a-z0-9-]+$/.test(slug)&&root.querySelector('li[data-slug="'+slug+'"]');if(mine){cur=mine.closest(".th-st").getAttribute("data-st");var you=document.getElementById("th-you");
+var bs=mine.querySelectorAll(".th-dates b"),nm=mine.querySelector(".th-name").textContent,w=mine.getAttribute("data-bar").split(",");
+you.innerHTML='<h2>Your town</h2><div class="yt"><div class="yt-top"><p class="yt-name">'+nm+'</p><a class="yt-change" href="#town-box">Change town</a></div><dl class="yt-stats"><div><dt>Last frost</dt><dd>'+bs[0].textContent+'</dd></div><div><dt>First frost</dt><dd>'+bs[1].textContent+'</dd></div><div><dt>Safe for tomatoes</dt><dd>'+mine.getAttribute("data-safe")+'</dd></div></dl><span class="th-bar" aria-hidden="true"><i style="left:'+w[0]+'%;width:'+w[1]+'%"></i></span><p class="yt-months" aria-hidden="true"><span>Jan</span><span>Apr</span><span>Jul</span><span>Oct</span><span>Dec</span></p><a class="btn yt-go" href="'+slug+'/">Open planting calendar</a></div>';you.hidden=false;
+you.querySelector(".yt-change").addEventListener("click",function(e){e.preventDefault();var i=document.getElementById("town-box-in");i.scrollIntoView({block:"center"});i.focus({preventScroll:true})});}
+function show(){sts.forEach(function(d){d.hidden=d.getAttribute("data-st")!==cur});[].forEach.call(tabs.children,function(b){b.setAttribute("aria-selected",b.getAttribute("data-st")===cur)})}
+tabs.hidden=false;root.classList.add("is-live");tabs.addEventListener("click",function(e){var b=e.target.closest("button");if(b){cur=b.getAttribute("data-st");show()}});show();})();</script>`;
 };
 write("../", "frost-dates/index.html", layout({
   rel: "../", canonical: "frost-dates/", current: "frost-dates/",
@@ -2116,22 +2118,16 @@ write("../", "frost-dates/index.html", layout({
   jsonld: [crumbs("../", [["Town calendars", null]]).ld],
   body: `
 <section class="hero${pageCls("frost-dates")}">${pageBanner("frost-dates", "../")}<p class="eyebrow">${D.places.length} towns · NOAA frost records</p><h1>Town calendars</h1>
-<p class="lede">Frost dates and a year-round planting calendar for your town. Town not listed? Type your ZIP and we'll use the closest one.</p>
+<p class="lede">Type your town or ZIP to see your frost dates and what to plant when.</p>
 ${townBox({ id: "town-box", rel: "../", button: "Show my dates", lite: true, savedLine: false })}${pictured("page:frost-dates")}</section>
 ${townHub()}
-${townMap()}
-<div id="town-lists" hidden>
-<h2 data-state>Oregon</h2>${areaLists("OR")}
-<h2 data-state>Washington</h2>${areaLists("WA")}
-<h2 data-state>Idaho</h2>${areaLists("ID")}
-</div>
+<details class="more-fold th-more" id="map-fold"><summary>See the towns on a map</summary>${townMap()}</details>
 <script>addEventListener("DOMContentLoaded",function(){var el=document.getElementById("town-box");RainlineTownBox(el,{onPick:function(p){location.href=p.slug+"/"}})});</script>
-<h2>More about these dates</h2>
-<div class="prose">
+<details class="more-fold th-more"><summary>What these dates mean</summary><div class="prose">
 <p>"Typical" means the median: in half of years the last spring frost comes later. Each town page also shows the date when frost is over in 9 years out of 10. Tender plants like tomatoes and basil need that, and warm soil too, so they often go out weeks later: each town page gives their dates.</p>
 <p>Each town's dates come from one weather station, usually an airport. Gardens in cold hollows or at higher elevation can frost later in spring and earlier in fall; city gardens and warm, south-facing spots often run a week or so ahead. If your garden is in a frost pocket, add a week to spring dates and take a week off fall ones.</p>
 <p>Dates are a guide, not a guarantee. Check the soil before planting: cool-season crops need it workable and not soggy, and warm-season crops need it warm. A $10 soil thermometer pays for itself.</p>
-</div>`,
+</div></details>`,
   scripts: ["townbox.js", "townmap.js"]
 }), "0.9");
 

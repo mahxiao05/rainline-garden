@@ -60,8 +60,43 @@ window.RainlineTownBox = function (root, opts) {
       else if (t.key.indexOf(" " + q) > 0) inside.push(t);
     });
     var all = starts.concat(inside);
+    if (!all.length) all = starts = looseMatches(q, st, towns);
     all.best = starts.length === 1 ? starts[0] : null; // "bend" means Bend and Redmond, not Coos Bay and North Bend
+    if (!all.length && nearby) all = nearbyMatches(q, st);
     return all;
+  }
+  // Second try, ignoring spaces and apostrophes, and with Saint/St and Mount/Mt counted as the same: "coeur dalene", "saint maries".
+  function squash(t) { return norm(t).replace(/\bsaint\b/g, "st").replace(/\bmount\b/g, "mt").replace(/ /g, ""); }
+  function looseMatches(q, st, from) {
+    q = squash(q);
+    if (q.length < 3) return [];
+    return from.filter(function (t) { return (!st || t.t.state === st) && t.parts.some(function (x) { return squash(x).indexOf(q) === 0; }); });
+  }
+  // Places without a page of their own (assets/nearby.js), each pointing at the town whose dates it uses. Loaded only
+  // once someone types a name that isn't one of our towns.
+  var nearby = null, nearbyWait = null;
+  function needNearby(done) {
+    if (nearby) return done();
+    if (nearbyWait) { nearbyWait.push(done); return; }
+    nearbyWait = [done];
+    function ready() {
+      var N = window.RainlineNearby || {}; nearby = [];
+      Object.keys(N).forEach(function (slug) {
+        var to = towns.filter(function (t) { return t.t.slug === slug; })[0];
+        if (to) N[slug].forEach(function (l) { var c = l.slice(0, -4); nearby.push({ t: { slug: slug, city: to.t.city, state: to.t.state }, state: l.slice(-2), label: l, uses: to.label, city: norm(c), key: norm(l), parts: [norm(c)] }); });
+      });
+      nearbyWait.splice(0).forEach(function (f) { f(); }); nearbyWait = null;
+    }
+    var src = root.getAttribute("data-nearby");
+    if (window.RainlineNearby || !src) return ready();
+    var s = document.createElement("script"); s.src = src; s.onload = ready; s.onerror = ready; document.head.appendChild(s);
+  }
+  function nearbyMatches(q, st) {
+    var k = squash(q);
+    var all = k.length < 3 ? [] : nearby.filter(function (t) { return (!st || t.state === st) && squash(t.city).indexOf(k) === 0; });
+    var same = all.filter(function (t) { return squash(t.city) === k; });
+    all.best = same.length === 1 ? same[0] : all.length === 1 ? all[0] : null;
+    return same.concat(all.filter(function (t) { return same.indexOf(t) < 0; }));
   }
 
   var shown = [], active = -1, id = list.id;
@@ -73,8 +108,12 @@ window.RainlineTownBox = function (root, opts) {
   function openList() {
     var v = input.value.trim();
     shown = /^\d+$/.test(v) ? [] : matches(v).slice(0, 6);
-    if (!shown.length) return closeList();
-    list.innerHTML = shown.map(function (t, i) { return '<li id="' + id + "-" + i + '" role="option" aria-selected="false">' + t.label + "</li>"; }).join("");
+    if (!shown.length) {
+      closeList();
+      if (!nearby && /[a-z]/i.test(v) && squash(v).length > 2) needNearby(function () { if (document.activeElement === input && input.value.trim() === v) openList(); });
+      return;
+    }
+    list.innerHTML = shown.map(function (t, i) { return '<li id="' + id + "-" + i + '" role="option" aria-selected="false">' + t.label + (t.uses ? ' <small>see ' + t.uses + "</small>" : "") + "</li>"; }).join("");
     list.hidden = false; active = -1; input.setAttribute("aria-expanded", "true");
   }
   function go(t, viaZip) { input.value = t.city + ", " + t.state; closeList(); say(""); store(t); if (opts.onPick) opts.onPick(full(t), viaZip); }
@@ -95,8 +134,8 @@ window.RainlineTownBox = function (root, opts) {
   list.addEventListener("click", function (e) { var li = e.target.closest("li"); if (li) go(shown[+li.id.slice(id.length + 1)].t, false); });
   input.addEventListener("blur", function () { setTimeout(closeList, 0); });
 
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
+  form.addEventListener("submit", function submit(e) {
+    if (e) e.preventDefault();
     var v = input.value.trim();
     if (/^\d{5}-\d{4}$/.test(v)) v = v.slice(0, 5); // ZIP+4
     if (!v) { say("Enter a ZIP code or the name of your town."); input.focus(); return; }
@@ -111,6 +150,7 @@ window.RainlineTownBox = function (root, opts) {
     var one = exact.length === 1 ? exact[0] : m.length === 1 ? m[0] : m.best;
     if (one) return go(one.t, false);
     if (m.length) { openList(); say("Pick your town from the list."); return; }
+    if (!nearby) return needNearby(function () { submit(); });
     say("We don't have a town called that yet. Try your ZIP code, or pick a nearby town.");
     input.focus();
   });

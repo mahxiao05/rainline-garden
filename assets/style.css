@@ -2015,21 +2015,16 @@ main [id] { scroll-margin-top: 84px; }
 
 
 /* Town calendars hub (2026-11-07) */
-.th-you, .th-guide, .th-all { margin: 1.75rem 0; }
-.th-you h2, .th-guide h2, .th-all h2 { margin: 0 0 .6rem; }
-.th-pop { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
-.th-pop a { padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); text-decoration: none; font-weight: 600; font-size: .95rem; }
+.th-you, .th-all { margin: 1.75rem 0; }
+.th-you h2, .th-all h2 { margin: 0 0 .6rem; }
 .th-card { border: 2px solid var(--moss); border-radius: 14px; padding: 4px 14px 14px; background: var(--moss-soft); }
 .th-card .th-list li { border: 0; }
 .th-card .th-name { font-size: 1.25rem; }
 .th-safe { margin: 4px 0 10px; font-size: .95rem; }
 .th-acts { display: flex; align-items: center; gap: 16px; margin: 0; }
 .th-acts .btn { background: var(--lime); color: #0F2B22; }
-.th-guide ul { margin: 0; padding: 12px 14px 12px 32px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); }
-.th-guide li { margin: 4px 0; font-size: .95rem; line-height: 1.45; }
 .th-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: .6rem; }
 .th-head h2 { margin: 0; }
-.th-filter input { width: 13rem; max-width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 1rem; background: var(--paper); color: var(--ink); }
 .th-tabs { display: flex; gap: 6px; margin: 0 0 6px; border-bottom: 1px solid var(--line); }
 .th-tabs button { flex: 1; white-space: nowrap; font-size: .95rem; padding: 10px 2px; border: 0; border-bottom: 3px solid transparent; background: none; font: inherit; font-weight: 600; color: var(--muted); cursor: pointer; }
 .th-tabs button small { font-weight: 500; opacity: .75; }
@@ -2044,13 +2039,10 @@ main [id] { scroll-margin-top: 84px; }
 .th-dates b { color: var(--ink); }
 .th-bar { grid-column: 1 / -1; position: relative; height: 6px; border-radius: 3px; background: repeating-linear-gradient(135deg, #c9d3dc 0 3px, #e4eaef 3px 6px); }
 .th-bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: var(--moss); }
-.th-key { margin: 10px 0 0; font-size: .82rem; color: var(--muted); }
-.th-key i.k-free { display: inline-block; width: 18px; height: 6px; border-radius: 3px; background: var(--moss); margin-right: 6px; vertical-align: middle; }
-.th-none { color: var(--muted); }
 @media (max-width: 40rem) {
   .th-list a { grid-template-columns: 1fr; }
   .th-dates { justify-content: space-between; }
-  .th-head { display: block; } .th-filter input { width: 100%; margin-top: 8px; }
+  .th-head { display: block; }
 }
 @media (min-width: 52rem) { .th-st .th-list { columns: 2; column-gap: 28px; } .th-st .th-list li { break-inside: avoid; } }
 :root[data-theme="dark"] .th-bar { background: repeating-linear-gradient(135deg, #2b3a35 0 3px, #1d2925 3px 6px); }
@@ -2069,7 +2061,6 @@ main [id] { scroll-margin-top: 84px; }
 .th-card .th-safe { color: var(--night-soft); }
 .th-card .th-acts a:not(.btn) { color: #fff; }
 .th-list a { padding: 12px 2px; }
-.th-guide ul { border-left: 4px solid var(--lime); }
 :root[data-theme="dark"] .th-card { background: #0A1611; box-shadow: 0 0 0 1px var(--line); }
 
 /* Town map, cleaner look (2026-11-07): flat "maps app" style. Light land on a soft gray surround, white state borders,
@@ -2105,7 +2096,6 @@ main [id] { scroll-margin-top: 84px; }
 /* 3 One note-box style: white card, thin line, green left edge (was sand, pale blue and green-tint boxes). */
 .care-tip, .zips, .author-box, .mb-mine { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--moss); border-radius: 12px; }
 .care-tip { padding: 12px 16px; }
-.th-guide ul { border-left-color: var(--moss); }
 /* 4 "Your town" boxes on month pages match the dark Your town card on Town calendars. */
 .mb-mine { background: var(--night); border: 0; color: #fff; box-shadow: 0 14px 30px -18px rgba(0,0,0,.5); }
 .mb-mine strong { color: var(--lime); }
@@ -2974,3 +2964,14 @@ body:has(.nf-hero), body:has(.nf-hero) > main { background: var(--night); }
 /* Parts of old growing articles, now on their plant's page */
 .more-guide h3{margin-top:1.4em}
 .mg-by{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:.95rem;color:var(--muted)}
+
+/* Town calendars, simplified (2026-12-24): one line per town, map and date notes folded */
+.th-cols{display:flex;justify-content:space-between;gap:10px;margin:0;padding:8px 2px 2px;font-size:.84rem;color:var(--muted)}
+.th-list a{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:11px 2px}
+.th-list a:hover .th-name{text-decoration:underline}
+.th-name{font-weight:600}
+.th-dates{display:block;font-size:.95rem}
+.th-more{margin:0 0 12px;max-width:none}
+.th-all{margin-bottom:2rem}
+.th-more .town-map,.th-more .prose{margin-top:14px}
+.where-list small{color:var(--muted);font-size:.88em;margin-left:4px}
