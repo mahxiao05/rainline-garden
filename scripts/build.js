@@ -533,6 +533,8 @@ const lc = n => n === "Swiss chard" ? n : n.toLowerCase().replace(/^brussels/, "
 const DIFF = { 1: ["Easy", "easy"], 2: ["Moderate", "moderate"], 3: ["Tricky here", "tricky"] };
 const badge = d => `<span class="badge badge-${DIFF[d][1]}">${DIFF[d][0]}</span>`;
 const cropById = id => D.crops.find(c => c.id === id);
+// Name for a link to a plant page: a shared page is named after both plants.
+const pairName = id => PAIRS[id] ? esc(PAIRS[id].name.replace(/^./, x => x.toUpperCase())) : cropById(id).name;
 
 /* "Pop" helpers: guide sections as icon tip cards, plants as photo tiles, crop chips. */
 const TIP_ICONS = {
@@ -1460,39 +1462,54 @@ function stemBush(young, old, fruitOnYoung, label) {
   }
   return `<svg class="stem-bush" viewBox="0 0 300 190" role="img" aria-label="${esc(label)}"><path d="M20 177h260" class="sb-soil"/>${stems.join("")}</svg>`;
 }
+// One year strip for two plants. When they ripen in different months, each gets its own harvest row.
+function pairYear(c, o, port) {
+  const strip = x => yearStrip(x, EXTRAS[x.id], port).replace(/<h2 id="year">[^<]*<\/h2>/, `<h2 id="year">The year at a glance</h2>`);
+  const row = h => (h.match(/<tr data-yr="pick">.*?<\/tr>/) || [""])[0], html = strip(c), a = row(html), b = row(strip(o));
+  if (!a || !b || a === b) return html;
+  const name = (t, x) => t.replace(">Harvest<", `>Pick ${esc(singular(x.name))}<`);
+  return html.replace(a, name(a, c) + name(b, o).replace('data-yr="pick"', 'data-yr="pick2"'));
+}
+// Where a page's facts were checked, at the very bottom. List a guide only if the page was really checked against it.
+const sourceList = list => list && list.length ? `<section class="sources"><h2 id="sources">Where we checked this</h2>
+<ul>${list.map(([t, u]) => `<li><a href="${u}" rel="noopener">${esc(t)}</a></li>`).join("")}</ul></section>` : "";
 function pairBody(c, p, { head, dates, plans, port, faq }) {
   const o = cropById(p.with), both = [c, o];
   const cap = p.name.replace(/^./, x => x.toUpperCase());
   const regions = REGION_LABELS.filter(([k]) => p.regions[k]);
-  return `<nav class="jump" aria-label="On this page"><span>On this page:</span><a href="#which">Which to grow</a><a href="#dates">Planting dates</a><a href="#grow">How to plant</a><a href="#prune">Pruning</a><a href="#regions">By region</a><a href="#varieties">Varieties</a><a href="#pests">Pests</a><a href="#harvest">Harvest</a><a href="#faq">Questions</a></nav>
-<h2 id="which">Which one should you grow?</h2>
+  return `<nav class="jump" aria-label="On this page"><span>On this page:</span><a href="#which">Which to grow</a><a href="#dates">Planting dates</a><a href="#grow">How to plant</a>${p.extra ? `<a href="#${p.extra[0]}">${esc(p.extra[1])}</a>` : ""}${p.prune ? `<a href="#prune">Pruning</a>` : ""}<a href="#regions">By region</a><a href="#varieties">Varieties</a><a href="#pests">Pests</a><a href="#harvest">Harvest</a><a href="#faq">Questions</a></nav>
+${p.warn ? `<div class="pair-warn" role="note"><h2>${esc(p.warn[0])}</h2><p>${esc(p.warn[1])}</p></div>` : ""}
+<h2 id="which">${esc(p.whichHead || "Which one should you grow?")}</h2>
 <dl class="pair-pick">${p.pick.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
 <h3>Side by side</h3>
 <table class="pair-table"><thead><tr><th scope="col"><span class="sr-only">Compare</span></th>${p.compareHead.map(h => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead>
 <tbody>${p.compare.map(([h, ...tds]) => `<tr><th scope="row">${esc(h)}</th>${tds.map(t => `<td>${esc(t)}</td>`).join("")}</tr>`).join("")}</tbody></table>
 <h2 id="dates">Planting dates for both</h2>
-${areaTables(head, dates, plans)}
-${yearStrip(c, EXTRAS[c.id], port).replace(/<h2 id="year">[^<]*<\/h2>/, `<h2 id="year">The year at a glance</h2>`)}
+${p.dateNote ? `<p>${esc(p.dateNote)}</p>\n` : ""}${areaTables(head, dates, plans)}
+${pairYear(c, o, port)}
 ${ad("crop-mid")}
-<h2 id="grow">How to plant them</h2>
+<h2 id="grow">${esc(p.growHead || "How to plant them")}</h2>
 <ol class="steps pair-steps">${p.steps.map(t => `<li>${t}</li>`).join("")}</ol>
-<h2 id="prune">Pruning, and why it differs</h2>
+${p.prune ? `<h2 id="prune">Pruning, and why it differs</h2>
 <p>${esc(p.prune.lede)}</p>
 <div class="prune-pair">${[[p.prune.a, stemBush(4, 8, false, "A bush with four one-year-old stems and eight older ones. The berries are on the older stems.")], [p.prune.b, stemBush(6, 6, true, "A bush with six one-year-old stems and six two-year-old stems. The berries are on the one-year-old stems.")]].map(([[h, t], svg]) => `<section class="prune-card">${svg}<h3>${esc(h)}</h3><p>${esc(t)}</p></section>`).join("")}</div>
-<p class="prune-key"><span class="pk pk-young">1 year old</span><span class="pk pk-old">2 or 3 years old</span><span class="pk pk-fruit">Where most fruit grows</span></p>
+<p class="prune-key"><span class="pk pk-young">1 year old</span><span class="pk pk-old">2 or 3 years old</span><span class="pk pk-fruit">Where most fruit grows</span></p>` : ""}${p.extra ? `<h2 id="${p.extra[0]}">${esc(p.extra[1])}</h2>
+${p.extra[2].map(t => `<p>${esc(t)}</p>`).join("\n")}` : ""}
 ${phoneFold("regions", "In your part of the Northwest", `<div class="sci-cards region-cards">${regions.map(([k, h, where]) => `<section class="sci-card region-card region-${k}" data-k="${k}">${miniMap(k)}<h3>${h}</h3><p class="region-where">${where}</p><p>${esc(p.regions[k])}</p></section>`).join("\n")}</div>
 ${regionShared()}`)}
 <h2 id="varieties">Varieties worth buying</h2>
 ${photo("crop:" + o.id, "../../", { big: "banner", small: "bannerSm", cls: "photo-inline pair-photo", sizes: "(min-width: 44rem) 40rem, calc(100vw - 32px)" })}
 ${p.varieties.map(([h, vs]) => `<h3>${esc(h)}</h3>
 <ul class="pair-vars">${vs.map(([n, t, tag]) => `<li><strong>${esc(n)}</strong>${tag ? ` <span class="pv-tag">${esc(tag)}</span>` : ""}<br>${esc(t)}</li>`).join("")}</ul>`).join("\n")}
-${phoneFold("pests", "Pests and problems", `<div class="sci-cards">${p.pests.map(([h, signs, fix]) => `<section class="sci-card pest-card">${pestPhoto(h)}<h3>${esc(h)}</h3><p><strong>Signs:</strong> ${esc(signs)}</p><p><strong>What to do:</strong> ${esc(fix)}</p></section>`).join("\n")}
-<section class="sci-card pest-card"><h3>White pine blister rust</h3><p>${esc(p.rust)}</p></section></div>`)}
+${phoneFold("pests", "Pests and problems", `<div class="sci-cards">${p.pests.map(([h, signs, fix]) => `<section class="sci-card pest-card">${pestPhoto(h)}<h3>${esc(h)}</h3><p><strong>Signs:</strong> ${esc(signs)}</p><p><strong>What to do:</strong> ${esc(fix)}</p></section>`).join("\n")}${p.rust ? `
+<section class="sci-card pest-card"><h3>White pine blister rust</h3><p>${esc(p.rust)}</p></section>` : ""}</div>`)}
 <h2 id="harvest">Picking and storing</h2>
 <div class="hm-grid">${p.harvest.map(([h, t]) => `<section class="hm-card"><h3>${esc(h)}</h3><p>${esc(t)}</p></section>`).join("")}</div>
+${p.seed ? both.map(x => seedSaving(x).replace('id="seed"', `id="seed-${x.id}"`)).join("\n") : ""}
 ${gearBox(p.gear)}
 ${phoneFold("faq", "Common questions", faqHtml(faq))}
 ${relatedArticles("../../", c.id, 4)}
+${sourceList(p.sources)}
 ${PHONE_FOLD_JS}
 ${PLANT_TOWN_JS}`;
 }
@@ -1518,13 +1535,14 @@ D.crops.forEach(c => {
   const sci = sci0 && sci0.faq ? { ...sci0, faq: whenQuestion(c, g, ledeTowns).concat(sci0.faq) } : sci0;
   if (pair) {
     // Folding only works when the dates are the same everywhere, so check that rather than trust the list.
-    plans.forEach(p => { const w = id => JSON.stringify(rowFor(p, id).windows); if (w(c.id) !== w(pair.with)) throw new Error(`${c.id} and ${pair.with} have different dates in ${p.place.slug}`); });
-    const dts = cityDates(c, ledeTowns), faq = [[`When should I plant ${pair.name} in Oregon, Washington and Idaho?`, `Same dates for both: ${dts}.`]].concat(pair.faq);
+    // endGap is how many days sooner the second plant's window closes, for pairs that say so on the page.
+    plans.forEach(p => { const w = (id, gap = 0) => JSON.stringify(rowFor(p, id).windows.map(x => ({ ...x, end: x.end + gap }))); if (w(c.id) !== w(pair.with, pair.endGap)) throw new Error(`${c.id} and ${pair.with} have different dates in ${p.place.slug}`); });
+    const dts = cityDates(c, ledeTowns), faq = [[`When should I plant ${pair.name} in Oregon, Washington and Idaho?`, pair.endGap ? `${dts}. Stop a week earlier for pole beans.` : `Same dates for both: ${dts}.`]].concat(pair.faq);
     const crumb = crumbs("../../", [["When to plant", WHEN_INDEX], [catById(c.cat).name, `${WHEN_INDEX}${c.cat}/`], [pair.name.replace(/^./, x => x.toUpperCase()), null]]);
     write("../../", `when-to-plant/${c.id}/index.html`, layout({
       rel: "../../", canonical: `when-to-plant/${c.id}/`, current: WHEN_INDEX,
       title: fitTitle(`When to Plant ${pair.title} in Oregon & Washington`, `When to Plant ${pair.title} in OR & WA`, `When to Plant ${pair.title}`),
-      description: fitDesc(...[4, 3, 2, 1].map(n => `Plant ${pair.name} ${cityDates(c, ledeTowns.slice(0, n))}. Which one to grow, and how to prune each.`)),
+      description: fitDesc(...[4, 3, 2, 1].map(n => `Plant ${pair.name} ${cityDates(c, ledeTowns.slice(0, n))}. ${pair.desc || "Which one to grow, and how to prune each."}`)),
       image: photoFile("crop:" + c.id, "banner"), jsonld: [crumb.ld, faqLd(faq)],
       body: `${crumb.html}
 <section class="hero hero-crop has-photo">${banner("crop:" + c.id, "../../")}<div>
@@ -1534,12 +1552,13 @@ D.crops.forEach(c => {
 <script>try{if(/^[a-z0-9-]+$/.test(localStorage.getItem("rainline-place")||""))document.currentScript.previousElementSibling.hidden=true}catch(e){}</script>
 ${yourDates()}</div></section>
 <p class="plant-intro">${esc(pair.intro)}</p>
+${notesFor("crops", c.id, "../../")}${notesFor("crops", pair.with, "../../")}
 <div class="pair-add">${[c, cropById(pair.with)].map(x => `<a class="btn btn-ghost" href="../../my-garden/?add=${x.id}">${PLUS_SVG}<span>Add ${lc(x.name)} to my plan</span></a>`).join("")}</div>
 ${pairBody(c, pair, { head, dates, plans: sorted, port, faq })}
 ${newsletter()}
 ${plantMonthLinks(c, port)}
 <h2>More ${catById(c.cat).name.toLowerCase()}</h2>
-<ul class="chips">${catById(c.cat).crops.filter(id => id !== c.id && id !== pair.with).map(id => `<li><a href="../${id}/">${R.icon(id, "../../", 24)}${cropById(id).name}</a></li>`).join("")}</ul>
+<ul class="chips">${catById(c.cat).crops.filter(id => id !== c.id && !PAIR_OF[id]).map(id => `<li><a href="../${id}/">${R.icon(id, "../../", 24)}${pairName(id)}</a></li>`).join("")}</ul>
 <p><a href="../">See all ${D.crops.length} plants</a></p>`,
       scripts: ["townbox.js"]
     }), "0.8");
@@ -1586,7 +1605,7 @@ ${relatedArticles("../../", c.id)}`}
 ${newsletter()}
 ${plantMonthLinks(c, port)}
 <h2>More ${catById(c.cat).name.toLowerCase()}</h2>
-<ul class="chips">${catById(c.cat).crops.filter(id => id !== c.id).map(id => `<li><a href="../${id}/">${R.icon(id, "../../", 24)}${cropById(id).name}</a></li>`).join("")}</ul>
+<ul class="chips">${catById(c.cat).crops.filter(id => id !== c.id && !PAIR_OF[id]).map(id => `<li><a href="../${id}/">${R.icon(id, "../../", 24)}${pairName(id)}</a></li>`).join("")}</ul>
 <p><a href="../">See all ${D.crops.length} plants</a></p>`,
     scripts: ["townbox.js"]
   }), "0.8");

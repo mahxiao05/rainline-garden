@@ -2962,3 +2962,11 @@ body:has(.nf-hero), body:has(.nf-hero) > main { background: var(--night); }
   .pair-table thead tr { border-bottom: 2px solid var(--moss); }
 }
 .pair-steps > li { padding: 12px 14px 12px 58px; min-height: 58px; }
+
+.pair-warn{border:2px solid var(--ochre);border-radius:14px;background:var(--paper);padding:14px 16px;margin:18px 0}
+.pair-warn h2{margin:0 0 6px;font-size:1.15rem}
+.pair-warn p{margin:0}
+.sources{margin:28px 0 8px;font-size:.92rem}
+.sources h2{font-size:1.1rem;margin-bottom:6px}
+.sources ul{margin:0;padding-left:1.2em}
+.sources li{margin:4px 0}
