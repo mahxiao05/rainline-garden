@@ -348,7 +348,7 @@ module.exports = {
     growHead: "Sowing them",
     steps: [
       "<strong>Check the soil first.</strong> Wait for 60 degrees at planting depth. Beans sprout best closer to 80.",
-      "<strong>Put up the trellis before you sow pole beans.</strong> Doing it later tramples the seedlings. String or netting works, because the vines need something thin to wrap around.",
+      "<strong>Put up the trellis before you sow pole beans.</strong> Doing it later tramples the seedlings. String or netting works, because the vines need something slim they can twine around.",
       "<strong>Sow dry seed 1 inch deep on your town's dates.</strong> Don't soak it. Space bush beans 3 inches apart and pole beans 4 to 6.",
       "<strong>Skip the fertilizer.</strong> Beans get nitrogen from bacteria on their roots, and extra gives you leaves. In a new bed, coat the seed with bean inoculant.",
       "<strong>Water evenly once they flower.</strong> Dry soil or days above about 90 degrees make the flowers drop."

@@ -331,8 +331,8 @@ module.exports = {
     ],
     stretch: [
       ["Picking sets or seed","Choose bulbing varieties suited to the north. Bunching onions never make bulbs."],
-      ["March to early April","Plant firm sets smaller than a dime 1 inch deep and 3 to 4 inches apart. Use bigger sets for green onions.","spade"],
-      ["Or from seed","Start seed indoors 4 to 8 weeks ahead and plant out when seedlings are 3 inches tall."],
+      ["March to early April","Plant firm sets smaller than a dime 1 inch deep and 4 to 6 inches apart. Use bigger sets for green onions.","spade"],
+      ["Or from seed","Start seed indoors about 10 weeks ahead and plant out when seedlings are 3 inches tall."],
       ["Spring and summer","Keep the soil evenly moist and weed often, since onions compete poorly with weeds. Mulch helps with both."],
       ["Feeding","Onions need plenty of nitrogen, but too much gives soft bulbs, thick necks and poor storage.","feed"],
       ["Most tops have fallen over","Pull them and dry them in the shade with good airflow. Don't knock the tops down yourself; it bruises the neck."]
@@ -344,7 +344,7 @@ module.exports = {
         ["No bulbs at all","a bunching variety","grow a bulbing variety for your region."]
       ]],
       ["Storage", [
-        ["Necks turn soft, yellow and water-soaked, then gray mold","neck rot","let tops mature on their own and cure 6 to 10 days before storing."]
+        ["Necks turn soft, yellow and water-soaked, then gray mold","neck rot","let tops mature on their own and cure until the necks are dry before storing."]
       ]]
     ]
   },
@@ -492,12 +492,12 @@ module.exports = {
     ],
     stretch: [
       ["February or March (optional)","Start a tuber early in a 1-gallon pot of fresh potting soil, with plenty of light so it doesn't get leggy.","sprout"],
-      ["Planting day","Wait until the soil has stayed around 60°F for several days, usually late April to the end of May. Plant the tuber eye up, 4 to 6 inches deep, with a stake beside it."],
+      ["Planting day","Wait until the soil has stayed around 60°F for several days, usually late April to the end of May. Plant the tuber eye up, about 6 inches deep, with a stake beside it."],
       ["Until two leaves show","Don't water. The tuber is most likely to rot now."],
       ["Two weeks after planting","Start slug bait or traps and keep it up all season."],
       ["Young plants","Pinch out the sprout between the top pair of leaves so the plant branches."],
       ["Summer","Keep the soil evenly moist but never soggy. Stop feeding by mid-August."],
-      ["After frost","Dig the clumps, wash and dry them, and store them somewhere dark that won't freeze, ideally 34 to 40°F."]
+      ["After frost","Dig the clumps, wash and dry them, and store them somewhere dark that won't freeze, ideally 40 to 50°F."]
     ],
     stages: [
       ["Spring", [

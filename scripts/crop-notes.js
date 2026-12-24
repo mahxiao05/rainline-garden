@@ -707,7 +707,7 @@ const notes = {
   },
 
   artichokes: {
-    keys: [["Crown hardiness","About 15°F, mulched"], ["Spacing","3–4 feet"], ["First buds","Year 1 (Imperial Star)"], ["Biggest risk","Crown rot in winter"]],
+    keys: [["Crown hardiness","About 15°F, mulched"], ["Spacing","3–5 feet"], ["First buds","Year 1 (Imperial Star)"], ["Biggest risk","Crown rot in winter"]],
     sections: [
       ["Perennial or annual",
         "Artichokes are large perennial thistles from the Mediterranean. In mild gardens west of the Cascades, a well-mulched crown can come back for several years, with the biggest harvests from year two on. In colder areas, where crowns freeze, grow them as annuals.",

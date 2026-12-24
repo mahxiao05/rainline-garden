@@ -45,7 +45,7 @@ module.exports = [
 <p>Fall is the busiest harvest season and a planting season at the same time. Typical first frosts are around ${spo.first} in Spokane, ${boi.first} in Boise and ${pdx.first} in Portland, so the east side has to wrap up warm crops weeks before the west.</p>
 <ul>
 <li><strong>Harvest warm crops before frost.</strong> Pick tomatoes, peppers, squash and beans ahead of the first cold night, and bring in winter squash once the skin is hard.</li>
-<li><strong>Plant for next year.</strong> Fall is the time for <a href="${link("articles/planting-garlic-in-the-northwest/")}">garlic</a>, spring bulbs and many perennials, which root in over the cool, damp months.</li>
+<li><strong>Plant for next year.</strong> Fall is the time for <a href="${link("when-to-plant/garlic/")}">garlic</a>, spring bulbs and many perennials, which root in over the cool, damp months.</li>
 <li><strong>Cover the soil.</strong> Sow a <a href="${link("articles/winter-cover-crops/")}">winter cover crop</a> or spread leaves over empty beds so winter rain doesn't wash the soil away. <a href="${link("articles/putting-the-garden-to-bed/")}">Putting the garden to bed</a> has the full checklist.</li>
 </ul>
 <p><strong>Fall tips:</strong> save your fallen leaves for <a href="${link("articles/leaf-mold-from-fall-leaves/")}">leaf mold</a>, write down what did well and what didn't while you still remember, and clear out diseased plants rather than composting them.</p>

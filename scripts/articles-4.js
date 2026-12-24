@@ -273,50 +273,6 @@ ${fig(1)}
 <p>Expect a few years before a real harvest: often two to four for dwarf apples and longer for full-size trees. Picking off the first fruits in the first year or two lets the tree put its energy into roots and branches.</p>`
   },
   {
-    slug: "growing-raspberries-in-the-northwest",
-    topic: "crops",
-    author: "site",
-    title: "Growing Raspberries in the Northwest",
-    description: "Raspberry canes drown in soggy winter soil. Choosing summer- or fall-bearing types, planting on a raised row, and which canes to cut.",
-    crops: ["raspberries"],
-    published: "2026-10-23",
-    quick: () => [
-      ["Which type", "Summer-bearing for one big July crop; fall-bearing for a late crop and easier pruning."],
-      ["Plant", "In early spring, in a raised row 8 to 12 inches high so roots never sit in winter wet."],
-      ["Prune", "Summer-bearing: cut fruited canes after harvest. Fall-bearing: cut all canes in late winter."]
-    ],
-    body: ({ link, fig }) => `
-<p>Raspberries are one of the easiest fruits to grow in the Northwest, and one of the most worth growing, since store-bought berries are expensive and fragile. A single short row of canes can give more than you can eat fresh.</p>
-<p>Raspberries love the Northwest. Cool nights, mild summers and long days suit them so well that northwest Washington grows a large share of the country's red raspberries. A home patch planted well can produce for ten years or more.</p>
-<p>The two things that decide success are drainage and pruning. Get those right and raspberries are one of the most rewarding fruits you can grow here.</p>
-<h2>Summer-bearing or fall-bearing?</h2>
-<p>Raspberry canes live for two years. In the first year a new cane grows tall and leafy; in the second it fruits and then dies. That cycle gives two main types:</p>
-<ul>
-<li><strong>Summer-bearing</strong> (floricane) raspberries fruit once, in late June and July, on last year's canes. They give the biggest single crop. Meeker and Tulameen are long-time Northwest favorites, and Cascade Delight was bred to handle wetter soils.</li>
-<li><strong>Fall-bearing</strong> (primocane or everbearing) raspberries fruit in late summer and fall on the tips of this year's canes. Heritage and Caroline are common picks. They're simpler to prune, and the late crop misses the July glut. In the coolest coastal and mountain gardens, fall rain and early frost can cut the harvest short.</li>
-</ul>
-<p>Many gardeners plant some of each to stretch the season from early summer to the first frost.</p>
-<h2>Drainage comes first</h2>
-<p>The main killer of raspberries in western Oregon and Washington is root rot, a soil-borne disease that thrives in roots sitting in wet, heavy soil over winter. Canes wilt and die in patches, often in the second or third year.</p>
-<p>The fix is to plant where water never stands, and to raise the rows. A mounded row or raised bed 8 to 12 inches high, with plenty of compost mixed in, keeps the crowns out of the winter wet. If you've lost raspberries before in the same spot, start a new row somewhere else.</p>
-<h2>Planting</h2>
-<p>Plant bare-root canes or potted plants in early spring, about 2 to 3 feet apart in a row, with rows 6 to 8 feet apart so you can walk and pick between them. Set them at the same depth they grew in the nursery, water well, and cut bare-root canes back to about 6 inches to push new growth from the roots. Raspberries spread by underground runners, so give the row an edge you can mow along. Full sun gives the sweetest berries.</p>
-<h2>A simple trellis</h2>
-<p>Canes flop when they're loaded with fruit. Two wires running down each side of the row, held about 3 to 4 feet up on posts or crossbars, keep canes upright and berries off the ground. Put the trellis in when you plant; it's much harder to add later.</p>
-<h2>Pruning, the easy way</h2>
-<p><strong>Summer-bearing:</strong> right after harvest, cut every cane that just fruited down to the ground. They're easy to spot: grayer, with dried fruiting stems. Leave the green new canes. In late winter, thin those to the strongest canes, about 4 to 6 inches apart, and trim tips that have grown above the trellis.</p>
-<p><strong>Fall-bearing:</strong> in late winter, cut all canes to the ground. You'll get one fall crop on the new growth, with no sorting of old and new canes. (You can instead leave the lower parts of the canes for a small early-summer crop too, but most home growers prefer the simple mow-down.)</p>
-${fig(1)}
-<h2>Picking</h2>
-<p>A ripe raspberry slides off its core with the lightest tug. If you have to pull, it isn't ready; give it another day. Pick every day or two at the peak of the season, in the cool of the morning when you can, and use a shallow container so the berries on the bottom don't get crushed. Raspberries don't keep long. Eat them within a day or two, or freeze them: spread them in a single layer on a tray, freeze until hard, then tip them into bags. That way they stay separate instead of freezing into a block.</p>
-<h2>Feeding, watering and pests</h2>
-<p>Spread compost along the row each spring. Raspberries are shallow-rooted, so they need steady water from flowering through harvest: a soaker hose or drip line under mulch is ideal, and keeping the leaves dry helps prevent fruit mold.</p>
-<p>The main fruit pest is spotted wing drosophila, a tiny fruit fly that lays eggs in ripening berries. Pick every day or two during harvest, don't leave overripe or fallen berries in the patch, and refrigerate what you pick straight away. Birds are the other thieves; light netting over the row helps in heavy years.</p>
-<h2>When an old patch slows down</h2>
-<p>Even a well-kept patch gets crowded and less productive after many years, or picks up root rot or virus problems that make canes weak and berries crumbly. When that happens, the best answer is usually a fresh start: buy new, certified disease-free plants and put them in a new, well-drained spot rather than replanting into the old row. Taking suckers from a tired patch tends to bring its problems along.</p>
-<p>See the <a href="${link("when-to-plant/raspberries/")}">raspberry planting guide</a> for planting dates in your town.</p>`
-  },
-  {
     slug: "cabbage-worms-and-aphids",
     topic: "problems",
     author: "site",

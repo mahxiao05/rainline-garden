@@ -30,14 +30,14 @@ module.exports = {
   },
 
   garlic: {
-    keys: [["Winter cold needed", "6–8 weeks below 40°F"], ["Soil pH", "6.0–7.0"], ["Feed", "Early spring, stop by late May"], ["Stop watering", "2 weeks before harvest"], ["Dig when", "3–4 lower leaves are brown"], ["Store", "Cool room, not the fridge"]],
+    keys: [["Winter cold needed", "6–8 weeks below 40°F"], ["Soil pH", "6.0–7.0"], ["Feed", "Early spring, stop by mid-May"], ["Stop watering", "2 weeks before harvest"], ["Dig when", "3–4 lower leaves are brown"], ["Store", "Cool room, not the fridge"]],
     sections: [
       ["Why garlic is planted in fall",
         "A garlic clove needs a long spell of cold before it will divide into a new bulb with cloves. This is called vernalization, and it takes roughly six to eight weeks of temperatures below about 40°F, with hardneck types needing the most. Northwest winters provide that easily. Garlic planted in spring, or kept somewhere warm, often grows into a single round bulb with no cloves at all.",
         "Fall planting also gives cloves time to grow roots before the ground gets cold. Aim for a few weeks of rooting before a hard freeze; the green shoots may poke up in fall, and that's fine."],
       ["Leaves now, bulb later",
         "Bulb size is set mostly by how much leaf the plant grows before it starts bulbing. Lengthening days and warming weather in late spring switch the plant from making leaves to filling the bulb, and each leaf becomes one of the papery wrappers around it. Anything that grows bigger, healthier leaves by early June, like good soil, steady moisture and spring feeding, means bigger heads.",
-        "Feed with a nitrogen fertilizer when growth picks up in early spring and again a few weeks later, then stop by late May. Late nitrogen keeps the plant leafy and delays bulbing."],
+        "Feed with a nitrogen fertilizer when growth picks up in early spring, then once more, lightly, just before the bulbs start to swell in early May. Stop by mid-May. Late nitrogen keeps the plant leafy and delays bulbing."],
       ["Soil and water",
         "Garlic wants loose, well-drained soil with a pH of about 6.0 to 7.0 and plenty of compost. Cloves sitting in waterlogged winter soil rot, so raised beds help on heavy clay. Keep the soil moist in dry springs, roughly an inch of water a week, and stop watering about two weeks before harvest so the wrappers dry and tighten."],
       ["Scapes",
@@ -46,7 +46,7 @@ module.exports = {
         "Rust shows up as orange spots on leaves in wet springs and is mostly cosmetic. The serious one is white rot, a soil fungus that turns roots and bulbs to white, fluffy mush. Its resting bodies survive in soil for 20 years or more, and once a bed has it, garlic and onions can't be grown there. It arrives on infected cloves or in soil carried on tools and boots, so start with clean seed garlic from a reputable grower, and never plant cloves from a bulb that looked soft or moldy."],
       ["Harvest, curing and storage",
         "Dig when the lowest three or four leaves have turned brown but five or six are still green, usually late June to mid-July. Each green leaf is a wrapper still protecting the bulb. Wait too long and the wrappers break down and the cloves start to separate, which shortens storage.",
-        "Cure whole plants in a shady, airy spot for two to four weeks until the necks are dry and tight, then trim. Store at cool room temperature with moderate humidity. Avoid the fridge: temperatures around 40 to 50°F tell cloves that winter is over and trigger sprouting. Softnecks usually keep six to nine months, hardnecks three to six."]
+        "Cure whole plants in a shady, airy spot for two to three weeks until the necks are dry and tight, then trim. Store at cool room temperature with moderate humidity. Avoid the fridge: temperatures around 40 to 50°F tell cloves that winter is over and trigger sprouting. Softnecks usually keep six to nine months, hardnecks three to six."]
     ],
     faq: [
       ["Can I plant garlic from the grocery store?", "It may grow, but it's a gamble. Store garlic is usually a softneck variety grown for a mild climate, may be treated to slow sprouting, and can carry diseases like white rot into your soil, where they last for decades. Seed garlic from a garden center or grower is a better bet."],
@@ -57,16 +57,16 @@ module.exports = {
   },
 
   blueberries: {
-    keys: [["Soil pH", "4.5–5.5"], ["Nitrogen type", "Ammonium, not nitrate"], ["Mulch", "2–4 inches sawdust or bark"], ["Water", "1–2 inches a week in summer"], ["Most fruitful canes", "3–6 years old"], ["Full crops", "By year 5"]],
+    keys: [["Soil pH", "4.5–5.5"], ["Nitrogen type", "Ammonium, not nitrate"], ["Mulch", "2–4 inches sawdust or bark"], ["Water", "1–2 inches a week in summer"], ["Most fruitful canes", "3–6 years old"], ["Full crops", "About year 7"]],
     sections: [
       ["Acidic soil is the whole game",
         "Blueberries need acidic soil, with a pH of about 4.5 to 5.5. Many Northwest soils west of the Cascades are already close, but soils east of the mountains are often neutral or alkaline. Test before you plant. At the wrong pH, blueberries can't take up iron and other nutrients, and the classic symptom is yellow leaves with green veins.",
         "To lower pH, mix elemental sulfur into the soil. Soil bacteria slowly turn it into acid, which takes months, so ideally add it the season before planting and retest. Avoid aluminum sulfate, which acts faster but can build up to levels that harm the roots. If your soil is alkaline, growing in large containers or raised beds of acidic mix is often easier than fighting it."],
       ["Shallow, fussy roots",
-        "Blueberry roots are fine, shallow, and have no root hairs. Instead they rely on partnerships with soil fungi to absorb water and nutrients, and those fungi do best in soil rich in organic matter. That's why growers work peat or acidic compost into the planting area and keep 2 to 4 inches of sawdust or bark mulch over the roots. The mulch keeps them cool and moist and slowly adds organic matter.",
+        "Blueberry roots are fine, shallow, and have no root hairs. Instead they rely on partnerships with soil fungi to absorb water and nutrients, and those fungi do best in soil rich in organic matter. That's why growers work aged fir or pine sawdust or bark into the planting area and keep 2 to 4 inches of sawdust or bark mulch over the roots. The mulch keeps them cool and moist and slowly adds organic matter.",
         "Shallow roots also dry out fast. Give them about an inch or two of water a week in summer, especially while berries are swelling, ideally through drip irrigation."],
       ["Feeding",
-        "Blueberries take up nitrogen best as ammonium, so use a fertilizer made for acid-loving plants or ammonium sulfate rather than nitrate fertilizers. Split it into two or three small doses from early to late spring. Too much at once burns the shallow roots. Skip fresh manure, which is salty and tends to raise pH."],
+        "Blueberries take up nitrogen best as ammonium, so use a fertilizer made for acid-loving plants or ammonium sulfate rather than nitrate fertilizers. Split it into two or three small doses from early to late spring. Too much at once burns the shallow roots. Stop feeding by the end of July, so the bush can harden off for winter. Skip manure, mushroom compost and yard-waste compost, which are often salty and raise the pH."],
       ["Pollination and pruning",
         "Northern highbush blueberries are partly self-fertile, but planting two or more varieties that bloom at the same time gives bigger berries and heavier crops through cross-pollination. They also need a winter chill of roughly 800 to 1,000 hours below 45°F, which Northwest winters easily provide.",
         "Fruit forms on wood that grew the previous summer, and canes are most productive at about three to six years old. Each winter after the plants are established, remove a few of the oldest, grayest canes at the base and thin out weak, twiggy growth. That keeps young, fruitful canes coming."],
@@ -79,41 +79,41 @@ module.exports = {
       ["Why are my blueberry leaves turning yellow?", "Yellow leaves with green veins usually mean the soil pH is too high, so the plant can't take up iron. Test the soil; if it's above about 5.5, work in elemental sulfur and switch to an acid-plant fertilizer. Overall pale leaves can also mean the plant simply needs nitrogen."],
       ["Do I need two blueberry bushes?", "One bush will fruit, but two or more varieties that bloom at the same time give bigger berries and heavier crops through cross-pollination. Choosing early, mid and late varieties also spreads the harvest over the summer."],
       ["Do coffee grounds make soil acidic enough for blueberries?", "Not reliably. Brewed grounds are close to neutral and change soil pH very little. They're fine as mulch or compost, but use elemental sulfur to actually lower pH, and test to confirm."],
-      ["How long until blueberries produce?", "Expect small crops in the second or third year and full crops by about year five. Picking off the flowers in the first year helps the plant build roots, and a healthy bush can produce for decades."]
+      ["How long until blueberries produce?", "Expect a small crop a year or two after planting and full crops from about year seven. Picking off the flowers in the first year helps the plant build roots, and a healthy bush can produce for decades."]
     ]
   },
 
   strawberries: {
-    keys: [["Soil pH", "5.5–6.5"], ["Crown depth", "Right at the soil surface"], ["Feed June-bearers", "After harvest"], ["Day-neutrals slow", "Above 85°F"], ["Replace plants", "Every 3–4 years"], ["Biggest risk", "Gray mold at bloom"]],
+    keys: [["Soil pH", "5.5–6.5"], ["Crown depth", "Right at the soil surface"], ["Feed June-bearers", "After harvest"], ["Day-neutrals slow", "Around 90°F"], ["Replace plants", "Every 3–5 years"], ["Biggest risk", "Gray mold at bloom"]],
     sections: [
       ["June-bearers, everbearers and day-neutrals",
         "The kind of strawberry decides when you get fruit. June-bearing varieties, like Hood and Shuksan, form next year's flower buds in late summer and fall, when days shorten and nights cool, and they fruit once, in a big flush in early summer.",
-        "Day-neutral varieties, like Albion and Seascape, form flowers regardless of day length as long as temperatures are moderate, so they fruit from early summer into fall. They slow down in hot spells above about 85°F, which is rarely a problem near the coast or in Puget Sound. Everbearers fall in between, with a summer crop and a fall crop."],
+        "Day-neutral varieties, like Albion and Seascape, form flowers regardless of day length as long as temperatures are moderate, so they fruit from early summer into fall. They stop flowering in hot spells of about 90°F and up, which is rarely a problem near the coast or in Puget Sound. Everbearers fall in between, with a summer crop and a fall crop."],
       ["Soil and planting",
         "Strawberries want well-drained soil with a pH of about 5.5 to 6.5 and plenty of compost. Raised rows help a lot in wet winters, since crowns rot in soggy ground. Avoid beds where tomatoes, potatoes, peppers or eggplant grew in the last few years, since they share Verticillium wilt, a soil fungus that also kills strawberries.",
         "Planting depth matters more than with most plants. The crown, where the leaves meet the roots, has to sit right at the soil surface. Buried crowns rot, and exposed roots dry out."],
       ["Feeding and water",
         "For June-bearers, the main feeding comes after harvest, because that's when the plant builds the buds for next year's crop. A lot of nitrogen in spring mostly grows leaves and soft fruit that's more prone to rot. Day-neutrals fruit all season, so give them small, regular feedings instead.",
-        "Keep the soil evenly moist, about an inch of water a week while plants flower and fruit, and water at the base in the morning so leaves and berries dry quickly."],
+        "Keep the soil evenly moist, about 1 to 1½ inches of water a week while plants flower and fruit, and water at the base in the morning so leaves and berries dry quickly."],
       ["Gray mold and other problems",
         "Gray mold (Botrytis) is the main strawberry disease in the Northwest. It infects the flowers during wet weather at bloom, then sits quietly until the fruit ripens and turns to gray fuzz. Straw mulch to keep berries off the soil, spacing for airflow, picking often and removing moldy fruit right away all help.",
         "Slugs eat ripe berries, root weevils notch leaf edges and their larvae feed on roots, and spotted wing drosophila can infest day-neutral berries in late summer. Picking ripe fruit promptly limits all three."],
       ["Keeping a bed productive",
-        "Strawberry plants are most productive in their second and third years, then decline as viruses and root diseases build up. Plan to replace them every three or four years with new, certified virus-free plants in a fresh spot rather than replanting runners from an old bed.",
-        "Renovate June-bearers right after harvest: cut the leaves off about an inch above the crowns, thin crowded plants, remove weeds, feed and water. The plants regrow clean foliage and build strong buds for next year."],
+        "Strawberry plants are most productive in their second and third years, then decline as viruses and root diseases build up. Plan to replace them every three to five years with new, certified virus-free plants in a fresh spot rather than replanting runners from an old bed.",
+        "Renovate June-bearers every summer: one or two weeks after the last picking, cut the leaves off about 2 inches above the crowns, thin crowded plants, remove weeds, feed and water. The plants regrow clean foliage and build strong buds for next year."],
       ["Harvest",
         "Strawberries stop ripening once picked, so harvest them fully red. Pick in the cool of the morning with the cap attached, refrigerate right away, and wash only just before eating. They keep a few days at most."]
     ],
     faq: [
       ["Why do my strawberries only fruit in June?", "You probably have a June-bearing variety. They form flower buds as days shorten in late summer and fall, and fruit once the next spring. For berries into fall, add a day-neutral variety like Albion or Seascape."],
-      ["Should I cut off strawberry runners?", "In the first year, yes for June-bearers, so the plants build strong crowns. After that, let a few root to fill gaps and remove the rest. Day-neutral varieties make fewer runners, and pinching them keeps fruit coming."],
-      ["How long do strawberry plants last?", "Usually three to four good years. After that, yields drop as viruses and root diseases build up. Replace them with new certified plants, ideally in a different bed."],
+      ["Should I cut off strawberry runners?", "It depends on the kind. June-bearers do best in a row 12 to 18 inches wide, so let the early runners root there and cut off any that form after the start of September or wander outside the row. On day-neutrals, cut every runner, which keeps fruit coming."],
+      ["How long do strawberry plants last?", "Usually three to five good years. After that, yields drop as viruses and root diseases build up. Replace them with new certified plants, ideally in a different bed."],
       ["Why are my strawberries rotting before they ripen?", "Gray mold, which infects the flowers in wet weather and shows up as the fruit ripens. Mulch with straw, space plants for airflow, water at the base in the morning, and pick and discard moldy berries promptly."]
     ]
   },
 
   raspberries: {
-    keys: [["Soil pH", "5.6–6.2"], ["Raised row", "10–12 inches high"], ["Each cane lives", "2 years"], ["Water", "1–2 inches a week in fruit"], ["Root-rot resistant", "Cascade Bounty, Cascade Delight"], ["Picked berries keep", "2–3 days"]],
+    keys: [["Soil pH", "5.6–6.5"], ["Raised row", "10–12 inches high"], ["Each cane lives", "2 years"], ["Water", "1–2 inches a week in fruit"], ["Root-rot resistant", "Cascade Bounty, Cascade Delight"], ["Picked berries keep", "2–3 days"]],
     sections: [
       ["How raspberry canes work",
         "Raspberry roots live for many years, but each cane lives only two. In its first year a cane (a primocane) grows leaves; in its second year (as a floricane) it fruits and then dies. Summer-bearing varieties like Meeker and Tulameen fruit only on second-year canes. Fall-bearing varieties like Heritage also fruit at the tips of first-year canes in late summer and fall.",
@@ -122,7 +122,7 @@ module.exports = {
         "Phytophthora root rot is the most common reason raspberries die in the Northwest. This water mold thrives in soil that stays saturated, which describes much of the region in winter. Infected plants send up weak new canes that wilt and die, and the roots turn reddish-brown inside.",
         "Plant in a raised row or bed at least 10 to 12 inches high, and never in a low spot where water collects. Variety matters too: Cascade Bounty and Cascade Delight are very resistant, while Meeker is moderately so. Avoid beds where tomatoes or potatoes grew recently, since they share Verticillium wilt."],
       ["Soil, water and feeding",
-        "Raspberries prefer a slightly acidic soil, with a pH of about 5.6 to 6.2, rich in organic matter. Give them an inch or two of water a week while fruit is forming, through drip lines or soaker hoses, so the canes and berries stay dry. Feed in early spring, when new growth starts."],
+        "Raspberries prefer a slightly acidic soil, with a pH of about 5.6 to 6.5, rich in organic matter. Give them an inch or two of water a week while fruit is forming, through drip lines or soaker hoses, so the canes and berries stay dry. Feed in early spring, when new growth starts."],
       ["Pests",
         "Spotted wing drosophila, a small fruit fly, lays eggs in ripening raspberries, and fall-bearing crops are hit hardest. Pick every two days, collect any overripe fruit, and chill berries quickly. Root weevils and cane diseases also show up, but good airflow from thinning and trellising prevents most cane problems."],
       ["Harvest",
@@ -131,7 +131,7 @@ module.exports = {
     faq: [
       ["Why are my raspberry canes dying?", "If they're canes that fruited last summer, that's normal: each cane dies after its second year. If new canes are wilting and dying, suspect root rot from soggy soil. Move the planting to a raised bed and choose a resistant variety like Cascade Bounty or Cascade Delight."],
       ["How do I prune summer-bearing vs. fall-bearing raspberries?", "For summer-bearers, cut canes that just fruited to the ground after harvest and thin the new canes. For fall-bearers, mow or cut all canes to the ground in late winter for a single late-summer crop."],
-      ["How long do raspberry plants last?", "A well-drained planting can produce for ten years or more, since the roots keep sending up new canes. Plantings in wet soil often decline within a few years because of root rot."]
+      ["How long do raspberry plants last?", "A well-drained planting usually produces for somewhere between five and fifteen years, since the roots keep sending up new canes. Plantings in wet soil often decline within a few years because of root rot."]
     ]
   },
 
@@ -341,11 +341,11 @@ module.exports = {
   },
 
   potatoes: {
-    keys: [["Plant when soil is", "45°F+"], ["Tubers form best", "Soil 60–70°F"], ["Soil pH", "5.0–6.5 (scab drops at 5.2)"], ["Seed pieces", "1½–2 oz, 1–2 eyes"], ["Water", "1–2 inches a week, even"], ["Store", "Dark, 40–45°F"]],
+    keys: [["Plant when soil is", "45°F+"], ["Tubers form best", "Soil 60–70°F"], ["Soil pH", "5.0–6.5 (scab drops at 5.2)"], ["Seed pieces", "About 2 oz, 2–3 eyes"], ["Water", "1–2 inches a week, even"], ["Store", "Dark, 40–45°F"]],
     sections: [
       ["Start with certified seed potatoes",
         "Potatoes are grown from pieces of tubers, so diseases and viruses travel with them. Certified seed potatoes are inspected and tested for these problems. Grocery potatoes may carry diseases, and some are treated to slow sprouting.",
-        "Cut large seed potatoes into pieces of about 1½ to 2 ounces, each with at least one or two eyes, and let them dry a day or two before planting. Pre-sprouting them in a bright, cool room for two to four weeks (called chitting) gives a faster, earlier crop."],
+        "Cut large seed potatoes into pieces of about 2 ounces, each with two or three eyes, and let them dry a day or two before planting. Pre-sprouting them in a bright, cool room for two to four weeks (called chitting) gives a faster, earlier crop."],
       ["Soil pH and scab",
         "Potatoes tolerate acidic soil, with a pH of about 5.0 to 6.5. Common scab, the rough, corky patches on the skin, is caused by soil bacteria that are much less active at a pH of 5.2 or below. So don't lime before potatoes, and avoid fresh manure, which also encourages scab. Keeping the soil moist for the first several weeks after tubers start forming also reduces it."],
       ["Temperature and tuber formation",
@@ -391,7 +391,7 @@ module.exports = {
   },
 
   onions: {
-    keys: [["Type for here", "Long-day"], ["Bulbing starts at", "14–16 hour days"], ["Sets", "Smaller than ¾ inch"], ["Soil pH", "6.0–7.0"], ["Harvest when", "Half the tops fall"], ["Cure", "2–3 weeks"]],
+    keys: [["Type for here", "Long-day"], ["Bulbing starts at", "14–16 hour days"], ["Sets", "Smaller than ¾ inch"], ["Soil pH", "6.0–7.0"], ["Harvest when", "Half the tops fall"], ["Cure", "1–3 weeks, until necks are dry"]],
     sections: [
       ["Day length decides the bulb",
         "Onions start forming bulbs when days reach a certain length, and varieties are grouped by that trigger. Long-day onions bulb when days reach about 14 to 16 hours and are the right choice for the Northwest's long summer days. Short-day onions, bred for the South, bulb too early here and stay small. Check the packet or set label for long-day or day-neutral varieties."],
@@ -404,12 +404,12 @@ module.exports = {
       ["Soil and water",
         "Onions have shallow roots, so they need loose, fertile soil with a pH of about 6.0 to 7.0 and steady moisture, about an inch a week, until the bulbs size up. Stop watering once the tops start to fall over. Onion thrips, tiny insects that leave silvery streaks on the leaves, are worst in hot, dry weather east of the Cascades."],
       ["Harvest, curing and storage",
-        "When most of the tops have fallen over, pull the onions. Cure them in a dry, airy, shaded spot for 6 to 10 days, until the necks are completely dry and tight. A properly dried neck seals out neck rot, the main cause of onions rotting in storage. Store storage onions cool and dry, ideally just above freezing with low humidity."]
+        "When most of the tops have fallen over, pull the onions. Cure them in a dry, airy, shaded spot until the necks are completely dry and tight, about one week in hot, dry weather and up to three when it's damp. A properly dried neck seals out neck rot, the main cause of onions rotting in storage. Store storage onions cool and dry, ideally just above freezing with low humidity."]
     ],
     faq: [
       ["Why are my onions so small?", "Usually the plants had too few leaves when bulbing started, because they went in late, were crowded or had to compete with weeds. The wrong day-length type can also cause it: grow long-day varieties in the Northwest."],
       ["Why did my onions bolt?", "A long cold spell after plants reached a certain size tricked them into flowering. Large sets are especially prone to it. Use small sets, and use bolted onions first, since they won't store."],
-      ["Should I grow onions from sets, transplants or seed?", "Sets are the easiest and earliest, but large ones may bolt. Transplants give bigger bulbs and a wider choice of varieties. Seed is cheapest and has the most variety, but it needs an early start indoors, about 10 to 12 weeks before planting out."]
+      ["Should I grow onions from sets, transplants or seed?", "Sets are the easiest and earliest, but large ones may bolt. Transplants give bigger bulbs and a wider choice of varieties. Seed is cheapest and has the most variety, but it needs an early start indoors, about 10 weeks before planting out."]
     ]
   },
 
@@ -505,13 +505,13 @@ module.exports = {
       ["What you're planting",
         "Dahlias grow from tuberous roots, native to the highlands of Mexico. New shoots come only from the crown, the old stem where the tubers attach, so a tuber with no piece of crown and no eye will never sprout. Look for firm tubers with a visible eye or a bit of crown tissue."],
       ["Warm soil and dry feet",
-        "Tubers rot in cold, wet soil, so plant once the soil has warmed to about 60°F, usually late April or May in the Northwest. Don't water after planting until shoots appear; the tuber has all the moisture it needs, and extra water just invites rot. Once plants are growing, water deeply about once a week."],
+        "Tubers rot in cold, wet soil, so plant once the soil has warmed to about 60°F, usually mid-April through May in the Northwest. Don't water after planting until shoots appear; the tuber has all the moisture it needs, and extra water just invites rot. Once plants are growing, water deeply about once a week."],
       ["Pinching for more flowers",
         "When a young plant has three or four pairs of leaves, pinch out the central growing tip. The plant then branches into several stems, giving more flowers on longer stems. Deadhead regularly: spent blooms are cone-shaped and pointed, while buds are round. Removing spent flowers keeps the plant from setting seed, so it keeps blooming until frost."],
       ["Feeding",
-        "Use a fertilizer that's low in nitrogen and higher in phosphorus and potassium. Too much nitrogen grows lush leaves, weak stems, fewer flowers, and tubers that store poorly over winter."],
+        "Use a fertilizer that's low in nitrogen and higher in phosphorus and potassium. Too much nitrogen grows lush leaves, weak stems, fewer flowers, and tubers that store poorly over winter. Stop feeding in mid-August."],
       ["Winter: dig or leave?",
-        "Frozen tubers die. West of the Cascades, dahlias in well-drained soil often survive winter in the ground under a thick layer of mulch. In heavy, wet clay or in colder areas, dig them after frost blackens the leaves. Let the clumps dry a few days, then store them at 40 to 50°F in barely damp wood shavings, peat or vermiculite. Check them monthly for rot or shriveling."],
+        "Frozen tubers die. West of the Cascades, dahlias in well-drained soil often survive winter in the ground under a thick layer of mulch. In heavy, wet clay or in colder areas, dig them in fall. Most people wait until frost blackens the leaves, but you don't have to if wet weather is setting in. Let the clumps dry a few days, then store them at 40 to 50°F in barely damp wood shavings, peat or vermiculite. Check them monthly for rot or shriveling."],
       ["Pests and problems",
         "Slugs and earwigs chew young shoots and petals. Powdery mildew shows up late in the season. Plants with mottled, streaked or crinkled leaves and stunted growth may have a virus. There's no cure, so discard them to keep it from spreading. Dahlias grown from seed don't come true, which is why named varieties are sold as tubers."]
     ],

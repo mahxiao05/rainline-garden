@@ -2955,6 +2955,7 @@ body:has(.nf-hero), body:has(.nf-hero) > main { background: var(--night); }
   .pair-table, .pair-table tbody { display: block; }
   .pair-table thead { display: block; position: sticky; top: 60px; z-index: 2; background: var(--bg); }
   .pair-table tr { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .pair-table.two tr { grid-template-columns: repeat(2, 1fr); }
   .pair-table thead th:first-child { display: none; }
   .pair-table th, .pair-table td { padding: 6px 8px 10px 0; font-size: .92rem; border: 0; }
   .pair-table tbody th { grid-column: 1 / -1; padding: 10px 0 0; font-size: .82rem; }
@@ -2966,7 +2967,10 @@ body:has(.nf-hero), body:has(.nf-hero) > main { background: var(--night); }
 .pair-warn{border:2px solid var(--ochre);border-radius:14px;background:var(--paper);padding:14px 16px;margin:18px 0}
 .pair-warn h2{margin:0 0 6px;font-size:1.15rem}
 .pair-warn p{margin:0}
-.sources{margin:28px 0 8px;font-size:.92rem}
+.sources{margin:28px 0 24px;font-size:.92rem}
 .sources h2{font-size:1.1rem;margin-bottom:6px}
 .sources ul{margin:0;padding-left:1.2em}
 .sources li{margin:4px 0}
+/* Parts of old growing articles, now on their plant's page */
+.more-guide h3{margin-top:1.4em}
+.mg-by{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:.95rem;color:var(--muted)}

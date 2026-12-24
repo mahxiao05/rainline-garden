@@ -17,7 +17,7 @@ const D = require("../assets/data.js");
 const P = require("../assets/plan.js");
 const CHORES = require("./chores.js");
 const CLIMATE = require("./climate-normals.js");
-const ARTICLES = require("./articles-5.js").concat(require("./articles-4.js"), require("./articles-3.js"), require("./articles-2.js"), require("./articles.js"));
+const ARTICLES = require("./articles-7.js").concat(require("./articles-6.js"), require("./articles-5.js"), require("./articles-4.js"), require("./articles-3.js"), require("./articles-2.js"), require("./articles.js"));
 const { REGIONS } = require("./monthly-email.js");
 
 const S = "https://rainlinegarden.org";
@@ -26,13 +26,13 @@ const PHOTO_DIR = path.join(__dirname, "..", "assets", "img", "photos");
 
 // Header photo for each month = that month's article photo (max approved the set 2026-11-09).
 const MONTH_PHOTO = ["winter-pruning-apple-and-pear-trees", "planting-bare-root-fruit-trees", "starting-seeds-indoors",
-  "growing-peas-in-the-northwest", "best-tomatoes-for-the-northwest", "growing-strawberries-in-the-northwest",
-  "growing-blueberries-in-the-northwest", "harvesting-and-preserving-herbs", "fall-and-winter-vegetable-garden",
+  "growing-peas-in-the-northwest", "best-tomatoes-for-the-northwest", "best-strawberries-for-the-northwest",
+  "best-blueberries-for-the-northwest", "harvesting-and-preserving-herbs", "fall-and-winter-vegetable-garden",
   "planting-garlic-in-the-northwest", "leaf-mold-from-fall-leaves", "putting-the-garden-to-bed"];
 // "Read next" article for each month (never the same as the header photo's article).
 const READ_NEXT = ["crop-rotation-for-small-gardens", "starting-seeds-indoors", "soil-temperature", "hardening-off-seedlings",
   "succession-planting", "watering-vegetables-in-dry-summers", "fall-and-winter-vegetable-garden", "tomato-late-blight",
-  "planting-garlic-in-the-northwest", "winter-cover-crops", "composting-in-a-rainy-climate", "raised-beds-for-rainy-gardens"];
+  "leaf-mold-from-fall-leaves", "winter-cover-crops", "composting-in-a-rainy-climate", "raised-beds-for-rainy-gardens"];
 const KINDS = [["harvest", "Harvest", "🧺"], ["care", "Garden care", "🍂"], ["pests", "Pests and problems", "🐌"], ["perennial", "Fruit, berries and flowers", "🍓"]];
 
 const FIR = "#173B2E", MOSS = "#1F5C45", INK = "#1B2420", MUTED = "#58625C", LINE = "#DED9CC", BG = "#FAF7F0", OCHRE = "#C2603A", LIME = "#C6F06A", SAND = "#F5EEDF";

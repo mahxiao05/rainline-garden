@@ -46,7 +46,7 @@ module.exports = [
         ["Cover radishes, turnips and brassicas with row cover at planting to keep root maggot flies off."]],
       perennial: [["Plant strawberries, blueberries and raspberries.", "west"], ["Feed blueberries with an acid fertilizer as buds swell."],
         ["Divide crowded perennials and chives."]]
-    }, articles: ["soil-temperature", "slugs", "hardening-off-seedlings", "growing-peas-in-the-northwest"] },
+    }, articles: ["soil-temperature", "slugs", "hardening-off-seedlings", "best-strawberries-for-the-northwest"] },
   { m: 4, intro: "Busy and changeable. West-side cool crops go out in force; the eastern valleys catch up; the high desert can still see hard frost.",
     tasks: {
       plant: [["Set out broccoli, cabbage, kale and lettuce starts.", "west"], ["Sow carrots, beets, chard and more lettuce and radishes every couple of weeks."],
@@ -75,7 +75,7 @@ module.exports = [
         ["Thin carrots and beets sown in spring."], ["Stake or cage tomatoes at planting time."], ["Start regular watering as rain tapers off; water deeply, not often."]],
       pests: [["Cover young squash and cucumbers with row cover until they flower, to stop cucumber beetles."],
         ["Check the undersides of brassica leaves for cabbage worm eggs and caterpillars."], ["Hand-pick slugs on damp evenings.", "west"]],
-      perennial: [["Pinch out the first strawberry runners so plants put energy into fruit."], ["Net blueberries and cherries before they ripen; birds find them fast."],
+      perennial: [["Cut runners off day-neutral strawberries; let June-bearers' runners root inside the row."], ["Net blueberries and cherries before they ripen; birds find them fast."],
         ["Plant out dahlias and other summer bulbs."]]
     }, articles: ["soil-temperature", "best-tomatoes-for-the-northwest", "container-vegetable-gardening"] },
   { m: 6, intro: "Long days and the start of the dry season. Watering becomes the main job, especially east of the Cascades.",
@@ -112,14 +112,14 @@ module.exports = [
         ["Sow overwintering onions late in the month.", "west"], ["Sow fall greens early in the month.", "high"]],
       indoor: [["Start lettuce and other greens in trays if the ground is too hot for them to sprout."]],
       harvest: [["Tomatoes, peppers, corn, beans and squash. Pick often to keep plants producing."], ["Potatoes once the vines die back."],
-        ["Onions once the tops fall over; cure them for two weeks before storing."], ["Melons when they slip easily from the vine.", "east"]],
+        ["Onions once the tops fall over; cure them until the necks are dry before storing."], ["Melons when they slip easily from the vine.", "east"]],
       care: [["Keep watering through dry spells, especially new fall plantings."], ["Plan for overwintering crops west of the Cascades, like kale, leeks and overwintering cauliflower.", "west"],
         ["Save seed from open-pollinated beans and tomatoes."]],
       pests: [["Late blight risk rises as nights cool and dew gets heavier.", "west"], ["Keep brassica starts under netting; cabbage moths are at their peak."],
         ["Yellowjackets get bold around ripe fruit; pick fruit promptly."]],
       perennial: [["Prune summer-fruiting raspberries if you haven't."], ["Take strawberry runners to make new plants for next year."],
         ["Order spring bulbs like tulips and daffodils for fall planting."]]
-    }, articles: ["fall-and-winter-vegetable-garden", "best-tomatoes-for-the-northwest", "growing-potatoes-in-the-northwest"] },
+    }, articles: ["fall-and-winter-vegetable-garden", "best-tomatoes-for-the-northwest", "succession-planting"] },
   { m: 9, intro: "Harvest keeps going on the west side; frost arrives east of the Cascades and in the high desert. Time to put beds to rest.",
     tasks: {
       plant: [["Plant a cover crop, such as crimson clover or cereal rye, in emptied beds."], ["Sow spinach and mâche early in the month for overwintering.", "west"],
@@ -132,7 +132,7 @@ module.exports = [
       pests: [["Pull and bag tomato and potato vines with late blight; don't compost them."], ["Slugs come back with the fall rains.", "west"]],
       perennial: [["Plant and divide perennials; fall rain gets them established.", "west"], ["Plant new strawberry plants or move runners into place."],
         ["Lift and dry onion sets you'll replant."]]
-    }, articles: ["winter-cover-crops", "planting-garlic-in-the-northwest", "fall-and-winter-vegetable-garden"] },
+    }, articles: ["winter-cover-crops", "fall-and-winter-vegetable-garden", "best-blueberries-for-the-northwest"] },
   { m: 10, intro: "Garlic month. The first fall frost reaches most west-side valleys between late October and late November, so finish harvesting tender crops.",
     tasks: {
       plant: [["Plant garlic cloves, pointed end up, about 2 inches deep.", "west"], ["Plant shallots and overwintering onion sets."],
@@ -145,7 +145,7 @@ module.exports = [
       pests: [["Clear out squash and cucumber vines with mildew."], ["Keep slug traps out around fall greens.", "west"]],
       perennial: [["Plant fruit trees and shrubs in the fall rains.", "west"], ["Mulch strawberries after a few frosts."],
         ["Cut back asparagus ferns once they turn yellow."]]
-    }, articles: ["planting-garlic-in-the-northwest", "winter-cover-crops", "growing-dahlias-in-the-northwest"] },
+    }, articles: ["winter-cover-crops", "leaf-mold-from-fall-leaves", "best-fruit-trees-for-the-northwest"] },
   { m: 11, intro: "Wet and dark west of the Cascades, frozen to the east. Protect what's still growing and put the rest to bed.",
     tasks: {
       plant: [["Finish planting garlic early in the month.", "west"], ["Plant bare-root roses and fruit trees when they arrive at nurseries.", "west"]],

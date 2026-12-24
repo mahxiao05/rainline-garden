@@ -46,7 +46,7 @@ module.exports = {
   ],
   "berries-and-perennials": [
     "Berries are planted once and picked for years, so the site and soil you choose at the start matter more than anything you do later. Most want full sun and well-drained soil, and the region's wet winters are hard on roots sitting in soggy ground; raised beds or mounded rows help in heavy clay.",
-    "Blueberries need acidic soil, and most western garden soils are a little less acidic than they'd like, so test first and add sulfur if needed. Raspberries and blackberries need a support and yearly pruning of the canes that have already fruited. Strawberries are the quickest to reward you but are best replanted every three or four years. Grapes and hardy kiwi need a strong trellis and the warmest spot you have.",
+    "Blueberries need acidic soil, and most western garden soils are a little less acidic than they'd like, so test first and add sulfur if needed. Raspberries and blackberries need a support and yearly pruning of the canes that have already fruited. Strawberries are the quickest to reward you but are best replanted every three to five years. Grapes and hardy kiwi need a strong trellis and the warmest spot you have.",
     "Most berries are planted in late winter or early spring, from bare-root or potted plants, while the weather is cool and moist. Expect a light harvest, or none, for the first year or two while the roots establish. Strawberries and blueberries are the easiest places to start."
   ],
   "perennial-vegetables": [

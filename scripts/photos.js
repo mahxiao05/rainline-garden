@@ -27,8 +27,9 @@ module.exports = {
 
   "article:planting-garlic-in-the-northwest": { src: "pexels:10258187", alt: "A pile of cured garlic bulbs" },
   "article:starting-seeds-indoors": { src: "pexels:7728008", alt: "Young seedlings in a black seed-starting tray" },
-  "article:growing-blueberries-in-the-northwest": { src: "pexels:5273297", alt: "Blueberries ripening on a leafy bush" },
-  "article:growing-strawberries-in-the-northwest": { src: "pexels:6810986", alt: "A ripe strawberry hanging among green leaves", tallX: 57 },
+  "article:best-fruit-trees-for-the-northwest": { src: "pexels:16971527", alt: "Purple plums growing on a branch" },
+  "article:best-blueberries-for-the-northwest": { src: "pexels:5273297", alt: "Blueberries ripening on a leafy bush" },
+  "article:best-strawberries-for-the-northwest": { src: "pexels:6810986", alt: "A ripe strawberry hanging among green leaves", tallX: 57 },
   "article:native-pollinator-garden": { src: "pexels:9057698", alt: "A bee feeding on a white coneflower", tallX: 62 },
   "article:winter-cover-crops": { src: "pexels:623375", alt: "Clover leaves covering the ground" },
   "article:watering-vegetables-in-dry-summers": { src: "pexels:16229115", alt: "Water spraying from a hose over garden plants in evening light" },

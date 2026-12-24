@@ -30,7 +30,7 @@ module.exports = {
   strawberries: "Tuck straw under plants before berries form to keep fruit clean, dry and away from slugs.",
   blueberries: "Top up the sawdust or bark mulch every year to keep the soil acidic and moist.",
   raspberries: "Water deeply while berries are ripening, about 1 to 2 inches a week, and keep the row weeded.",
-  garlic: "Feed in early spring, stop by late May, and stop watering two weeks before you dig.",
+  garlic: "Feed in early spring, stop by mid-May, and stop watering two weeks before you dig.",
   cauliflower: "Keep the soil evenly moist from planting to harvest, because one dry week can stunt the head.",
   "brussels-sprouts": "Water steadily through summer and pull off yellowing lower leaves as sprouts form up the stalk.",
   leeks: "Mound soil or mulch up the stems a little at a time to grow longer, whiter shanks.",

@@ -27,7 +27,7 @@ module.exports = {
   cilantro: ["sow", "It bolts fast in heat. Sow a short row every three weeks in spring, and again in late summer.", "Sow again every 3 weeks"],
   parsley: ["year", "Pick stems from the outside and it keeps growing, often through a mild winter. It flowers its second spring, so start new plants each year."],
   dill: ["year", "Let a few plants flower and it often seeds itself for next year."],
-  strawberries: ["back", "Plants fruit for several years. Most gardeners replace them with fresh plants every three to four years as crops drop off."],
+  strawberries: ["back", "Plants fruit for several years. Most gardeners replace them with fresh plants every three to five years as crops drop off."],
   blueberries: ["back", "A long-lived bush that keeps producing for decades with good care."],
   raspberries: ["back", "The roots come back for years. Each cane fruits and then dies, so cut out canes that have fruited."],
   garlic: ["year", "Each clove grows into one bulb. Save some of your biggest bulbs and replant their cloves each fall."],

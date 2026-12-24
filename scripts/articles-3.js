@@ -152,7 +152,7 @@ module.exports = [
 <h2>What plants want</h2>
 <ul>
 <li><strong>Most vegetables:</strong> slightly acidic to neutral, roughly pH 6.0 to 7.0.</li>
-<li><strong>Blueberries:</strong> strongly acidic, roughly 4.5 to 5.5. Never lime a blueberry bed. See <a href="${link("articles/growing-blueberries-in-the-northwest/")}">growing blueberries</a>.</li>
+<li><strong>Blueberries:</strong> strongly acidic, roughly 4.5 to 5.5. Never lime a blueberry bed. See <a href="${link("when-to-plant/blueberries/")}">growing blueberries</a>.</li>
 <li><strong>Potatoes:</strong> grow fine in acidic soil, and potato scab, a disease that roughens the skins, is less of a problem at lower pH. Skip the lime where potatoes are going.</li>
 <li><strong>Cabbage family:</strong> broccoli, cabbage and kale do best near neutral. Clubroot, a soil disease of this family, is more severe in acidic soil.</li>
 </ul>
@@ -177,67 +177,6 @@ module.exports = [
 <p>Plants don't always make it obvious, but a few patterns are worth knowing. In very acidic soil, plants can look generally stunted and pale even after fertilizing, and lime-loving crops like spinach, beets and the cabbage family struggle while potatoes and blueberries do fine. In alkaline soil, the classic sign is yellow new leaves with green veins, called iron chlorosis. It shows up first on blueberries, raspberries, and some trees and shrubs. These symptoms have other causes too, which is one more reason to test before you treat.</p>
 <h2>Common mistakes</h2>
 <p>The biggest one is liming by habit, a little every spring "because Northwest soil is acidic." Over a few years that can push a bed past neutral, and it's much harder to bring pH down than up. The second is liming right where potatoes or blueberries are going. And the third is expecting lime to work right away. Spread in spring, it may take most of the season to do much, which is why fall is the better time.</p>`
-  },
-  {
-    slug: "growing-peas-in-the-northwest",
-    author: "jigmey-dorjee",
-    topic: "crops",
-    title: "Growing Peas in Oregon, Washington and Idaho",
-    description: "Peas go in as soon as the soil can be worked and quit in summer heat. Sowing dates by region, snap vs. shelling, and trellising.",
-    crops: ["peas", "sweet-peas", "fava-beans"],
-    published: "2026-10-14",
-    quick: () => [
-      ["When", "Early spring. The earlier part of your town's window is best."],
-      ["How", "1 inch deep and 1 to 2 inches apart, at the base of a trellis you put up first."],
-      ["Harvest", "Every day or two. The more you pick, the more they flower."]
-    ],
-    body: ({ D, P, link }) => {
-      const pdx = win(D, P, "portland-or", "peas"), spo = win(D, P, "spokane-wa", "peas"), bend = win(D, P, "bend-or", "peas"), boi = win(D, P, "boise-id", "peas");
-      return `
-<p>Peas are one of the first crops into the ground each spring and one of the best suited to the Northwest. They like cool weather, handle light frost, and stop producing once summer turns hot. A long, mild spring like ours gives them plenty of time.</p>
-<p>They're also one of the best crops to grow if you have kids, or if you've never gardened before. The seeds are big and easy to handle, they come up fast, and a snap pea eaten straight off the vine on a cool May morning is about as good as gardening gets. Plenty of homegrown peas never make it to the kitchen.</p>
-<h2>When to plant</h2>
-<p>Pea seeds sprout in cool soil, from about 40°F, though they come up faster once the soil reaches the 50s. Rainline Garden's planting windows for peas:</p>
-<ul>
-<li><strong>Portland and the west side:</strong> ${pdx.range}. <a href="${link("when-to-plant/peas/?town=portland-or#your-town")}">See Portland's pea page</a>.</li>
-<li><strong>Spokane and the inland Northwest:</strong> ${spo.range}.</li>
-<li><strong>Boise and the Treasure Valley:</strong> ${boi.range}.</li>
-<li><strong>Bend and the high desert:</strong> ${bend.range}.</li>
-</ul>
-<p>The earlier part of each window is better. Peas sown late run into heat just as they start to flower.</p>
-<h2>Which kind to grow</h2>
-<ul>
-<li><strong>Shelling peas</strong> (also called English or garden peas) are grown for the round peas inside. You shell them and eat the peas.</li>
-<li><strong>Snap peas</strong> have thick, sweet pods you eat whole, peas and all.</li>
-<li><strong>Snow peas</strong> are picked flat, before the peas swell, and are common in stir-fries. Oregon Sugar Pod II is an Oregon-bred snow pea that's widely grown here.</li>
-</ul>
-<p>The Northwest has a long history with peas. Oregon State University's breeding program produced several varieties still sold today, including Oregon Sugar Pod II and the snap pea Cascadia. Many modern varieties are labeled "PMR," for powdery mildew resistance, which is worth looking for if your peas usually turn gray and quit in June.</p>
-<p>Each kind comes in tall, vining varieties that need a 5 to 6 foot trellis, and in short bush varieties that grow 2 to 3 feet tall. Bush types still do better with a little support, like a short fence or twiggy branches.</p>
-<h2>How to plant</h2>
-<ol>
-<li>Choose a sunny spot with soil that drains. Pea seeds can rot in cold, waterlogged ground, which is why raised beds help in wet springs.</li>
-<li>Put the trellis up first, so you don't disturb the roots later.</li>
-<li>Sow seeds about 1 inch deep and 1 to 2 inches apart along the base of the trellis.</li>
-<li>Protect seedlings from slugs and birds, both of which go after young pea shoots. See <a href="${link("articles/slugs/")}">dealing with slugs</a>.</li>
-</ol>
-<p>Peas, like beans, work with soil bacteria that take nitrogen from the air, so they need little or no fertilizer. A pea inoculant, a powder of these bacteria sold next to the seeds, can help in beds where peas haven't grown before.</p>
-<h2>Harvest</h2>
-<ul>
-<li><strong>Shelling peas:</strong> when the pods are plump and still bright green.</li>
-<li><strong>Snap peas:</strong> when the pods are round and full but still crisp.</li>
-<li><strong>Snow peas:</strong> while the pods are still flat.</li>
-</ul>
-<p>Pick every day or two. The more you pick, the more the plants keep flowering. Peas lose sweetness quickly after picking, so eat or chill them soon.</p>
-<p>Once summer heat arrives, production slows and powdery mildew often coats the leaves. That's the natural end of the season. Cut the plants off at the ground and leave the roots in the soil, then use the space for a <a href="${link("articles/succession-planting/")}">second crop</a>.</p>
-<h2>Why didn't my peas come up?</h2>
-<p>If you sowed a row and only a few plants appeared, the usual suspects are cold, wet soil that rotted the seed before it sprouted; birds or mice digging up and eating the seed; or slugs eating the shoots the moment they broke the surface, which can look like nothing came up at all. Old seed is another possibility; peas generally keep for a few years, but not forever. Next time, wait for soil that crumbles rather than smears, cover the row with row cover or netting until the seedlings are a few inches tall, and put out slug bait the day you sow.</p>
-<h2>A second crop in fall?</h2>
-<p>West of the Cascades, you can sow peas again in mid to late summer for a fall harvest. It's less reliable than spring: seeds can struggle to germinate in hot soil, and powdery mildew is more common in late summer. Choose a mildew-resistant variety, sow in a spot with some afternoon shade, keep the row moist until the seedlings are up, and aim to have them flowering before nights get cold in October.</p>
-<h2>Pea shoots, all winter</h2>
-<p>The tender tips of young pea plants are a delicacy in many kitchens, and they're easy to grow even in winter. Sow pea seeds thickly in a tray of potting mix on a sunny windowsill or under a grow light, and cut the shoots when they're 4 to 6 inches tall. In the garden, you can also pinch a few tips from established plants in spring without hurting the harvest.</p>
-<h2>Keeping the harvest</h2>
-<p>If you grow more than you can eat fresh, peas freeze well. Shell them, blanch in boiling water for a minute or two, cool quickly in ice water, drain, and freeze in bags. Snap and snow peas can be frozen the same way after trimming the ends. Frozen homegrown peas taste much closer to fresh than canned ones.</p>`;
-    }
   },
   {
     slug: "tomato-late-blight",
@@ -350,68 +289,6 @@ module.exports = [
 <h2>Keep the soil fed</h2>
 <p>A bed that grows two or three crops a year uses more nutrients. Mix in an inch of compost between crops to keep it productive.</p>
 <p>The <a href="${link("my-garden/")}">My garden plan</a> page can help you keep track of what goes in when.</p>`;
-    }
-  },
-  {
-    slug: "growing-dahlias-in-the-northwest",
-    author: "elaine-holloway",
-    topic: "flowers",
-    title: "Growing Dahlias in the Northwest",
-    description: "Dahlia tubers rot in cold, wet soil, so timing matters more than anything. Planting, staking, and digging or mulching in winter.",
-    crops: ["dahlias", "sunflowers", "sweet-peas"],
-    published: "2026-10-14",
-    quick: () => [
-      ["When", "Once the soil has warmed, about when you'd plant tomatoes."],
-      ["How", "Tubers 4 to 6 inches deep on their side, stake in first, and no water until shoots appear."],
-      ["Winter", "West side: leave them in well-drained ground under mulch. East side: dig them after the first frost."]
-    ],
-    body: ({ D, P, link, fig }) => {
-      const pdx = win(D, P, "portland-or", "dahlias"), spo = win(D, P, "spokane-wa", "dahlias"), bend = win(D, P, "bend-or", "dahlias");
-      return `
-<p>Dahlias are some of the most popular flowers in Northwest gardens, and for good reason. Our mild summers suit them, and they bloom from midsummer until the first frost. They come in nearly every color and in sizes from small pompons to blooms as wide as a dinner plate.</p>
-<p>Fair warning: they're addictive. Most people start with three or four tubers and find themselves, a few years later, with a whole bed of them and a box of labeled tubers in the garage every winter. A single plant can give you armfuls of cut flowers from July to October, which is a lot of flowers for the price of one tuber.</p>
-<h2>Picking a type</h2>
-<p>Catalogs sort dahlias by flower form, and it helps to know the main ones. <strong>Ball</strong> and <strong>pompon</strong> dahlias are tight, round globes, great for cutting. <strong>Decorative</strong> dahlias have broad, flat petals and range from small to the giant "dinnerplate" types. <strong>Cactus</strong> and <strong>semi-cactus</strong> dahlias have narrow, pointed, rolled petals that give a spiky look. <strong>Single</strong>, <strong>collarette</strong> and <strong>anemone</strong> types have an open center, which bees can reach.</p>
-<p>The giant dinnerplates are showstoppers but need sturdy staking and tend to produce fewer flowers. Smaller ball, pompon and decorative types usually bloom more, with longer stems for cutting. If you want a lot of flowers for the house, start there.</p>
-<h2>When to plant</h2>
-<p>Dahlias grow from tubers, which rot easily in cold, wet soil. Wait until the soil has warmed, about the same time you'd plant tomatoes. Rainline Garden's planting windows:</p>
-<ul>
-<li><strong>Portland and the west side:</strong> ${pdx.range}. <a href="${link("when-to-plant/dahlias/?town=portland-or#your-town")}">See Portland's dahlia page</a>.</li>
-<li><strong>Spokane and the inland Northwest:</strong> ${spo.range}.</li>
-<li><strong>Bend and the high desert:</strong> ${bend.range}.</li>
-</ul>
-<p>If you'd like flowers a few weeks earlier, you can start tubers in pots indoors or in a greenhouse about a month before planting time. Use a pot just big enough for the tuber, barely moist potting mix, and a bright spot. Plant them out, sprouts and all, once the soil has warmed. Harden them off first, just as you would vegetable seedlings.</p>
-<h2>How to plant</h2>
-<ol>
-<li><strong>Pick a sunny spot.</strong> Dahlias need at least six hours of sun and bloom best with more.</li>
-<li><strong>Make sure it drains.</strong> In heavy clay, plant in a raised bed or mix in plenty of compost.</li>
-<li><strong>Put in a stake first</strong> for varieties that grow over about 3 feet tall. Placing it now avoids spearing the tuber later.</li>
-<li><strong>Plant the tuber 4 to 6 inches deep,</strong> lying on its side with the old stem or any sprouting eyes facing up. Space plants about 18 inches to 2 feet apart, more for the biggest varieties.</li>
-<li><strong>Hold off on water.</strong> Unless the soil is very dry, don't water until shoots appear. A wet tuber with no leaves to use the water is the one most likely to rot.</li>
-</ol>
-${fig(1)}
-<h2>Summer care</h2>
-<ul>
-<li><strong>Protect the shoots from slugs.</strong> Young dahlia shoots are a favorite. See <a href="${link("articles/slugs/")}">dealing with slugs</a>.</li>
-<li><strong>Pinch for more flowers.</strong> When the plant is about a foot tall, pinch out the center tip just above a set of leaves. It branches out and produces more stems.</li>
-<li><strong>Water deeply</strong> once plants are growing, about once or twice a week in dry weather.</li>
-<li><strong>Tie stems to the stake</strong> as they grow.</li>
-<li><strong>Cut often.</strong> Cutting flowers and removing spent blooms keeps new buds coming. Cut in the cool of the morning, and pick blooms that are almost fully open, since dahlias don't open much more once cut.</li>
-</ul>
-<h2>Pests and problems</h2>
-<p>Besides slugs, the most common dahlia pest in the Northwest is the earwig, which chews ragged holes in petals at night and hides inside the flowers by day. Rolled-up newspaper or a short piece of hose laid near the plants traps them; shake them out each morning. In hot, dry spells, especially east of the Cascades, spider mites can make leaves look dull and speckled, with fine webbing underneath. A strong spray of water under the leaves helps. Powdery mildew often coats the leaves late in the season. It looks bad but rarely does much harm that late; give plants space for airflow.</p>
-<h2>Making cut flowers last</h2>
-<p>Dahlias don't last as long in a vase as some flowers, often several days, but you can help. Cut in the cool of the morning, choosing blooms that are almost fully open. Strip the lower leaves and put the stems straight into water. Many growers then stand the cut ends in a few inches of hot water for about an hour before arranging them, which seems to help the stems take up water. Change the vase water every day or two.</p>
-<h2>What to do in winter</h2>
-<p>A frost blackens dahlia foliage and ends the season. What comes next depends on where you live.</p>
-<ul>
-<li><strong>West of the Cascades:</strong> in well-drained soil, many gardeners cut the stems down and leave the tubers in the ground under a thick layer of mulch. In heavy or soggy soil, they often rot over a wet winter, so digging them up is safer.</li>
-<li><strong>East of the Cascades:</strong> winters are too cold for tubers in the ground. Dig them after the first frost.</li>
-</ul>
-<p>To store dug tubers, shake off the soil, let them dry for a few days somewhere sheltered, then pack them in slightly damp wood shavings, peat or vermiculite. Keep them somewhere cool but frost-free, around 40 to 50°F, and check them during winter for any that are rotting or shriveling.</p>
-<p>In spring, you can divide large clumps to make more plants. Each piece needs part of the old stem's base (the crown) with at least one eye, a small bump where the new shoot will grow. A tuber without an eye won't sprout, no matter how plump it is. Eyes are easier to see in spring, once they start to swell, than in fall. Use a clean, sharp knife, let the cut surfaces dry for a day, and plant as usual. A single clump often divides into several plants, which is how a few tubers turn into a whole bed.</p>
-<p>Label everything. Every dahlia grower has a box of mystery tubers in the garage. A marker on each tuber, or a tag in each bag, saves a lot of guessing next spring.</p>
-<p>Dahlias also feed bees late in the season, especially the open-centered single types. For more on that, see <a href="${link("articles/native-pollinator-garden/")}">planting for pollinators</a>.</p>`;
     }
   }
 ];

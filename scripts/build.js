@@ -45,6 +45,8 @@ const SCIENCE = require("./crop-science.js");
 const NOTES = require("./crop-notes.js");
 const PAIRS = require("./pair-pages.js");
 const PAIR_OF = Object.fromEntries(Object.entries(PAIRS).map(([into, p]) => [p.with, into])); // folded plant -> page it lives on
+const FOLDED = require("./folded-guides.js"); // old growing articles that moved onto their plant's page
+const SOURCES_FOR = require("./sources.js");
 const TRICKY = require("./tricky-crops.js");
 const GL_TERMS = Object.fromEntries(G.glossary.map(g => [g[1], g]));
 const CARE_TIPS = require("./care-tips.js");
@@ -75,7 +77,7 @@ D.crops.forEach(c => { if (!INTROS[c.id]) throw new Error(`Plant ${c.id} needs a
 const SEED_SAVING = require("./seed-saving.js");
 const STATION_CHECK = require("./station-check.js");
 const { SIZES, fileBase, sizesFor, sizeTag, formatsFor } = require("./photo-sizes.js");
-const ARTICLES = require("./articles-6.js").concat(require("./articles-5.js"), require("./articles-4.js"), require("./articles-3.js"), require("./articles-2.js"), require("./articles.js")); // newest first
+const ARTICLES = require("./articles-7.js").concat(require("./articles-6.js"), require("./articles-5.js"), require("./articles-4.js"), require("./articles-3.js"), require("./articles-2.js"), require("./articles.js")); // newest first
 
 const CONFIG = {
   siteName: "Rainline Garden",
@@ -427,12 +429,14 @@ const unGlossary = h => h.replace(/<a class="gl" href="[^"]*" data-gl="[^"]*">([
 
 function write(rel, file, html, priority, lastmod) {
   // Links to a plant that was folded into another plant's page go straight to that page.
-  Object.entries(PAIR_OF).forEach(([id, into]) => { html = html.split(`when-to-plant/${id}/`).join(`when-to-plant/${into}/`).split(`href="../${id}/"`).join(`href="../${into}/"`); });
+  Object.entries(PAIR_OF).forEach(([id, into]) => { html = html.split(`when-to-plant/${id}/`).join(`when-to-plant/${into}/`).split(`href="../${id}/`).join(`href="../${into}/`);
+    if (file === "when-to-plant/index.html") html = html.split(`href="${id}/"`).join(`href="${into}/"`); });
+  Object.entries(FOLDED).filter(([, f]) => f.from).forEach(([id, f]) => { html = html.split(`articles/${f.from}/`).join(`when-to-plant/${id}/`); });
   if (file !== "glossary/index.html") html = glossaryLinks(html, rel, file);
   const out = path.join(ROOT, file);
   fs.mkdirSync(path.dirname(out), { recursive: true });
   const old = fs.existsSync(out) ? fs.readFileSync(out, "utf8") : null;
-  const kept = old !== null && sameBut(toMonthYear(old), html) && (old.match(/Updated (?:<time datetime=")?(\d{4}-\d\d-\d\d)/) || [])[1];
+  const kept = old !== null && sameBut(toMonthYear(old), html) && ([...old.matchAll(/Updated (?:<time datetime=")?(\d{4}-\d\d-\d\d)/g)].pop() || [])[1]; // the last one is the footer; an article's own date comes first
   const U = CONFIG.updated, final = !kept ? html : html.split(`datetime="${U}">${monthYear(U)}`).join(`datetime="${kept}">${monthYear(kept)}`)
     .split(`"dateModified":"${U}"`).join(`"dateModified":"${kept}"`).split(`Last updated ${monthYear(U)}.`).join(`Last updated ${monthYear(kept)}.`);
   if (final !== old) fs.writeFileSync(out, final);
@@ -720,8 +724,8 @@ const PAGE_PHOTOS = {
   "articles": "page:articles", "shade-plants": "page:shade-plants", "about": "page:about",
   "month-1": "article:winter-pruning-apple-and-pear-trees", "month-2": "article:planting-bare-root-fruit-trees",
   "month-3": "article:starting-seeds-indoors", "month-4": "article:growing-peas-in-the-northwest",
-  "month-5": "article:best-tomatoes-for-the-northwest", "month-6": "article:growing-strawberries-in-the-northwest",
-  "month-7": "article:growing-blueberries-in-the-northwest", "month-8": "article:harvesting-and-preserving-herbs",
+  "month-5": "article:best-tomatoes-for-the-northwest", "month-6": "article:best-strawberries-for-the-northwest",
+  "month-7": "article:best-blueberries-for-the-northwest", "month-8": "article:harvesting-and-preserving-herbs",
   "month-9": "article:fall-and-winter-vegetable-garden", "month-10": "article:planting-garlic-in-the-northwest",
   "month-11": "article:leaf-mold-from-fall-leaves", "month-12": "article:putting-the-garden-to-bed",
 };
@@ -740,6 +744,13 @@ function faqLd(qas) {
 }
 
 // Cleaner layout for crops with notes in scripts/crop-science.js (in depth) or scripts/crop-notes.js (shorter).
+// The parts of an old growing article that its plant page didn't already say, with the author's name on what they wrote.
+function foldedGuide(c) {
+  const f = FOLDED[c.id]; if (!f) return "";
+  const rel = "../../", parts = f.sections({ link: to => rel + to, fig: n => inlinePhoto({ slug: f.from }, n, rel) });
+  return `<section class="more-guide"><h2 id="guide">More on growing ${lc(c.name)} here</h2>
+${f.by ? `<p class="mg-by">${avatar(rel, f.by, "avatar-sm")}<span>Written by <a href="${rel}${authorPath(f.by)}">${esc(AUTHORS[f.by].name)}</a></span></p>\n` : ""}${parts.map(([h, html]) => `<h3>${esc(h)}</h3>\n${html}`).join("\n")}</section>`;
+}
 function scienceBody(c, g, sci, { head, dates, plans, port }) {
   const ex = EXTRAS[c.id];
   return `${jump(sci, VARIETIES[c.id], c)}
@@ -755,6 +766,7 @@ ${sideCard(g, null, true)}</div>${videoBox(c)}
 ${regionalNotes(c)}
 ${trickyParts(c)}
 ${cropGarden("../../", c)}${varietyCards(c)}
+${foldedGuide(c)}
 ${howMany(c, ex)}
 ${plantAfter(c, ex, port)}
 ${scienceParts(sci, c)}
@@ -764,6 +776,7 @@ ${seedSaving(c)}
 ${gearBox(g.gear)}
 ${phoneFold("faq", `Common questions about growing ${lc(c.name)}`, faqHtml(sci.faq))}
 ${relatedArticles("../../", c.id, 4)}
+${sourceList(SOURCES_FOR.crops[c.id])}
 ${plantTags(c, g, port)}
 ${PHONE_FOLD_JS}
 ${PLANT_TOWN_JS}`;
@@ -1046,7 +1059,7 @@ ${t.pollination ? `<h3 class="tricky-h">Pollination partners</h3>
 ${STEP_ICON_DEFS}<ol class="stretch">${t.stretch.map(([when, what, icon]) => { const ic = icon || stepIcon(when, what); return `<li class="has-ico"><span class="st-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><use href="#ti-${ic}"/></svg></span><span class="stretch-when">${esc(when)}</span><p>${gl(what)}</p></li>`; }).join("")}</ol>
 ${words()}`)}
 ${!t.stages.length ? "" : phoneFold("warning-signs", "Signs something's going wrong", `${(used.length = 0, "")}${t.stages.map(([stage, rows]) => `<section class="sign-stage"><h3>${esc(stage)}</h3>${rows.map(([see, why, what]) => `<div class="sign"><p class="sign-see">${esc(see)}</p><p><strong>Cause:</strong> ${gl(why)}. <strong>Fix:</strong> ${fix(what)}</p></div>`).join("")}</section>`).join("\n")}
-${words()}${trickyKin(c).length ? `\n<p class="tricky-kin">Related troubles: ${trickyKin(c).map(id => `<a href="../${id}/#warning-signs">${esc(cropById(id).name)} warning signs</a>`).join(" · ")}</p>` : ""}`)}`;
+${words()}${trickyKin(c).filter(id => !PAIR_OF[id]).length ? `\n<p class="tricky-kin">Related troubles: ${trickyKin(c).filter(id => !PAIR_OF[id]).map(id => `<a href="../${id}/#warning-signs">${esc(cropById(id).name)} warning signs</a>`).join(" · ")}</p>` : ""}`)}`;
 }
 // Popular variety cards from scripts/varieties.js, shown on each plant's main page.
 function varietyCards(c) {
@@ -1441,11 +1454,16 @@ const whenQuestion = (c, g, towns) => { const kind = g.fall ? "fall" : "spring",
   return d ? [[`When should I plant ${lc(c.name)} in Oregon, Washington and Idaho?`,
     `${g.fall ? "Plant in fall" : "Plant in the garden"}: ${d}.`]] : []; };
 
+// "6-7,10" -> "June to July, October"
+const monthSpan = spec => (spec || "").split(",").filter(Boolean).map(p => { const [a, b = a] = p.split("-").map(m => new Date(2026, m - 1, 1).toLocaleDateString("en-US", { month: "long" })); return a === b ? a : `${a} to ${b}`; }).join(", ").replace(/, ([^,]*)$/, " and $1");
 function quickFacts(c, g) {
   const rows = [["Difficulty", badge(g.difficulty)], ["Sun", g.sun], ["Spacing", g.spacing], ["Planting depth", g.depth],
     ["Frost", g.frost ? g.frost : c.group === "warm" ? "Killed by frost" : c.group === "fall" ? "Very hardy; grows through winter" : c.group === "berry" ? "Hardy perennial; comes back every year" : "Handles light frost"]];
   if (g.firstHarvest) rows.push([c.cat === "flowers" ? "Flowers" : "First harvest", g.firstHarvest]);
   else if (c.days) rows.push(["First harvest", `About ${c.days} days after planting`]);
+  // Months from the same list as the "year at a glance" strip, so the answer to "when do I pick it?" is near the top.
+  const ex = EXTRAS[c.id] || {}, when = monthSpan(ex.pick || (c.cat === "flowers" ? ex.bloom : ""));
+  if (when) rows.splice(1, 0, [c.cat === "flowers" ? "In bloom" : "When to pick", `${when} in Portland`]);
   return `<dl class="qf">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
 }
 
@@ -1482,7 +1500,7 @@ ${p.warn ? `<div class="pair-warn" role="note"><h2>${esc(p.warn[0])}</h2><p>${es
 <h2 id="which">${esc(p.whichHead || "Which one should you grow?")}</h2>
 <dl class="pair-pick">${p.pick.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
 <h3>Side by side</h3>
-<table class="pair-table"><thead><tr><th scope="col"><span class="sr-only">Compare</span></th>${p.compareHead.map(h => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead>
+<table class="pair-table${p.compareHead.length === 2 ? " two" : ""}"><thead><tr><th scope="col"><span class="sr-only">Compare</span></th>${p.compareHead.map(h => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead>
 <tbody>${p.compare.map(([h, ...tds]) => `<tr><th scope="row">${esc(h)}</th>${tds.map(t => `<td>${esc(t)}</td>`).join("")}</tr>`).join("")}</tbody></table>
 <h2 id="dates">Planting dates for both</h2>
 ${p.dateNote ? `<p>${esc(p.dateNote)}</p>\n` : ""}${areaTables(head, dates, plans)}
@@ -1541,7 +1559,7 @@ D.crops.forEach(c => {
     const crumb = crumbs("../../", [["When to plant", WHEN_INDEX], [catById(c.cat).name, `${WHEN_INDEX}${c.cat}/`], [pair.name.replace(/^./, x => x.toUpperCase()), null]]);
     write("../../", `when-to-plant/${c.id}/index.html`, layout({
       rel: "../../", canonical: `when-to-plant/${c.id}/`, current: WHEN_INDEX,
-      title: fitTitle(`When to Plant ${pair.title} in Oregon & Washington`, `When to Plant ${pair.title} in OR & WA`, `When to Plant ${pair.title}`),
+      title: fitTitle(...["Oregon & Washington", "Oregon & WA", "OR & WA"].map(w => `When to Plant ${pair.title} in ${w}: ${seasonMonths(port, c.id)}`), `When to Plant ${pair.title} in Oregon & Washington`, `When to Plant ${pair.title} in OR & WA`, `When to Plant ${pair.title}`),
       description: fitDesc(...[4, 3, 2, 1].map(n => `Plant ${pair.name} ${cityDates(c, ledeTowns.slice(0, n))}. ${pair.desc || "Which one to grow, and how to prune each."}`)),
       image: photoFile("crop:" + c.id, "banner"), jsonld: [crumb.ld, faqLd(faq)],
       body: `${crumb.html}
@@ -1569,7 +1587,9 @@ ${plantMonthLinks(c, port)}
     rel: "../../", canonical: `when-to-plant/${c.id}/`, current: WHEN_INDEX,
     // Season in the title so the result stands out ("…in Oregon & Washington: Oct–Nov"). Nearly all Northwest searches
     // say "in Oregon" and none said Idaho yet (Search Console, Nov 2026); Idaho stays in the description and on the page.
-    title: fitTitle(...(seasonMonths(port, c.id) ? [`When to Plant ${titleCase(c.name)} in Oregon & Washington: ${seasonMonths(port, c.id)}`, `When to Plant ${titleCase(c.name)} in Oregon & Washington: ${seasonMonths(port, c.id, dk)}`, `When to Plant ${titleCase(c.name)} in OR & WA: ${seasonMonths(port, c.id)}`, `When to Plant ${titleCase(c.name)} in OR & WA: ${seasonMonths(port, c.id, dk)}`] : []),
+    title: fitTitle(...(seasonMonths(port, c.id) ? [`When to Plant ${titleCase(c.name)} in Oregon & Washington: ${seasonMonths(port, c.id)}`,
+      // A plant with two seasons shows both, even if that means shortening Washington.
+      ...(seasonMonths(port, c.id).includes(",") ? [`When to Plant ${titleCase(c.name)} in Oregon & WA: ${seasonMonths(port, c.id)}`, `When to Plant ${titleCase(c.name)} in OR & WA: ${seasonMonths(port, c.id)}`] : []), `When to Plant ${titleCase(c.name)} in Oregon & Washington: ${seasonMonths(port, c.id, dk)}`, `When to Plant ${titleCase(c.name)} in OR & WA: ${seasonMonths(port, c.id)}`, `When to Plant ${titleCase(c.name)} in OR & WA: ${seasonMonths(port, c.id, dk)}`] : []),
       `When to Plant ${titleCase(c.name)} in Oregon, Washington and Idaho`, `When to Plant ${titleCase(c.name)} in Oregon, Washington & Idaho`, `When to Plant ${titleCase(c.name)} in the Pacific Northwest`, `When to Plant ${titleCase(c.name)} in the Northwest`),
     // Lead with the dates themselves: that's what a searcher wants to see in the result.
     description: fitDesc(...(TRICKY_Q[c.id] ? [4, 3, 2, 1].map(n => lead(n)).filter(Boolean).flatMap(d => [`Plant ${lc(c.name)} ${d}. Plus ${TRICKY_Q[c.id][2]} here, and what to do.`, `Plant ${lc(c.name)} ${d}. Plus ${TRICKY_Q[c.id][2]}.`]) : []), ...[5, 4, 3, 2].map(n => lead(n)).filter(Boolean).flatMap(d => [`Plant ${lc(c.name)} ${d}. Dates for ${D.places.length} Northwest towns and a growing guide.`, `Plant ${lc(c.name)} ${d}. Dates for ${D.places.length} Northwest towns.`]),
@@ -1697,7 +1717,7 @@ ${collectionChips(rel)}`,
 /* "Plants for..." pages (scripts/collections.js) */
 // Fall planting: a "Still time" box (filled in the browser for today's date), the timeline by the month each window opens
 // (built with Portland's dates and no status, so the static page never goes stale), then the fall guides.
-const FALL_GUIDES = ["planting-garlic-in-the-northwest", "fall-and-winter-vegetable-garden", "winter-cover-crops", "putting-the-garden-to-bed", "leaf-mold-from-fall-leaves"];
+const FALL_GUIDES = ["fall-and-winter-vegetable-garden", "winter-cover-crops", "putting-the-garden-to-bed", "leaf-mold-from-fall-leaves"];
 function fallBody(x, ids, fallPre, rel) {
   const crops = ids.map(id => [id, fallPre(cropById(id))]);
   const out = require("../assets/falltown.js").render(D, P, R, P.findPlace(D, "portland-or"), crops, rel, null);
@@ -1959,6 +1979,7 @@ ${a.quick ? quickBox(a.quick({ D, P })) : ""}
 ${toc.nav}
 <div class="prose">${proseCards(toc.html)}</div>
 ${notesFor("articles", a.slug, rel)}
+${sourceList(SOURCES_FOR.articles[a.slug])}
 ${SPROUT_DIVIDER}
 ${a.gardenPhoto ? gardenGrid(rel, GARDEN_PHOTOS.filter(r => r.img === a.gardenPhoto)) : ""}
 ${byBox(rel, a.author || DEFAULT_AUTHOR)}
@@ -2463,7 +2484,8 @@ ${a.results ? resultsGallery(rel, a.results) : ""}
 ${GARDEN_NOTES.some(n => n.author === id) ? `<h2 id="notes">From ${esc(first)}'s garden</h2>\n<ul class="gnote-list">${GARDEN_NOTES.filter(n => n.author === id).map(n => `<li>${esc(n.text)}</li>`).join("")}</ul>` : ""}
 </div></section>
 <section class="author-reads"><h2 id="articles">Articles by ${esc(first)} <span class="count">${mine.length}</span></h2>
-${articleCards(rel, mine)}</section>
+${articleCards(rel, mine)}
+${(l => l.length ? `<p class="author-plants">${esc(first)} also wrote parts of these plant pages: ${l.map(x => `<a href="${rel}when-to-plant/${x}/">${esc(lc(cropById(x).name))}</a>`).join(", ")}.</p>` : "")(Object.keys(FOLDED).filter(x => FOLDED[x].by === id))}</section>
 <p class="station">Questions for ${esc(first)} or a correction? Email <a href="mailto:${CONFIG.contactEmail}">${CONFIG.contactEmail}</a>.</p>`
   }), "0.4");
 });
@@ -2590,7 +2612,9 @@ fs.writeFileSync(path.join(ROOT, "assets/search-index.js"),
   `/* Generated by scripts/build.js. Do not edit by hand. */\nwindow.RainlineSearch = ${JSON.stringify(searchIndex)};\n`);
 
 /* Old addresses of plants that now share a page. Cloudflare Pages reads _redirects and sends a permanent (301) redirect. */
-fs.writeFileSync(path.join(ROOT, "_redirects"), Object.entries(PAIR_OF).map(([id, into]) => `/when-to-plant/${id} /when-to-plant/${into}/ 301\n/when-to-plant/${id}/ /when-to-plant/${into}/ 301\n`).join(""));
+fs.writeFileSync(path.join(ROOT, "_redirects"), Object.entries(PAIR_OF).map(([id, into]) => `/when-to-plant/${id} /when-to-plant/${into}/ 301\n/when-to-plant/${id}/ /when-to-plant/${into}/ 301\n`).join("") +
+  Object.entries(FOLDED).filter(([, f]) => f.from).map(([id, f]) => `/articles/${f.from} /when-to-plant/${id}/ 301\n/articles/${f.from}/ /when-to-plant/${id}/ 301\n`).join(""));
+Object.values(FOLDED).filter(f => f.from).forEach(f => fs.rmSync(path.join(ROOT, "articles", f.from), { recursive: true, force: true }));
 Object.keys(PAIR_OF).forEach(id => fs.rmSync(path.join(ROOT, "when-to-plant", id), { recursive: true, force: true }));
 
 /* sitemap, robots */

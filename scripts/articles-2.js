@@ -8,63 +8,6 @@ const win = (D, P, slug, id, kind) => {
 
 module.exports = [
   {
-    slug: "planting-garlic-in-the-northwest",
-    topic: "crops",
-    author: "jigmey-dorjee",
-    title: "When and How to Plant Garlic in Oregon, Washington and Idaho",
-    description: "Garlic goes in around October and comes out the next July. Planting dates by region, hardneck or softneck, and curing the harvest.",
-    crops: ["garlic", "shallots"],
-    published: "2026-10-14",
-    // The short answer box at the top: [label, text], taken from the article itself.
-    quick: ({ D, P }) => [
-      ["When", `In fall, a few weeks before the ground freezes. Around Portland: ${win(D, P, "portland-or", "garlic", "fall").range}.`],
-      ["How", "Cloves pointed end up, 2 inches deep and 6 inches apart, then a few inches of mulch."],
-      ["Harvest", "Next summer, once the lower third of the leaves have turned brown."]
-    ],
-    body: ({ D, P, link, fig }) => {
-      const pdx = win(D, P, "portland-or", "garlic", "fall"), spo = win(D, P, "spokane-wa", "garlic", "fall"), bend = win(D, P, "bend-or", "garlic", "fall"), boi = win(D, P, "boise-id", "garlic", "fall");
-      return `
-<p>Garlic is one of the easiest and most rewarding crops in a Northwest garden, and it runs on a different schedule from almost everything else. You plant it in fall, it grows roots and a few leaves before winter, sits through the cold, and then bulks up in spring. By early summer you're digging heads of garlic out of a bed you haven't thought about since October.</p>
-<p>It's also one of the few crops where the hardest part is remembering to do it. Most of us think about the garden in spring, and by then it's too late for a full-sized garlic harvest. If you're reading this in the fall, you're right on time.</p>
-<h2>How much to plant</h2>
-<p>Each clove you plant grows into one whole head. So count backward from how much garlic you use. If you go through a head a week, that's about 50 heads a year, plus some extra to replant next fall. A typical head breaks into 6 to 10 planting cloves depending on the variety, so a pound of seed garlic usually plants somewhere around 40 to 80 cloves. At 6 inches apart, a 4 by 8 foot bed holds roughly 100 to 120 plants.</p>
-<h2>When to plant</h2>
-<p>Plant garlic in fall, after the soil has cooled but a few weeks before it freezes hard, so the cloves can root in. That timing varies a lot across the region:</p>
-<ul>
-<li><strong>Portland and the west side:</strong> ${pdx.range}. <a href="${link("when-to-plant/garlic/?town=portland-or#your-town")}">See Portland's garlic page</a>.</li>
-<li><strong>Spokane and the inland Northwest:</strong> ${spo.range}.</li>
-<li><strong>Boise and the Treasure Valley:</strong> ${boi.range}.</li>
-<li><strong>Bend and the high desert:</strong> ${bend.range}.</li>
-</ul>
-<p>If you miss the window, you can still plant in early spring as soon as the soil can be worked, but the heads will be smaller.</p>
-<h2>Hardneck or softneck?</h2>
-<p>Hardneck garlic grows a stiff center stalk and sends up a curly flower stem called a scape in early summer. The cloves are bigger and easier to peel, and it handles cold winters well. Softneck garlic has no stiff stalk, stores longer and is the kind you can braid. Both grow well west of the Cascades; hardnecks are the safer choice where winters are cold.</p>
-<p>Within each group there are dozens of varieties, and part of the fun is trying a few. Porcelain hardnecks such as Music and German Extra Hardy have big, easy-to-peel cloves, usually four to six per head. Rocambole types are known for rich flavor but don't store as long. Among softnecks, Inchelium Red, a heirloom found on the Colville Reservation in northeastern Washington, is a popular Northwest choice that stores well. Silverskins keep the longest of all. Plant two or three varieties side by side and you'll soon find the ones you like best in your soil.</p>
-<p>Buy seed garlic from a garden center or seed company rather than planting grocery-store bulbs. Store garlic is often a variety grown for a mild climate, and it may have been treated to slow sprouting.</p>
-${fig(1)}
-<h2>How to plant</h2>
-<ol>
-<li>Pick a sunny spot with soil that drains. Garlic rots in soggy ground, so a raised bed is ideal in rainy areas.</li>
-<li>Loosen the soil and mix in an inch or two of compost.</li>
-<li>Break the heads into cloves just before planting. Save the biggest cloves for planting; they grow the biggest heads.</li>
-<li>Plant each clove pointed end up, about 2 inches deep and 6 inches apart.</li>
-<li>Cover the bed with a few inches of straw or shredded leaves. Mulch keeps the soil from heaving in freeze-thaw cycles and smothers spring weeds.</li>
-</ol>
-<h2>Spring and early summer care</h2>
-<p>When green shoots start growing strongly in late winter or early spring, garlic benefits from a little nitrogen. Side-dress with a nitrogen fertilizer or a dose of blood meal or feather meal once in early spring and again a few weeks later. Stop feeding by about mid-May, when the bulbs start to swell; late fertilizer delays bulbing and can hurt storage.</p>
-<p>Pull weeds as they appear, because garlic doesn't compete well. Water during dry spells in spring. On hardneck garlic, snap off the scapes when they curl; they're delicious sautéed, and removing them helps the plant put its energy into the bulb. Stop watering once the leaves start to yellow in early summer.</p>
-<h2>Harvesting and curing</h2>
-<p>Dig garlic when the lower third or so of the leaves have turned brown but the upper leaves are still green. Each green leaf is a wrapper around the bulb, so waiting too long leaves the heads with thin skins that split. Loosen the soil with a garden fork and lift the plants rather than pulling them.</p>
-<p>Cure the whole plants in a shady, dry, airy place for two to three weeks, then trim the roots and stems. Keep the biggest, best heads to plant again in fall.</p>
-<p>Once cured, store garlic somewhere cool, dark and dry with some air movement, not in the fridge and not in a sealed bag. Softnecks usually keep the longest, often six months or more. Hardnecks generally keep for a few months, so eat those first and save the softnecks for late winter.</p>
-<h2>Problems to watch for</h2>
-<p><strong>Rust</strong> shows up as small orange spots on the leaves, usually in late spring. It's common in wet Northwest springs. Light cases rarely do much harm; in bad years it can shrink the bulbs. Space plants for airflow, water at the soil rather than over the leaves, and don't plant garlic or onions in the same spot every year.</p>
-<p><strong>White rot</strong> is much more serious. Plants yellow and wilt from the outer leaves in, and the base of the bulb is covered with fluffy white fungus and tiny black specks. Those specks can survive in the soil for many years, which makes the bed unusable for garlic, onions and leeks. The best protection is not bringing it in: buy seed garlic from a reputable source, and never plant cloves from a crop that showed these signs. If you find it, remove the plants with the soil around them and put them in the trash.</p>
-<p>Onion maggots and thrips sometimes bother garlic too, though usually less than they bother onions. Row cover in spring and rotating where you plant help with both.</p>
-<p>Shallots grow on the same schedule. <a href="${link("when-to-plant/shallots/")}">See shallot planting dates</a>.</p>`;
-    }
-  },
-  {
     slug: "starting-seeds-indoors",
     topic: "timing", icon: "seed-tray",
     author: "jigmey-dorjee",
@@ -122,108 +65,6 @@ ${fig(1)}
 <h2>Harden them off</h2>
 <p>Seedlings raised indoors have never felt sun, wind or a cool night. About a week before planting out, set them outside in a sheltered spot for an hour or two, then a little longer each day, until they're out all day and night. Skipping this step is how good seedlings get scorched or stunted in their first week in the garden. The <a href="${link("glossary/#hardening-off")}">glossary</a> has more.</p>`;
     }
-  },
-  {
-    slug: "growing-blueberries-in-the-northwest",
-    topic: "crops",
-    author: "elaine-holloway",
-    title: "Growing Blueberries in the Pacific Northwest",
-    description: "Acidic, rainy west-side soil is close to what blueberries want. Choosing two varieties that pollinate each other, planting, and pruning.",
-    crops: ["blueberries"],
-    published: "2026-10-14",
-    quick: () => [
-      ["Soil", "Acidic, about pH 4.5 to 5.5, well drained, with 2 to 3 inches of wood mulch."],
-      ["Plant", "Two or more varieties, 4 to 5 feet apart in full sun, in fall or early spring."],
-      ["Pick", "A few days after berries turn blue, when they roll off into your hand."]
-    ],
-    body: ({ link }) => `
-<p>If there's one fruit made for Northwest gardens, it's the blueberry. Many of our soils are naturally acidic, winters are mild enough west of the Cascades, and summer brings the long, bright days the berries need to ripen. Oregon and Washington are among the country's biggest blueberry-growing states for good reason. A few well-placed bushes can feed a family for 30 years or more.</p>
-<h2>Get the soil right first</h2>
-<p>Blueberries need acidic soil, ideally with a pH of about 4.5 to 5.5. That's more acidic than most vegetables like. A soil test tells you where you're starting; many west-side soils are already close, while east-side soils are often too alkaline and need more work or a raised bed.</p>
-<ul>
-<li>Mix peat moss or acidic compost into a wide planting area, not just the hole.</li>
-<li>If the pH is too high, elemental sulfur lowers it slowly. Add it months ahead of planting if you can, and follow the amount your soil test suggests.</li>
-<li>Blueberry roots are shallow and fine, and they rot in standing water. In heavy clay, plant in a raised bed or a broad mound.</li>
-</ul>
-<h2>Pick two or more varieties</h2>
-<p>Northern highbush blueberries, the type grown across the Northwest, can set fruit on their own, but planting two or more varieties that bloom around the same time usually gives you bigger berries and more of them. Mixing early, mid and late varieties also stretches the harvest over the whole summer. Good choices here include:</p>
-<ul>
-<li><strong>Duke</strong>, an early variety.</li>
-<li><strong>Bluecrop</strong>, a dependable midseason standard.</li>
-<li><strong>Chandler</strong>, a late variety known for very large berries.</li>
-</ul>
-<h2>Planting and mulch</h2>
-<p>Plant in fall or early spring, in full sun, about 4 to 5 feet apart. Set the plant at the same depth it grew in the pot. Then mulch with 2 to 3 inches of sawdust, bark or wood chips and keep that mulch topped up every year. It holds moisture around the shallow roots, keeps weeds down, and slowly adds organic matter.</p>
-<p>For the first year, pinch off the flowers. It feels wasteful, but it lets the plant build roots and branches, and you'll get much bigger harvests in the years that follow.</p>
-<h2>Water, feed and protect</h2>
-<ul>
-<li><strong>Water through the dry summer.</strong> Shallow roots dry out fast. Drip irrigation or a soaker hose under the mulch is ideal.</li>
-<li><strong>Feed lightly in spring</strong> with a fertilizer made for acid-loving plants such as rhododendrons and azaleas. Blueberries take up nitrogen best in the ammonium form found in these fertilizers (ammonium sulfate is the classic one), and too much fertilizer of any kind can burn their fine roots. Split the amount into two or three small feedings between bud break and early June rather than one big one.</li>
-<li><strong>Net the bushes</strong> as berries start to color. Birds find ripe blueberries fast.</li>
-</ul>
-<h2>Pruning</h2>
-<p>After the first few years, prune in late winter while the plants are dormant. Remove dead or damaged wood, crossing branches and a few of the oldest, thickest canes at the base. Younger canes produce the best fruit, so the goal is a steady supply of new ones.</p>
-<p>A useful rule of thumb from university fruit guides: on a mature bush, canes older than about six years produce less and smaller fruit. Each winter, cut one or two of the oldest canes right down to the ground, and keep a few strong new ones that come up from the base to replace them. Thin out short, twiggy growth in the center so light gets into the bush. Fruit forms on last year's growth, so the plump, rounded buds near branch tips are next summer's flowers; the small, pointed buds are leaf buds.</p>
-<h2>Picking: wait a few more days</h2>
-<p>The most common harvest mistake is picking too soon. A berry turns fully blue several days before it reaches full sweetness, and the flavor keeps improving while it stays on the bush. Look for berries with no red or green left around the stem, and roll a cluster gently with your thumb: ripe berries drop into your hand and unripe ones hang on. Pick every few days through the season, since a bush ripens its berries gradually over several weeks rather than all at once. With early, mid and late varieties planted together, picking can run from early summer well into August west of the Cascades.</p>
-<h2>Common problems</h2>
-<ul>
-<li><strong>Yellow leaves with green veins.</strong> Usually a sign that the soil pH is too high, so the plant can't take up iron. It's common in east-side and alkaline soils. A soil test confirms it; sulfur and an acidic mulch fix it slowly.</li>
-<li><strong>Shriveled, gray, hard berries.</strong> This is often mummy berry, a fungal disease that's common in wet Northwest springs. The mummified berries fall and carry the fungus over winter. Rake them up or bury them under fresh mulch before spring, and remove any you see on the bush.</li>
-<li><strong>Soft, leaking berries with tiny holes.</strong> Spotted wing drosophila, a small fruit fly that arrived in the Northwest around 2009, lays eggs in ripening fruit. Pick often and promptly, don't leave overripe or fallen berries lying around, and refrigerate what you pick.</li>
-<li><strong>Few berries on a healthy-looking bush.</strong> Too much shade, too much nitrogen, heavy pruning that removed last year's growth, or a young plant that just needs another year or two.</li>
-</ul>
-<h2>Growing blueberries in pots</h2>
-<p>If your soil is alkaline, heavy clay or just full of tree roots, a large container works well. Use a pot of at least 15 to 20 gallons (a half barrel is ideal) and fill it with a potting mix made for acid-loving plants, or one with plenty of peat or bark. Compact varieties bred for containers stay smaller, but a standard highbush will also grow in a big pot for years. Container plants dry out fast in summer, so water often, and in a hard freeze move the pot against the house or wrap it, since roots in a pot are much less protected than roots in the ground.</p>
-<p>See <a href="${link("when-to-plant/blueberries/")}">blueberry planting times for your town</a>.</p>`
-  },
-  {
-    slug: "growing-strawberries-in-the-northwest",
-    topic: "crops",
-    author: "elaine-holloway",
-    title: "Growing Strawberries in the Pacific Northwest",
-    description: "June-bearers give one big crop, everbearers a trickle all summer. Planting, mulching against rot, and renewing an old patch.",
-    crops: ["strawberries"],
-    published: "2026-10-14",
-    quick: () => [
-      ["Which type", "June-bearing for one big crop; day-neutral for smaller crops into fall."],
-      ["Plant", "Early spring, full sun, good drainage, with the crown right at the soil surface."],
-      ["Watch out", "Gray mold in wet springs. Straw under the plants and frequent picking help."]
-    ],
-    body: ({ link }) => `
-<p>Northwest strawberries have a reputation, and they've earned it. The mild summers and cool nights produce berries with deep flavor, and Northwest plant breeders have developed varieties suited to this climate for decades. A small patch is easy to start and, with a little care, keeps producing for several years.</p>
-<h2>Choose your type</h2>
-<ul>
-<li><strong>June-bearing</strong> plants produce one big crop over a few weeks in early summer. They're the classic choice for jam and freezing. Hood, an older Oregon-bred variety, is famous for flavor; Shuksan and Tillamook are other Northwest-bred options.</li>
-<li><strong>Day-neutral</strong> plants, often sold as everbearing, produce smaller flushes from early summer into fall. Albion and Seascape are common choices. They're good for snacking and for small spaces like containers.</li>
-</ul>
-<p>Many gardeners grow some of each: June-bearers for a big harvest and day-neutrals to keep berries coming.</p>
-<h2>Planting</h2>
-<p>Plant in early spring, in full sun, in soil that drains well. Strawberries hate wet feet, so raised beds or raised rows are a big help in rainy areas. Space plants about 12 to 18 inches apart.</p>
-<p>Depth matters more than with most plants. Set each plant so the crown, the thick point where the leaves meet the roots, sits right at the soil surface. Buried crowns rot; crowns set too high dry out.</p>
-<p>Most strawberries are sold two ways: as bare-root bundles in late winter and early spring, or as potted plants later on. Bare-root plants are cheaper and establish well if you plant them promptly. Soak the roots in a bucket of water for an hour, trim very long roots back to about 5 inches so they don't bend upward in the hole, and spread them out in a fan before you firm the soil around them. Potted plants are easier to handle and can go in later, but cost more.</p>
-<p>Avoid planting where tomatoes, potatoes, peppers or eggplant grew in the last few years. Those crops can carry verticillium wilt, a soil-borne disease that also attacks strawberries and makes plants wilt and collapse in summer.</p>
-<h2>The first year</h2>
-<p>On June-bearers, pinch off all the flowers the first year. On day-neutrals, pinch flowers until about early July, then let them fruit. Both feel painful, but plants that put their first season into roots and leaves produce far more afterward.</p>
-<h2>Mulch and keep the berries clean</h2>
-<p>Gray mold, a fuzzy gray rot on the berries, is the main strawberry problem in wet Northwest springs. A layer of straw under the plants keeps berries off the soil and dries out faster after rain. Pick ripe berries every couple of days, remove any moldy ones from the patch, and give plants enough space for air to move through.</p>
-<p>Slugs love strawberries too. Check our <a href="${link("articles/slugs/")}">guide to Northwest slugs</a> for safe ways to control them.</p>
-<h2>Picking for the best flavor</h2>
-<p>Pick berries when they're red all over, including the shoulders near the cap. Unlike some fruit, strawberries don't keep sweetening after they're picked. Harvest in the cool of the morning, pinch the stem rather than pulling the berry, and leave the green cap on, which helps them keep. Don't wash them until you're about to eat them. A June-bearing patch usually ripens over two to three weeks, so pick every day or two at the peak.</p>
-<h2>Other pests and problems</h2>
-<ul>
-<li><strong>Notched leaf edges and plants that wilt or stop growing.</strong> Root weevils are common in Northwest gardens. The adults chew notches in leaf edges at night, while the grubs eat roots underground. Beneficial nematodes applied to moist soil in spring or late summer can help, and a badly damaged patch is best replaced in a new spot.</li>
-<li><strong>Soft, collapsing berries in late summer.</strong> Spotted wing drosophila, a small fruit fly, lays eggs in ripening fruit. It hits day-neutral varieties more than June-bearers because they fruit later in the season. Pick often and don't leave overripe berries on the plants.</li>
-<li><strong>Birds.</strong> A light net over hoops keeps robins and other birds off when berries start to color.</li>
-</ul>
-<h2>Runners and renewing the patch</h2>
-<p>Strawberries send out runners, long stems that root into new plants. Let some fill gaps in the row, but cut most of them off so the bed doesn't turn into a crowded mat. After June-bearers finish fruiting, many gardeners renew the bed: mow or cut the old leaves, thin out crowded plants, weed, and feed lightly so the plants regrow for next year.</p>
-<p>Even well-kept patches slow down after three or four years. Start a fresh bed in a new spot with healthy new plants, and the cycle continues.</p>
-<h2>Winter care</h2>
-<p>West of the Cascades, strawberries usually need little help in winter beyond good drainage. In colder areas east of the Cascades and in the high desert, cover the plants with a few inches of loose straw once they've gone dormant after several hard frosts in late fall. It protects the crowns from deep cold and from freezing and thawing that can push them out of the ground. Pull the straw back into the paths in spring when new leaves start to grow, and keep some handy to throw back over the plants if a late frost is forecast while they're blooming.</p>
-<h2>Strawberries in containers</h2>
-<p>Day-neutral varieties do well in pots, window boxes and hanging baskets, which keep the berries off the ground and away from many slugs. Use a pot at least 8 inches deep with good drainage, a quality potting mix, and two or three plants per foot of space. Containers dry out fast in summer, so water often, and feed lightly every few weeks while they're fruiting, since frequent watering washes nutrients out.</p>
-<p>See <a href="${link("when-to-plant/strawberries/")}">strawberry planting times for your town</a>.</p>`
   },
   {
     slug: "native-pollinator-garden",
@@ -320,7 +161,7 @@ ${fig(1)}
 <p>Cut or turn the cover crop under in spring, ideally when legumes start to flower and before any of it sets seed. Chop it with a spade or cut it at the base, then dig or fork it into the top few inches of soil. Give it two to three weeks to break down before planting. Fresh green material can tie up nitrogen and get in the way of small seeds for a short time, and rotting plant matter attracts seedcorn maggots, which tunnel into bean, corn and squash seeds.</p>
 <p>If digging a whole bed sounds like too much work, there's a no-dig option. Cut the cover crop at ground level, leave the cut plants lying on the surface as mulch, and plant transplants through it. This works best with crops that don't regrow after cutting, like favas and peas cut in flower. Cereal rye regrows if cut too early, so cut it once it has headed out, or pull it.</p>
 <p>Be ready to deal with it on time. Cereal rye left too long gets chest-high and woody, and crimson clover that goes to seed will come back as a weed. In a wet Northwest spring the soil can stay too soggy to dig for weeks, so many gardeners cut their cover crop in March or early April and let it lie, then dig it in once the soil dries.</p>
-<p>No room for a cover crop? A thick layer of shredded leaves or straw over the bed also protects the soil through winter. Garlic, which goes in each fall, can share space with mulch too. See <a href="${link("articles/planting-garlic-in-the-northwest/")}">how to plant garlic</a>.</p>`
+<p>No room for a cover crop? A thick layer of shredded leaves or straw over the bed also protects the soil through winter. Garlic, which goes in each fall, can share space with mulch too. See <a href="${link("when-to-plant/garlic/")}">how to plant garlic</a>.</p>`
   },
   {
     slug: "watering-vegetables-in-dry-summers",
@@ -425,65 +266,6 @@ ${fig(1)}
 <h2>Taller beds</h2>
 <p>If kneeling or bending is hard on your back or knees, consider beds 24 to 30 inches tall, with a ledge wide enough to sit on. You won't need to fill the whole depth with expensive garden soil: many people fill the bottom third with cheaper fill soil, then top with a foot or more of good vegetable mix. Tall beds dry out even faster than low ones in summer, so plan for drip irrigation from the start.</p>
 <p>New to all this? The <a href="${link("beginners-guide/")}">beginner's guide</a> walks through a first raised-bed garden step by step.</p>`
-  },
-  {
-    slug: "growing-potatoes-in-the-northwest",
-    topic: "crops",
-    author: "jigmey-dorjee",
-    title: "Growing Potatoes in Oregon, Washington and Idaho",
-    description: "Seed potatoes, cutting and curing them, hilling, and digging both new potatoes and keepers in Oregon, Washington and Idaho.",
-    crops: ["potatoes"],
-    published: "2026-10-14",
-    quick: () => [
-      ["When", "In spring, a few weeks before the last frost, once the soil isn't soggy."],
-      ["How", "Certified seed potatoes, 4 inches deep and 12 inches apart. Hill soil up as they grow."],
-      ["Harvest", "New potatoes after flowering; storage potatoes about two weeks after the vines die back."]
-    ],
-    body: ({ D, P, link }) => {
-      const pdx = win(D, P, "portland-or", "potatoes"), spo = win(D, P, "spokane-wa", "potatoes"), bend = win(D, P, "bend-or", "potatoes"), boi = win(D, P, "boise-id", "potatoes");
-      return `
-<p>Potatoes are one of the most productive crops you can grow in a small space, and they like the Northwest's cool spring weather. Digging them up is like a treasure hunt, which makes them a favorite with kids. And if you've only ever eaten store-bought potatoes, a freshly dug new potato boiled with a little butter and salt is a revelation.</p>
-<p>The Northwest knows potatoes. Idaho is famous for them, and Washington and Oregon grow huge crops too, mostly in the irrigated, sunny basins east of the Cascades. You don't need a farm, though. A single raised bed, or even a few big grow bags on a patio, can give you a surprising amount.</p>
-<h2>Early, mid or late?</h2>
-<p>Seed potato catalogs sort varieties by how long they take. Early varieties are ready in roughly 70 to 90 days and are the ones to grow for new potatoes in June and July, or where summers are short. Midseason and late varieties take longer, but give bigger yields and usually store better through winter.</p>
-<p>Texture matters too. Yukon Gold and other yellow-fleshed potatoes are all-purpose, good boiled, roasted or mashed. Russets are dry and fluffy, the classic baker and fry potato. Red-skinned and fingerling potatoes are waxy and hold their shape in potato salad. If you have the room, plant a couple of kinds; homegrown fingerlings and colored varieties are expensive in the store.</p>
-<h2>When to plant</h2>
-<p>Potatoes go in during spring, a few weeks before the last frost, once the soil can be worked and isn't soggy. The shoots can be nipped by a late frost, but the plants usually regrow from below ground.</p>
-<ul>
-<li><strong>Portland:</strong> ${pdx.range}. <a href="${link("when-to-plant/potatoes/?town=portland-or#your-town")}">Details</a>.</li>
-<li><strong>Spokane:</strong> ${spo.range}.</li>
-<li><strong>Boise:</strong> ${boi.range}.</li>
-<li><strong>Bend:</strong> ${bend.range}.</li>
-</ul>
-<h2>Start with certified seed potatoes</h2>
-<p>Buy certified seed potatoes from a garden center or seed company. They're grown to be free of the diseases that can build up in soil, and they haven't been treated to stop sprouting the way many grocery-store potatoes have.</p>
-<p>Small seed potatoes can go in whole. Cut larger ones into chunks about the size of a golf ball or a bit bigger, each with at least one or two eyes (the small buds). Let the cut pieces sit for a day or two so the cut surfaces dry before planting.</p>
-<h2>Planting</h2>
-<ol>
-<li>Choose a sunny spot with loose soil. Heavy, wet soil can rot seed pieces in a cold spring.</li>
-<li>Dig a trench about 4 inches deep.</li>
-<li>Set the pieces cut side down, about 12 inches apart, with rows 2 to 3 feet apart.</li>
-<li>Cover with soil.</li>
-</ol>
-<p>Avoid adding fresh manure or lime right before planting. Both can encourage potato scab, a disease that leaves rough, corky patches on the skin.</p>
-<h2>Hilling</h2>
-<p>New potatoes form along the buried stem, above the seed piece. When plants are 6 to 8 inches tall, pull soil, compost or straw up around the stems, leaving the top few inches of leaves showing. Repeat once or twice as they grow. Hilling gives the potatoes more room to form and keeps them covered. Potatoes exposed to light turn green, and green skin should be cut away before eating.</p>
-<p>Water regularly once plants are up, especially while they're flowering, when the tubers are forming.</p>
-<h2>When to dig</h2>
-<ul>
-<li><strong>New potatoes:</strong> start gently digging around the edges of plants a couple of weeks after they flower. Take a few and leave the rest to grow.</li>
-<li><strong>Storage potatoes:</strong> wait until the vines have yellowed and died back, then leave the potatoes in the ground about two more weeks so their skins toughen. Dig on a dry day, and handle them gently.</li>
-</ul>
-<p>Let storage potatoes cure in a dark, airy spot for a week or two, then store them somewhere cool, dark and humid. Around 40 to 45°F is ideal: an unheated garage or basement often works through a Northwest winter. Colder than that, as in a fridge, and potatoes slowly turn some of their starch to sugar, which makes them taste sweet and brown too much when fried. Keep them away from onions and out of the light, and check them every few weeks for any that are going soft.</p>
-<h2>Problems you might see</h2>
-<p><strong>Late blight</strong>, the same disease that hits tomatoes, can turn potato leaves brown and slimy almost overnight in wet weather, and can spread to the tubers. If the tops get it, cut them off and bag them, wait two weeks, then dig. See <a href="${link("articles/tomato-late-blight/")}">late blight</a> for how to spot it.</p>
-<p><strong>Scab</strong> leaves rough, corky patches on the skin. The potatoes are still fine to eat once peeled. It's worse in alkaline and dry soil, which is one reason not to lime a potato bed. Even watering while tubers form helps.</p>
-<p><strong>Wireworms</strong>, thin, shiny, orange-brown larvae, drill narrow holes through tubers. They're especially common in beds that were lawn in the last couple of years. If you're turning grass into a garden, plant something else there for a year or two first, and dig potatoes promptly once they're ready.</p>
-<p><strong>Flea beetles</strong> chew tiny holes in the leaves in early summer. Established plants usually shrug them off.</p>
-<h2>Potatoes in bags and containers</h2>
-<p>No bed space? Fabric grow bags of 10 gallons or more work well. Put a few inches of potting mix in the bottom, set two or three seed pieces on top, and cover with a few more inches. As the plants grow, add more mix to hill them, until the bag is nearly full. Water often, since bags dry out quickly. At harvest, just tip the bag out onto a tarp. It's the easiest potato digging you'll ever do, and there are no missed potatoes sprouting in the bed next year.</p>
-<p>Rotate where you plant potatoes each year, and avoid following tomatoes, peppers or eggplant, which share some of the same diseases.</p>`;
-    }
   },
   {
     slug: "container-vegetable-gardening",
