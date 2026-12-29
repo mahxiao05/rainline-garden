@@ -378,6 +378,9 @@ function plantHead(id, name) {
 const bodyOf = h => { const m = h.indexOf("<main"), e = h.lastIndexOf("</main>"); return (m >= 0 && e > m ? h.slice(m, e) : h.slice(h.indexOf("<body"))).replace(/\?v=[0-9a-f]{8}/g, "")
   // The heading lines of a plant page are not its content: rewording them doesn't make the guide newer.
   .replace(/<p class="eyebrow">Planting dates and growing guide<\/p>\n<h1>[^<]*<\/h1>\n<p class="lede">.*?<\/p>\n|<h1 class="plant-name[^>]*>[^<]*<\/h1>\n<p class="plant-line">[^<]*<\/p>\n<p class="lede">.*?<\/p>\n/g, "")
+  // Same for the small line above a title and the opening line on town, month and plant group pages.
+  .replace(/<p class="eyebrow">[^<]*<\/p>\n?/g, "").replace(/<p class="lede">(?:The typical last spring frost in|Plant peas from) [^<]*<\/p>/g, "")
+  .replace(/ Pick one for its dates in your town and how to grow it\./g, "").replace(/<h1>([A-Z][a-z]+) in the garden<\/h1>/g, "<h1>$1</h1>")
   .replace(/<figure class="photo-banner">[\s\S]*?<\/figure>\n?/g, "").replace(/ has-photo/g, "")
   .replace(/Town or ZIP/g, "ZIP code or town").replace(/<script>[\s\S]*?<\/script>/g, "").replace(/<details class="fold"[^>]*>|<\/details>|<\/?summary>/g, "").replace(/<h2>([^<]*)<\/h2>/g, "<h2 id>$1</h2>").replace(/<h2 id="[^"]*">/g, "<h2 id>").replace(/\n{2,}/g, "\n"); };
 // Glossary links are ignored too: adding them doesn't change what a page says.
@@ -1381,8 +1384,8 @@ D.places.forEach(place => {
     jsonld: [bc.ld, faqLd(qas)],
     body: `${bc.html}
 <section class="hero${PHOTOS["area:" + place.area] ? " has-photo page-photo" : ""}" id="live" data-place="${place.slug}">${banner("area:" + place.area, "../../")}
-<p class="eyebrow">Frost dates and planting calendar</p><h1>${esc(place.city)}, ${place.state}</h1>
-<p class="lede">The typical last spring frost in ${esc(place.city)} is ${P.fmtLong(f.spring50)}, and the first fall frost is around ${P.fmtLong(f.fall50)}. Plant peas from ${P.fmt(peas.start)}; plant tomatoes from ${P.fmt(tomato.start)}.</p>${pictured("area:" + place.area)}
+<h1>${esc(place.city)}, ${place.state}</h1>
+<p class="lede">Plant peas from ${P.fmt(peas.start)} and tomatoes from ${P.fmt(tomato.start)}.</p>${pictured("area:" + place.area)}
 </section>
 ${R.frostFacts(p, "../../")}
 <nav class="jump town-jump" aria-label="On this page"><span>Jump to:</span><a href="#plant-now">Plant now</a><a href="#calendar">Planting calendar</a><a href="#risk">Frost chances</a><a href="#faq">Questions</a><a href="#nearby">Nearby towns</a></nav>
@@ -1706,8 +1709,8 @@ D.categories.forEach(k => {
     jsonld: [kb.ld],
     image: PHOTOS["cat:" + k.id] && photoFile("cat:" + k.id, "banner"),
     body: `${kb.html}
-<section class="hero${PHOTOS["cat:" + k.id] ? " has-photo" : ""}">${banner("cat:" + k.id, rel)}<p class="eyebrow">When to plant · ${list.length} plants</p><h1>${esc(k.name)}</h1>
-<p class="lede">${k.blurb} Pick one for its dates in your town and how to grow it.</p>
+<section class="hero${PHOTOS["cat:" + k.id] ? " has-photo" : ""}">${banner("cat:" + k.id, rel)}<p class="eyebrow">${list.length} plants</p><h1>${esc(k.name)}</h1>
+<p class="lede">${k.blurb}</p>
 <div class="cat-now" data-crops="${k.crops.join(" ")}">${townBox({ id: "cat-box", rel, button: "Show" })}</div></section>
 ${cards}
 <h2>Planting order</h2>
@@ -1994,7 +1997,7 @@ ARTICLES.forEach(a => {
       image: CONFIG.siteUrl + (PHOTOS["article:" + a.slug] ? photoFile("article:" + a.slug, "banner") : "assets/img/og.jpg"), author: byLd(a.author || DEFAULT_AUTHOR), publisher: OWNER_LD, mainEntityOfPage: CONFIG.siteUrl + `articles/${a.slug}/` }],
     body: `${ab.html}
 <article class="article">
-<header class="hero hero-crop${PHOTOS["article:" + a.slug] ? " has-photo" : ""}">${banner("article:" + a.slug, rel)}${PHOTOS["article:" + a.slug] ? "" : articleIcon(a, rel, 120)}<div><p class="eyebrow">${topic} · Oregon · Washington · Idaho</p><h1>${esc(articleH1(a.title))}</h1><p class="lede">${esc(a.description)}</p>
+<header class="hero hero-crop${PHOTOS["article:" + a.slug] ? " has-photo" : ""}">${banner("article:" + a.slug, rel)}${PHOTOS["article:" + a.slug] ? "" : articleIcon(a, rel, 120)}<div><p class="eyebrow">${topic}</p><h1>${esc(articleH1(a.title))}</h1><p class="lede">${esc(a.description)}</p>
 <p class="byline">${byAvatar(rel, a.author || DEFAULT_AUTHOR)}<span>By ${byName(rel, a.author || DEFAULT_AUTHOR)}<br><span class="byline-d">Posted ${stamp(dt.published)}${dt.updated && monthYear(dt.updated) !== monthYear(dt.published) ? ` · Updated ${stamp(dt.updated)}` : ""}</span></span></p></div></header>
 ${a.quick ? quickBox(a.quick({ D, P })) : ""}
 ${toc.nav}
@@ -2313,7 +2316,7 @@ ${tipCards(MONTH_GUIDES[c.m])}` : "";
       `What to plant in ${name} in Oregon, Washington and Idaho, with dates by region and ${name}'s garden jobs.`),
     jsonld: [bc.ld],
     body: `${bc.html}
-<section class="hero${pageCls("month-" + c.m)}">${pageBanner("month-" + c.m, rel)}<p class="eyebrow">Month by month · Oregon · Washington · Idaho</p><h1>${name} in the garden</h1>
+<section class="hero${pageCls("month-" + c.m)}">${pageBanner("month-" + c.m, rel)}<h1>${name}</h1>
 <p class="lede">${esc(c.intro)}</p></section>
 <div class="mb-mine" id="mb-mine" hidden data-towns="${esc(D.places.map(x => `${x.slug}|${x.city}|${x.state}|${x.zone}`).join(";"))}" data-zones="${esc(Object.keys(D.zones).map(z => `${z}|${D.zones[z].name}`).join(";"))}"></div>
 <h2>What to plant in ${name}</h2>

@@ -295,24 +295,16 @@
       : 'plant ' + lc(best.r.crop.name) + ' from ' + P.fmt(best.w.start);
   }
 
-  // The opening paragraph on a town page, written for today's date: where the town is in its frost year and what to do now.
+  // The opening line on a town page, written for today's date: what to do now or next. The frost dates are in the boxes
+  // right below it, so it only mentions frost in the weeks after the typical last frost, when a late one can still come.
   function seasonLede(p, today) {
-    var f = p.frost, city = p.place.city, x = P.fromDoy(today);
-    var tag = (x.d <= 10 ? "Early " : x.d <= 20 ? "Mid " : "Late ") + P.MONTHS_LONG[x.m];
-    var t = today;
-    var s;
-    if (t < f.spring50 - 21) s = 'Frost is still likely in ' + city + '. The last spring frost usually comes around ' + P.fmtLong(f.spring50) + '.';
-    else if (t < f.spring50) s = 'The last spring frost is getting close in ' + city + ': usually around ' + P.fmtLong(f.spring50) + ', and over by ' + P.fmtLong(f.spring10) + ' in 9 years out of 10.';
-    else if (t < f.spring10) s = 'The typical last frost in ' + city + ' (' + P.fmtLong(f.spring50) + ') has passed, but some years still bring one until about ' + P.fmtLong(f.spring10) + '. Keep cover handy for tender plants.';
-    else if (t < f.fall10 - 30) s = 'It\'s the frost-free season in ' + city + '. The first fall frost usually comes around ' + P.fmtLong(f.fall50) + '.';
-    else if (t < f.fall10) s = 'Frost is still unlikely in ' + city + ', but the first fall frost is on its way: usually around ' + P.fmtLong(f.fall50) + '.';
-    else if (t < f.fall50) s = 'The first fall frost could come any week now in ' + city + '. It usually arrives around ' + P.fmtLong(f.fall50) + '.';
-    else s = 'Frost season has started in ' + city + ': the first fall frost usually comes around ' + P.fmtLong(f.fall50) + '. Next spring\'s last frost is around ' + P.fmtLong(f.spring50) + '.';
-    var n = P.nowList(p, today), next;
-    if (n.sow.length) s += ' Good to plant now: ' + some(n.sow) + '.';
-    else if (n.indoor.length) s += ' Start seeds indoors now: ' + some(n.indoor) + '.';
-    else if ((next = nextJob(p, today))) s += ' Next up: ' + next + '.';
-    return '<span class="season-tag">' + tag + '</span> ' + s;
+    var f = p.frost, n = P.nowList(p, today), next = "", s;
+    if (n.sow.length) s = 'Good to plant now: ' + some(n.sow) + '.';
+    else if (n.indoor.length) s = 'Start seeds indoors now: ' + some(n.indoor) + '.';
+    else if ((next = nextJob(p, today))) s = 'Next up: ' + next + '.';
+    else s = '';
+    if (today >= f.spring50 && today < f.spring10) s += ' Some years still bring frost until about ' + P.fmt(f.spring10) + '.';
+    return s.replace(/([A-Z][a-z]{2}) (?=\d)/g, "$1\u00a0");
   }
 
   var API = { zoneExplain: zoneExplain, icon: icon, cropUrl: cropUrl, frostFacts: frostFacts, regionNote: regionNote, chart: chart, table: table, townCal: townCal, calToday: calToday, nowBlock: nowBlock,
