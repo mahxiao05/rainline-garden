@@ -2945,7 +2945,7 @@ body:has(.nf-hero), body:has(.nf-hero) > main { background: var(--night); }
   .pair-table, .pair-table tbody { display: block; }
   .pair-table thead { display: block; position: sticky; top: 60px; z-index: 2; background: var(--bg); }
   .pair-table tr { display: grid; grid-template-columns: repeat(3, 1fr); }
-  .pair-table.two tr { grid-template-columns: repeat(2, 1fr); }
+  .pair-table.pair-two tr { grid-template-columns: repeat(2, 1fr); }
   .pair-table thead th:first-child { display: none; }
   .pair-table th, .pair-table td { padding: 6px 8px 10px 0; font-size: .92rem; border: 0; }
   .pair-table tbody th { grid-column: 1 / -1; padding: 10px 0 0; font-size: .82rem; }
@@ -2987,3 +2987,93 @@ body:has(.nf-hero), body:has(.nf-hero) > main { background: var(--night); }
   .hero-crop .plant-line + .lede { font-size: 1.02rem; }
 }
 .hero-crop .plant-line + .lede strong { color: #fff; white-space: nowrap; }
+
+/* Dec 2026 layout tidy: spacing, full last rows, and tables and boxes that line up */
+.hero .plant-line, h1, h2, h3 { text-wrap: balance; }
+.hero .lede { text-wrap: pretty; }
+.nw { white-space: nowrap; }
+.chips a:not(:has(img, svg)) { padding-left: 14px; padding-right: 14px; }
+.garden-photos h2 { margin-bottom: 1rem; }
+.pair-table { table-layout: fixed; }
+@media (min-width: 40.01rem) { .pair-table th:first-child { width: 24%; } }
+.profile-page .profile-cover { width: 100%; }
+.table-wrap + .station, .area-group + .station { margin-top: 1.5rem; }
+details + .plant-tags-h { margin-top: 1.25rem; }
+/* A short last row stretches to fill the line. */
+.qf { display: flex; flex-wrap: wrap; }
+.qf > div { flex: 1 1 10rem; margin-right: 0; box-shadow: 1px 0 0 var(--line); border-right: 0; }
+.keys { display: flex; flex-wrap: wrap; }
+.keys li { flex: 1 1 30%; }
+.keys:has(> li:nth-child(4):last-child) li { flex-basis: 20%; }
+.steps > li { padding-bottom: 14px; }
+.steps > li > :last-child:not(a, strong, em) { margin-bottom: 0; }
+/* Articles, wide screens: the short answer comes first, with the contents list beside it. */
+@media (min-width: 1100px) {
+  .article > .quick { grid-column: 1; grid-row: 2; margin-top: 0; max-width: none; }
+  .article > .prose { grid-row: 3; }
+  .article > .jump { grid-row: 2 / span 4; }
+}
+/* Plant-type tiles: the last one runs to the end of its row as a wide tile. */
+.cat-last { grid-column: 1 / -1; }
+.cat-last .cat-tile { display: grid; grid-template-columns: var(--pic, 38%) 1fr; grid-template-rows: 1fr auto auto 1fr; column-gap: 14px; row-gap: 2px; padding: 0 12px 0 0 !important; overflow: hidden; }
+.cat-last .cat-tile .cat-photo { grid-row: 1 / -1; width: 100%; height: auto; min-height: 84px; align-self: stretch; aspect-ratio: auto; margin: 0; border-radius: 0; }
+.cat-last .cat-tile .cat-icons { grid-column: 2; grid-row: 1; align-self: end; margin: 0; }
+.cat-last .cat-tile .card-t { grid-column: 2; grid-row: 2; }
+.cat-last .cat-tile .card-s { grid-column: 2; grid-row: 3; }
+@media (min-width: 880px) { .idx-browse .cat-tiles, .home-sec .cat-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1100px) {
+  .idx-browse .cat-tiles, .home-sec .cat-tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .idx-browse .cat-last, .home-sec .cat-last { grid-column: span 3; --pic: 33%; }
+}
+@media (min-width: 641px) { .gp-tiles .cat-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .gp-tiles .cat-tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); } .gp-tiles .cat-last { grid-column: span 3; } }
+@media (min-width: 1100px) { .gp-tiles .cat-tiles { grid-template-columns: repeat(7, minmax(0, 1fr)); } .gp-tiles .cat-last { grid-column: span 2; --pic: 48%; } }
+/* Plant photo tiles */
+@media (min-width: 46rem) {
+  .ptiles.pt-3 { grid-template-columns: repeat(3, 1fr); }
+  .ptiles.pt-5 { grid-template-columns: repeat(5, 1fr); }
+}
+@media (max-width: 45.99rem) {
+  .ptiles > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .ptiles > li:last-child:nth-child(odd) a { flex-direction: row; }
+  .ptiles > li:last-child:nth-child(odd) .pt-img { flex: 0 0 50%; }
+  .ptiles > li:last-child:nth-child(odd) .pt-body { justify-content: center; }
+}
+.wide-fold { max-width: none; }
+@media (min-width: 40.01rem) { .wide-fold > summary { display: none !important; } }
+.wide-fold .table-wrap { margin-top: 0; }
+/* Month pages: next month's plants, one fold per region */
+.ahead { align-items: start; }
+.ah-reg > summary { display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; }
+.ah-reg > summary::-webkit-details-marker { display: none; }
+.ah-reg > summary h3 { margin: 0; }
+.ah-reg .fold-n { margin-left: auto; font-size: .85rem; color: var(--muted); }
+.ah-reg > summary::after { content: ""; flex: none; width: 8px; height: 8px; margin: -4px 4px 0; border-right: 2px solid var(--moss); border-bottom: 2px solid var(--moss); transform: rotate(45deg); }
+.ah-reg[open] > summary::after { margin-top: 4px; transform: rotate(-135deg); }
+/* Town pages */
+.fact { justify-content: space-between; }
+.fact .fact-s { flex: 1; }
+.risk-today.is-end em { left: auto; right: 0; transform: translateY(-100%); }
+.risk-today.is-start em { left: 0; transform: translateY(-100%); }
+.pc-tabs { scroll-padding: 0 16px; }
+.plan-link { margin-top: 1.5rem; }
+@media (max-width: 40rem) {
+  #live + .facts .fact-v, #result .fact-v { font-size: 1.05rem; white-space: nowrap; }
+  #live + .facts .fact-k, #result .fact-k { font-size: .78rem; line-height: 1.3; }
+  .gp-starter:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+/* Fall planting */
+.fall-now + .jump { margin-top: 1rem; }
+/* My garden plan: the three step headings match */
+h2.gp-step { margin-bottom: .75rem; }
+.gp-title-row h2.gp-step { margin-bottom: 0; }
+.gp-pick > summary { font-family: var(--display); font-weight: 600; color: var(--fir); line-height: 1.2; }
+.gp-pick > summary .gp-step-n { font-size: .8em; }
+/* Month by month: one name per tile */
+@media (min-width: 721px) { .mb-pick a b { display: none; } .mb-pick a span { font-size: 1.05rem; font-weight: 700; color: var(--ink); } }
+/* Plant now: town and its link wrap as whole pieces */
+.pnf-hero .eyebrow { display: flex; flex-wrap: wrap; gap: 2px .9em; }
+.pnf-hero .pn-change { margin-left: 0; }
+@media (max-width: 40rem) { .keys li, .keys:has(> li:nth-child(4):last-child) li { flex-basis: 40%; } }
+.why-dates h2 { margin-bottom: .75rem !important; }
+.plan-cta h2 { margin-bottom: .5rem !important; }

@@ -263,7 +263,7 @@
       var c = frostChance(f, w * 7 + 4);
       h += '<i class="' + RISK[c >= .9 ? 3 : c >= .5 ? 2 : c >= .1 ? 1 : 0][0] + '"></i>';
     }
-    if (today) h += '<b class="risk-today" style="left:' + ((today - .5) / 365 * 100).toFixed(2) + '%"><em>Today</em></b>';
+    if (today) h += '<b class="risk-today' + (today > 340 ? ' is-end' : today < 25 ? ' is-start' : '') + '" style="left:' + ((today - .5) / 365 * 100).toFixed(2) + '%"><em>Today</em></b>';
     var months = "";
     for (var m = 0; m < 12; m++) months += '<span style="left:' + (P.CUM[m] / 365 * 100).toFixed(2) + '%">' + P.MONTHS[m] + '</span>';
     return '<div class="risk-head"><h2>Chance of frost through the year</h2>' +

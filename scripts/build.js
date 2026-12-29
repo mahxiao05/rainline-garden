@@ -43,6 +43,7 @@ var el=s&&s.nextElementSibling;if(el&&/fall-bar/.test(el.className))el.querySele
 const PHOTOS = require("./photos.js");
 const SCIENCE = require("./crop-science.js");
 const NOTES = require("./crop-notes.js");
+const FAQS = require("./faqs.js"); // three common questions per page; used instead of the faq lists in the other data files
 const PAIRS = require("./pair-pages.js");
 const PAIR_OF = Object.fromEntries(Object.entries(PAIRS).map(([into, p]) => [p.with, into])); // folded plant -> page it lives on
 const FOLDED = require("./folded-guides.js"); // old growing articles that moved onto their plant's page
@@ -381,14 +382,18 @@ const bodyOf = h => { const m = h.indexOf("<main"), e = h.lastIndexOf("</main>")
   // Same for the small line above a title and the opening line on town, month and plant group pages.
   .replace(/<p class="eyebrow">[^<]*<\/p>\n?/g, "").replace(/<p class="lede">(?:The typical last spring frost in|Plant peas from) [^<]*<\/p>/g, "")
   .replace(/ Pick one for its dates in your town and how to grow it\./g, "").replace(/<h1>([A-Z][a-z]+) in the garden<\/h1>/g, "<h1>$1</h1>")
-  .replace(/<figure class="photo-banner">[\s\S]*?<\/figure>\n?/g, "").replace(/ has-photo/g, "")
+  .replace(/<figure class="photo-banner">[\s\S]*?<\/figure>\n?/g, "")
+  // Plant group pages used to show every plant twice (small cards, then photo tiles); small labels on folds don't count either.
+  .replace(/<ul class="cards cards-sm">[\s\S]*?<\/ul>/g, "").replace(/<h2>Side by side<\/h2>\n<p class="note">[^<]*<\/p>/g, "").replace(/<span class="fold-n">[^<]*<\/span>/g, "").replace(/ has-photo/g, "")
   .replace(/Town or ZIP/g, "ZIP code or town").replace(/<script>[\s\S]*?<\/script>/g, "").replace(/<details class="fold"[^>]*>|<\/details>|<\/?summary>/g, "").replace(/<h2>([^<]*)<\/h2>/g, "<h2 id>$1</h2>").replace(/<h2 id="[^"]*">/g, "<h2 id>").replace(/\n{2,}/g, "\n"); };
 // Glossary links are ignored too: adding them doesn't change what a page says.
 // Only the words count: markup-only changes (new CSS classes, wrappers, attributes, image sizes) don't change what a
 // page says, so they keep the page's "Updated" date and sitemap lastmod. Google sees a date change only when the
 // text really changed (Dec 2026: every deploy was re-dating nearly every page).
 const wordsOf = h => unGlossary(bodyOf(h)).replace(/<[^>]*>/g, " ").replace(/&nbsp;|\s+/g, " ").replace(DATE_RE, "D").trim();
-const sameBut = (a, b) => wordsOf(a) === wordsOf(b);
+// Order is ignored as well: moving a section or a box doesn't make a page newer.
+const sorted = h => wordsOf(h).split(" ").sort().join(" ");
+const sameBut = (a, b) => sorted(a) === sorted(b);
 // Pages built before dates went month-and-year printed full dates; read them as the new format so they keep their date.
 const toMonthYear = s => s.replace(/(Updated|Last updated) (\d{4}-\d\d-\d\d)\./g, (m, w, d) => `${w} ${w === "Updated" ? stamp(d) : monthYear(d)}.`)
   .replace(/(<time datetime="(\d{4}-\d\d-\d\d)">)[A-Z][a-z]+ \d{1,2}, \d{4}</g, (m, t, d) => t + monthYear(d) + "<");
@@ -593,7 +598,9 @@ const tipIcon = h => { const t = h.toLowerCase();
   return `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TIP_ICONS[k]}</svg>`; };
 const tipCards = sections => `<div class="tips">${sections.map(([h, ps], i) => `<section class="tip tip-${i % 3}"><h3><span class="tip-ic">${tipIcon(h)}</span>${esc(h)}</h3>${(Array.isArray(ps) ? ps : [ps]).map(t => `<p>${esc(t)}</p>`).join("")}</section>`).join("")}</div>`;
 const cropPhoto = id => fs.existsSync(path.join(ROOT, `assets/img/photos/crop-${id}-720.webp`));
-const plantTiles = (rel, list, href = c => `../${c.id}/`) => `<ul class="ptiles">${list.filter(c => G.crops[c.id]).map(c => { const g = G.crops[c.id];
+// Tiles per row on wide screens: whichever of 4, 5 or 3 leaves the fullest last row.
+const tileCols = n => [4, 5, 3].map(c => [c, n <= c ? (c === 4 ? 1 : 0) : (n % c || c) / c]).sort((a, b) => b[1] - a[1])[0][0];
+const plantTiles = (rel, list, href = c => `../${c.id}/`) => `<ul class="ptiles pt-${tileCols(list.length)}">${list.filter(c => G.crops[c.id]).map(c => { const g = G.crops[c.id];
   return `<li><a href="${href(c)}"><span class="pt-img">${cropPhoto(c.id) ? `<img src="${rel}assets/img/photos/crop-${c.id}-720x480.webp" alt="" width="720" height="480" loading="lazy" decoding="async">` : R.icon(c.id, rel, 64)}</span>
 <span class="pt-body"><span class="pt-name">${esc(c.name)}</span>${badge(g.difficulty)}
 <span class="pt-row"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${TIP_ICONS.sun}</svg>${esc(g.sun.split(";")[0])}</span>
@@ -882,6 +889,8 @@ sec.open=true})})()</script>`;
 // closed = starts closed on every screen size (long extras like the science notes).
 const phoneFold = (id, title, body, closed) => `<details class="fold" id="${id}" data-phone-fold${closed ? "" : " open"}><summary><h2>${title}</h2></summary>
 ${body}</details>`;
+// Month pages: "Coming up" puts your saved region first; on phones only that one (or the first) starts open.
+const AHEAD_JS = `<script>(function(){var b=document.querySelector(".ahead"),r=[].slice.call(b.children),s,z="";try{s=localStorage.getItem("rainline-place")||"portland-or"}catch(e){}var m=document.getElementById("mb-mine");if(s&&m)m.dataset.towns.split(";").forEach(function(t){t=t.split("|");if(t[0]===s)z=t[3]});var mine=r.filter(function(d){return d.dataset.zone===z})[0]||r[0];b.insertBefore(mine,b.firstChild);if(matchMedia("(max-width: 40rem)").matches)r.forEach(function(d){d.open=d===mine})})()</script>`;
 const PHONE_FOLD_JS = `<script>(function(){var f=document.querySelectorAll("details[data-phone-fold]");if(matchMedia("(max-width: 40rem)").matches)f.forEach(function(d){if("#"+d.id!==location.hash)d.open=false});function show(){var d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.matches("details[data-phone-fold]"))d.open=true}addEventListener("hashchange",show);show()})()</script>`;
 const jump = (sci, vars, c) => `<nav class="jump" aria-label="On this page"><span>On this page:</span><a href="#dates">Planting dates</a><a href="#grow">How to grow</a><a href="#regions">By region</a>${TRICKY[c.id] ? '<a href="#tricky">Why it\'s tricky</a>' + (TRICKY[c.id].stages.length ? '<a href="#warning-signs">Warning signs</a>' : "") : ""}${vars ? '<a href="#varieties">Varieties</a>' : ""}<a href="#how-many">How much to grow</a><a href="#numbers">Key numbers</a><a href="#science">${sci.notes ? "Growing notes" : "The science"}</a><a href="#neighbors">Neighbors</a><a href="#pests">Pests</a><a href="#faq">Questions</a></nav>`;
 
@@ -1135,7 +1144,7 @@ function cropGrid(rel, linkFor) {
 // pick(k) swaps the plant links for other drop contents (the garden planner's tick boxes).
 function categoryTiles(rel, drops, pick) {
   const drop = k => !drops ? "" : pick ? `<li class="cat-drop gp-group" id="drop-${k.id}" hidden>${pick(k)}</li>` : `<li class="cat-drop" id="drop-${k.id}" hidden><div class="cat-drop-head"><span class="cat-drop-t">${k.name}</span><a href="${rel}${WHEN_INDEX}${k.id}/">Planting order for ${lc(k.name)} &rarr;</a></div><ul class="drop-rows">${k.crops.map(id => { const c = cropById(id); return `<li><a href="${rel}${WHEN_INDEX}${id}/">${R.icon(id, rel, 32)}<span class="drop-n">${c.name}</span>${badge(G.crops[id].difficulty)}</a></li>`; }).join("")}</ul></li>`;
-  return `<ul class="cat-tiles${drops ? " cat-tiles-drop" : ""}">${D.categories.map(k => `<li><a class="cat-tile" href="${rel}${WHEN_INDEX}${k.id}/"${drops ? ` data-drop="drop-${k.id}" aria-controls="drop-${k.id}"` : ""}>${PHOTOS["cat:" + k.id] ? `<img class="cat-photo" src="${rel}${photoFile("cat:" + k.id, "thumb", "webp")}" width="480" height="240" alt="${esc(PHOTOS["cat:" + k.id].alt)}" aria-hidden="true" loading="lazy" decoding="async">` : ""}<span class="cat-icons">${k.crops.slice(0, 3).map(id => R.icon(id, rel, 40)).join("")}</span> <span class="card-t">${k.name}</span> <span class="card-s${pick ? " gp-group-n" : ""}"${pick ? ` data-g="drop-${k.id}"` : ""}>${k.crops.length} plants</span></a></li>${drop(k)}`).join("")}</ul>`;
+  return `<ul class="cat-tiles${drops ? " cat-tiles-drop" : ""}">${D.categories.map((k, i) => `<li${i === D.categories.length - 1 ? ` class="cat-last"` : ""}><a class="cat-tile" href="${rel}${WHEN_INDEX}${k.id}/"${drops ? ` data-drop="drop-${k.id}" aria-controls="drop-${k.id}"` : ""}>${PHOTOS["cat:" + k.id] ? `<img class="cat-photo" src="${rel}${photoFile("cat:" + k.id, "thumb", "webp")}" width="480" height="240" alt="${esc(PHOTOS["cat:" + k.id].alt)}" aria-hidden="true" loading="lazy" decoding="async">` : ""}<span class="cat-icons">${k.crops.slice(0, 3).map(id => R.icon(id, rel, 40)).join("")}</span> <span class="card-t">${k.name}</span> <span class="card-s${pick ? " gp-group-n" : ""}"${pick ? ` data-g="drop-${k.id}"` : ""}>${k.crops.length} plants</span></a></li>${drop(k)}`).join("")}</ul>`;
 }
 
 /* Home */
@@ -1163,7 +1172,7 @@ ${categoryTiles("", true)}
 </section>
 <section class="home-sec plan-cta"><div><h2>Plan your garden</h2>
 <p>Pick your plants, or start from a ready-made plan like a salad bed or a salsa garden, and get a dated to-do list for the year. It warns you when a plant isn't in season, saves as you go and prints on one page.</p></div>
-<div class="plan-cta-btns"><a class="btn" href="my-garden/">Make my garden plan</a><a class="btn btn-ghost" href="what-to-grow/">Not sure what to grow? Take the quiz</a></div></section>
+<div class="plan-cta-btns"><a class="btn" href="my-garden/">Make my garden plan</a><a class="btn btn-ghost" href="what-to-grow/">Take the plant quiz</a></div></section>
 <section class="home-sec starter"><div><h2>New to gardening?</h2>
 <p>Start with five forgiving crops that are hard to kill, then read the <a href="beginners-guide/">beginner's guide</a>.</p></div>
 <ul class="chips">${G.beginner.map(id => `<li><a href="${WHEN_INDEX}${id}/">${R.icon(id, "", 28)}${cropById(id).name}</a></li>`).join("")}</ul></section>
@@ -1327,32 +1336,26 @@ function zipNote(place) {
 // Short questions and answers about the town's frost dates, also given to search engines as FAQ data.
 function townQuestions(p) {
   const city = p.place.city, f = p.frost;
-  const tom = rowFor(p, "tomatoes"), sp = win(tom, "spring"), garlic = win(rowFor(p, "garlic"), "fall");
+  const tom = rowFor(p, "tomatoes"), sp = win(tom, "spring");
   const peas = win(rowFor(p, "peas"), "spring");
   const rank = ALL_PLANS.slice().sort((a, b) => b.frost.season - a.frost.season).findIndex(x => x.frost.season <= f.season) + 1;
-  const rf = rainFacts(p.place);
   const where = rank <= 10 ? "one of the longest" : rank > ALL_PLANS.length - 10 ? "one of the shortest" : rank <= ALL_PLANS.length / 2 ? "longer than most" : "shorter than most";
   const weeks = n => { const w = Math.round(n / 7); return w <= 1 ? "about a week" : `about ${w} weeks`; };
   const twice = p.crops.filter(r => r.windows.some(w => w.kind === "spring") && r.windows.some(w => w.kind === "fall"));
   const twiceEx = twice.slice(0, 3).map(r => lc(r.crop.name));
   const afterFrost = sp.start - f.spring50;
   return [
-    [`When is the last frost in ${city}?`, `${P.fmtLong(f.spring50)} in a typical year, and frost is over by ${P.fmtLong(f.spring10)} in 9 years out of 10. ` +
-      (peas.start < f.spring50 - 7 ? `Peas and other cool crops don't need to wait for it: peas can go in from ${P.fmtLong(peas.start)}.` : `Peas and other cool crops go in from ${P.fmtLong(peas.start)}.`)],
-    [`When is the first frost in ${city}?`, `Around ${P.fmtLong(f.fall50)} in a typical year, and as early as ${P.fmtLong(f.fall10)} in 1 year out of 10. ` +
-      `From about ${P.fmt(f.fall10)} on, watch the forecast and pick or cover tomatoes, peppers, squash and basil before a cold night.`],
+    [`When is the last frost in ${city}?`, `${P.fmtLong(f.spring50)} in a typical year. That's the halfway date: about half of years get a frost after it. By ${P.fmtLong(f.spring10)}, frost is over in 9 years out of 10, so that's the safer date for tender plants. ` +
+      (peas.start < f.spring50 - 7 ? `Hardy crops don't need to wait for it: peas can go in from ${P.fmtLong(peas.start)}. ` : `Peas and other cool crops go in from ${P.fmtLong(peas.start)}. `) +
+      `Cold air settles in low spots, so a garden at the bottom of a slope can get frost later than the weather station does.`],
+    [`When is the first frost in ${city}?`, `Around ${P.fmtLong(f.fall50)} in a typical year, and as early as ${P.fmtLong(f.fall10)} in 1 year out of 10. That leaves about ${f.season} frost-free days, ${where} of the ${ALL_PLANS.length} towns we cover. ` +
+      `From about ${P.fmt(f.fall10)} on, watch the forecast and pick or cover tomatoes, peppers, squash and basil before a cold night. Kale, carrots and leeks can stay out, and a light frost makes kale and carrots sweeter.` +
+      (twice.length ? ` ${twice.length} plants on the calendar get a second planting for fall here, including ${listOf(twiceEx)}.` : "")],
     [`When can I plant tomatoes in ${city}?`, `Set out tomato plants ${P.fmtRange(sp.start, sp.end)}. ` +
-      (afterFrost > 10 ? `That's ${weeks(afterFrost)} after the typical last frost, because tomatoes sit and sulk in cold soil until it reaches about 60°F. ` : `Wait for soil around 60°F and nights near 50°F; tomatoes stall in cold soil. `) +
+      (afterFrost > 10 ? `That's ${weeks(afterFrost)} after the typical last frost, because tomatoes stop growing in cold soil. Wait until it reaches about 60°F and nights are near 50°F. ` : `Wait for soil around 60°F and nights near 50°F; tomatoes stall in cold soil. `) +
       (tom.indoor ? `To grow your own from seed, start them indoors ${P.fmtRange(tom.indoor.start, tom.indoor.end)}, or buy young plants at planting time.` : "") +
       (tom.cover ? ` Keep frost cover handy until about ${P.fmt(tom.coverUntil)}.` : "") +
-      (tom.season === "short" || tom.season === "tight" || f.season < 130 ? " The season is short here, so pick an early variety (under 70 days)." : "")],
-    [`When should I plant garlic in ${city}?`, `Plant garlic cloves ${P.fmtRange(garlic.start, garlic.end)}, pointy end up, in a sunny bed.`],
-    ...(p.place.hz ? [[`What growing zone is ${city} in?`, `USDA hardiness zone ${p.place.hz}${p.place.hz.includes("–") ? ", depending on your ZIP code" : ""}, on the 2023 USDA map: the coldest winter night is usually ${p.place.hzT.replace(/-/g, "−")}°F.`]] : []),
-    [`How long is the growing season in ${city}?`, `About ${f.season} frost-free days, from ${P.fmtLong(f.spring50)} to ${P.fmtLong(f.fall50)} in a typical year. That's ${where} of the ${ALL_PLANS.length} Oregon, Washington and Idaho towns we cover. ` +
-      (twice.length ? `${twice.length} plants on the calendar get a second planting for fall here, including ${listOf(twiceEx)}.` : "")],
-    ...(rf ? [[`How much rain does ${city} get?`, `About ${Math.round(rf.c.prcp)} inches a year, counting melted snow. ${MONTHS_LONG[rf.wet]} is the wettest month and ${MONTHS_LONG[rf.dry]} the driest. ` +
-      (rf.c.prcp < 15 ? `That's dry country, so plan to water all summer; June to August brings just ${rf.summer.toFixed(1)} inches.` : rf.pct <= 15 ? `Only ${rf.summer.toFixed(1)} inches (${rf.pct}% of the year) falls from June to August, so plan to water through summer even though the year is wet overall.` : `June to August brings ${rf.summer.toFixed(1)} inches, ${rf.pct}% of the year's total, so most summers still need some watering.`) +
-      ` Figures are NOAA 1991–2020 normals.`]] : [])
+      (tom.season === "short" || tom.season === "tight" || f.season < 130 ? " The season is short here, so pick an early variety (under 70 days)." : "")]
   ];
 }
 
@@ -1388,8 +1391,8 @@ D.places.forEach(place => {
 <p class="lede">Plant peas from ${P.fmt(peas.start)} and tomatoes from ${P.fmt(tomato.start)}.</p>${pictured("area:" + place.area)}
 </section>
 ${R.frostFacts(p, "../../")}
-<nav class="jump town-jump" aria-label="On this page"><span>Jump to:</span><a href="#plant-now">Plant now</a><a href="#calendar">Planting calendar</a><a href="#risk">Frost chances</a><a href="#faq">Questions</a><a href="#nearby">Nearby towns</a></nav>
 <p class="station town-src">NOAA 1991–2020 frost normals, ${esc(D.stations[place.station].name)}${/Station/.test(D.stations[place.station].name) ? "" : " station"}. <a href="#station">Where these dates come from</a></p>
+<nav class="jump town-jump" aria-label="On this page"><span>Jump to:</span><a href="#plant-now">Plant now</a><a href="#calendar">Planting calendar</a><a href="#risk">Frost chances</a><a href="#faq">Questions</a><a href="#nearby">Nearby towns</a></nav>
 ${townNote(place)}
 <section class="risk-card" id="risk">${R.frostRisk(p)}</section>
 <h2 id="plant-now">What to plant now</h2>
@@ -1476,9 +1479,12 @@ function cityDates(c, towns, kind = "spring") {
   return listOf(parts.map(x => `${x.d} in ${listOf(x.n)}`));
 }
 // The question people actually type, answered first in a plant page's FAQ with the same dates as the lede.
-const whenQuestion = (c, g, towns) => { const kind = g.fall ? "fall" : "spring", d = cityDates(c, towns, kind);
-  return d ? [[`When should I plant ${lc(c.name)} in Oregon, Washington and Idaho?`,
-    `${g.fall ? "Plant in fall" : "Plant in the garden"}: ${d}.`]] : []; };
+const whenQuestion = (c, g, towns, name, same) => { const kind = g.fall ? "fall" : "spring", d = cityDates(c, towns, kind);
+  const again = kind === "spring" && towns.every(([, t]) => win(rowFor(t, c.id), "fall")) ? cityDates(c, towns.slice(0, 1), "fall") : "";
+  const x = FAQS.plants[c.id];
+  if (!x || x.length !== 5) throw new Error(`${c.id} needs its three questions in scripts/faqs.js`);
+  return [[`When should I plant ${name || lc(c.name)} in Oregon, Washington and Idaho?`,
+    `${same || (g.fall ? "Plant in fall" : "Plant in the garden")}: ${d}.${again ? ` You can plant again for fall: ${again}.` : ""} ${x[0]}`], [x[1], x[2]], [x[3], x[4]]]; };
 
 // "6-7,10" -> "June to July, October"
 const monthSpan = spec => (spec || "").split(",").filter(Boolean).map(p => { const [a, b = a] = p.split("-").map(m => new Date(2026, m - 1, 1).toLocaleDateString("en-US", { month: "long" })); return a === b ? a : `${a} to ${b}`; }).join(", ").replace(/, ([^,]*)$/, " and $1");
@@ -1526,7 +1532,7 @@ ${p.warn ? `<div class="pair-warn" role="note"><h2>${esc(p.warn[0])}</h2><p>${es
 <h2 id="which">${esc(p.whichHead || "Which one should you grow?")}</h2>
 <dl class="pair-pick">${p.pick.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
 <h3>Side by side</h3>
-<table class="pair-table${p.compareHead.length === 2 ? " two" : ""}"><thead><tr><th scope="col"><span class="sr-only">Compare</span></th>${p.compareHead.map(h => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead>
+<table class="pair-table${p.compareHead.length === 2 ? " pair-two" : ""}"><thead><tr><th scope="col"><span class="sr-only">Compare</span></th>${p.compareHead.map(h => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead>
 <tbody>${p.compare.map(([h, ...tds]) => `<tr><th scope="row">${esc(h)}</th>${tds.map(t => `<td>${esc(t)}</td>`).join("")}</tr>`).join("")}</tbody></table>
 <h2 id="dates">Planting dates for both</h2>
 ${p.dateNote ? `<p>${esc(p.dateNote)}</p>\n` : ""}${areaTables(head, dates, plans)}
@@ -1576,12 +1582,13 @@ D.crops.forEach(c => {
   const ledeTowns = [["Portland", port], ["Seattle", sea], ["Spokane", spo], ["Boise", boi], ["Bend", bend]];
   const hb = crumbs("../../", [["When to plant", WHEN_INDEX], [catById(c.cat).name, `${WHEN_INDEX}${c.cat}/`], [c.name, null]]);
   const sci0 = SCIENCE[c.id] || NOTES[c.id];
-  const sci = sci0 && sci0.faq ? { ...sci0, faq: whenQuestion(c, g, ledeTowns).concat(sci0.faq) } : sci0;
+  const sci = sci0 && sci0.faq ? { ...sci0, faq: whenQuestion(c, g, ledeTowns) } : sci0;
   if (pair) {
     // Folding only works when the dates are the same everywhere, so check that rather than trust the list.
     // endGap is how many days sooner the second plant's window closes, for pairs that say so on the page.
     plans.forEach(p => { const w = (id, gap = 0) => JSON.stringify(rowFor(p, id).windows.map(x => ({ ...x, end: x.end + gap }))); if (w(c.id) !== w(pair.with, pair.endGap)) throw new Error(`${c.id} and ${pair.with} have different dates in ${p.place.slug}`); });
-    const dts = cityDates(c, ledeTowns), faq = [[`When should I plant ${pair.name} in Oregon, Washington and Idaho?`, pair.endGap ? `${dts}. Stop a week earlier for pole beans.` : `Same dates for both: ${dts}.`]].concat(pair.faq);
+    const dts = cityDates(c, ledeTowns), faq = whenQuestion(c, g, ledeTowns, pair.name, "Same dates for both");
+    if (pair.endGap) faq[0][1] = faq[0][1].replace(/\. /, ". Stop a week earlier for pole beans. ");
     const crumb = crumbs("../../", [["When to plant", WHEN_INDEX], [catById(c.cat).name, `${WHEN_INDEX}${c.cat}/`], [pair.name.replace(/^./, x => x.toUpperCase()), null]]);
     write("../../", `when-to-plant/${c.id}/index.html`, layout({
       rel: "../../", canonical: `when-to-plant/${c.id}/`, current: WHEN_INDEX,
@@ -1664,7 +1671,7 @@ write("../", "when-to-plant/index.html", layout({
   description: `Planting dates for ${D.crops.length} vegetables, herbs, berries and flowers in ${D.places.length} Oregon, Washington and Idaho towns, with beginner-friendly growing guides.`,
   jsonld: [wb.ld],
   body: `${wb.html}
-<section class="hero${pageCls("when-to-plant")}">${pageBanner("when-to-plant", "../")}<p class="eyebrow">${D.crops.length} plants · Oregon · Washington · Idaho</p><h1>When to plant</h1>
+<section class="hero${pageCls("when-to-plant")}">${pageBanner("when-to-plant", "../")}<p class="eyebrow">${D.crops.length} plants</p><h1>When to plant</h1>
 <p class="lede">Every plant has its dates for your town and a guide to growing it. New to this? Start with the ones marked Easy.</p>
 <form class="home-find plant-find" role="search" onsubmit="return false"><div class="home-find-box"><label class="home-find-in" for="plant-q">${SEARCH_SVG}<span class="sr">Find a plant</span><input id="plant-q" type="search" autocomplete="off" spellcheck="false" placeholder="Find a plant, like beans or basil"></label></div></form>
 <p id="plant-none" class="msg" role="status" aria-live="polite"></p></section>
@@ -1697,8 +1704,8 @@ D.categories.forEach(k => {
   const first = (pl, id) => { const r = rowFor(pl, id); const w = win(r, "spring") || win(r, "fall"); return P.fmtRange(w.start, w.end); };
   const list = k.crops.map(cropById);
   const cards = x.groups
-    ? x.groups.map(([h, d, ids]) => `<h2>${esc(h)}</h2>\n<p class="grid-d">${esc(d)}</p>\n<ul class="cards cards-sm">${ids.map(id => cropCard(rel, cropById(id), `../${id}/`)).join("")}</ul>`).join("\n")
-    : `<ul class="cards cards-sm">${list.map(c => cropCard(rel, c, `../${c.id}/`)).join("")}</ul>`;
+    ? x.groups.map(([h, d, ids]) => `<h2>${esc(h)}</h2>\n<p class="grid-d">${esc(d)}</p>\n${plantTiles(rel, ids.map(cropById))}`).join("\n")
+    : plantTiles(rel, list);
   if (x.groups) { const ids = x.groups.flatMap(gr => gr[2]); if (ids.length !== k.crops.length || k.crops.some(id => !ids.includes(id))) throw new Error(`Groups on ${k.id} must list each plant once`); }
   write(rel, `${WHEN_INDEX}${k.id}/index.html`, layout({
     rel, canonical: `${WHEN_INDEX}${k.id}/`, current: WHEN_INDEX,
@@ -1718,14 +1725,12 @@ ${cards}
 ${plantingOrder(list, refs[0], rel)}
 <h2>Planting windows at a glance</h2>
 <p class="note">Main planting window in five reference towns. Each plant's page has every town.</p>
-<div class="table-wrap"><table class="plan"><thead><tr><th scope="col">Plant</th>${refs.map(r => `<th scope="col">${esc(r.place.city)}</th>`).join("")}</tr></thead><tbody>${list.map(c => `<tr><th scope="row"><a href="../${c.id}/">${c.name}</a></th>${refs.map(r => `<td data-label="${esc(r.place.city)}">${first(r, c.id)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+<details class="more-fold wide-fold" id="windows" data-phone-fold open><summary><span class="fold-n">Dates for all ${list.length} plants</span></summary><div class="table-wrap"><table class="plan"><thead><tr><th scope="col">Plant</th>${refs.map(r => `<th scope="col">${esc(r.place.city)}</th>`).join("")}</tr></thead><tbody>${list.map(c => `<tr><th scope="row"><a href="../${c.id}/">${c.name}</a></th>${refs.map(r => `<td data-label="${esc(r.place.city)}">${first(r, c.id)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></details>${PHONE_FOLD_JS}
 <h2>Growing ${k.name.toLowerCase()} in the Northwest</h2>
 <div class="prose">${CATEGORY_GUIDES[k.id].map(t => `<p>${esc(t)}</p>`).join("\n")}</div>
 ${CATEGORY_MORE[k.id] ? tipCards(CATEGORY_MORE[k.id]) : ""}
-<h2>Side by side</h2>
-<p class="note">How easy each one is, the sun it needs and how far apart to plant. Tap one for its dates and growing guide.</p>
-${plantTiles(rel, list)}
-${x.faq ? `<h2>Common questions</h2>\n${faqHtml(x.faq)}` : ""}
+<h2>Common questions</h2>
+${faqHtml(FAQS.groups[k.id])}
 ${(() => { const reads = ARTICLES.filter(a => (a.topic === "crops" || a.topic === "flowers") && k.crops.includes(a.crops[0]))
       .sort((a, b) => k.crops.indexOf(a.crops[0]) - k.crops.indexOf(b.crops[0])).slice(0, 4);
     return reads.length ? `<h2>Guides for these plants</h2>\n${articleCards(rel, reads)}` : ""; })()}
@@ -1757,6 +1762,8 @@ const COLLECTION_SHORT = {
   "container-plants": { h1: "Plants for pots", more: "Tips for growing in pots" },
   "fall-planting": { h1: "What to plant in fall", more: "Why fall timing works backward from frost" }
 };
+// Only the opening sentence sits on the photo; the rest of the paragraph starts the fold below.
+const introTop = x => /^.*?[.](?= [A-Z])/.exec(x.intro[0])[0];
 COLLECTIONS.forEach(x => {
   const rel = "../";
   const port = P.plan(D, P.findPlace(D, "portland-or"));
@@ -1773,18 +1780,18 @@ COLLECTIONS.forEach(x => {
     title: x.title, description: x.description, jsonld: [cb.ld],
     body: `${cb.html}
 <section class="hero${pageCls(x.slug)}">${pageBanner(x.slug, rel)}<p class="eyebrow">${x.fallNote ? "Oregon · Washington · Idaho" : `Northwest gardens · ${ids.length} plants`}</p><h1>${esc(short.h1 || x.h1)}</h1>
-<p class="lede">${esc(x.intro[0])}</p>
+<p class="lede">${esc(introTop(x))}</p>
 ${x.fallNote ? `<div class="town-line">${townBox({ id: "fall-box", rel, button: "Show" })}</div>` : ""}</section>
 ${x.fallNote ? `<section id="fall-now" class="fall-now" aria-live="polite" hidden></section>` : ""}
 ${x.tips ? `<nav class="jump" aria-label="On this page"><span>Jump to:</span><a href="#easy">Easy picks</a><a href="#all">${x.fallNote ? "What to plant" : `All ${ids.length} plants`}</a><a href="#tips">Tips</a><a href="#faq">Questions</a></nav>` : ""}
 ${(() => { const easy = ids.map(cropById).filter(c => G.crops[c.id] && G.crops[c.id].difficulty === 1 && cropPhoto(c.id)).slice(0, 4);
   return x.tips && easy.length >= 2 ? `<h2 id="easy">Easy ones to start with</h2>\n${plantTiles(rel, easy, c => `${rel}${WHEN_INDEX}${c.id}/`)}` : ""; })()}
-<details class="more-fold" id="all"><summary>${esc(short.more || "More about these plants")}</summary><div class="prose">${x.intro.slice(1).map(t => `<p>${esc(t)}</p>`).join("\n")}</div></details>
+<details class="more-fold" id="all"><summary>${esc(short.more || "More about these plants")}</summary><div class="prose">${[x.intro[0].slice(introTop(x).length).trim(), ...x.intro.slice(1)].filter(Boolean).map(t => `<p>${esc(t)}</p>`).join("\n")}</div></details>
 ${x.fallNote ? fallBody(x, ids, fallPre, rel) : groups.map(([k, cs]) => `<h2>${esc(k.name)}</h2>\n<ul class="pick-list${x.fallNote ? "" : " pick-list-2"}">${cs.map(c => `<li><a href="${rel}${WHEN_INDEX}${c.id}/">${R.icon(c.id, rel, 44)}<span><span class="card-t">${esc(c.name)}</span> <span class="card-s"${x.fallNote ? ` data-fall="${c.id}" data-pre="${fallPre(c)}"` : ""}>${esc(note(c))}</span></span></a></li>`).join("")}</ul>`).join("\n")}
 ${x.tips ? `<h2 id="tips">${esc({ "shade-plants": "Gardening in shade", "deer-resistant-plants": "Living with deer", "fall-planting": "Fall planting tips" }[x.slug] || "Tips")}</h2>\n${tipCards(x.tips)}` : ""}
 ${ad("collection-mid")}
 <h2 id="faq">Common questions</h2>
-${faqHtml(x.faq)}
+${faqHtml(FAQS.groups[x.slug])}
 <h2>More ways to choose</h2>
 ${collectionChips(rel, x.slug)}
 <p><a href="${rel}${WHEN_INDEX}">See all ${D.crops.length} plants</a></p>`,
@@ -1873,11 +1880,7 @@ ${chipList(["garlic", "onions", "chives", "rosemary", "lavender", "oregano", "da
 
 /* Beginner's guide */
 const bgb = crumbs("../", [["Beginner's guide", null]]);
-const BEGINNER_FAQ = [
-  ["What is the easiest vegetable to grow in the Northwest?", "Radishes, lettuce, kale, bush beans and zucchini are the most forgiving. Radishes are ready in about a month, and kale keeps producing from spring into winter on the west side."],
-  ["When should a beginner start a garden in Oregon or Washington?", "Start in early spring. Build or fill the bed, then plant peas, lettuce and other cool crops as soon as the soil is dry enough to crumble in your hand. Wait for your town's last frost date, and usually a few weeks past it, before tomatoes, beans and squash."],
-  ["Do I need a raised bed?", "No, but it helps in the Northwest. Raised beds drain after heavy rain and warm up sooner in spring. In-ground beds work well in loose, well-drained soil."]
-];
+const BEGINNER_FAQ = FAQS.groups.beginner;
 const starter = [["Raised bed kit (4 × 8 feet)", "raised garden bed kit 4x8"], ["Bagged compost", "organic compost for vegetable garden"], ["Soil thermometer", "soil thermometer garden"], ["Hand trowel and cultivator set", "garden hand tool set"], ["Soaker hose or drip kit", "soaker hose garden"], ["Iron phosphate slug bait", "iron phosphate slug bait"], ["Floating row cover", "floating row cover garden"]];
 write("../", "beginners-guide/index.html", layout({
   rel: "../", canonical: "beginners-guide/", current: "beginners-guide/",
@@ -2153,9 +2156,11 @@ ${townHub()}
   // A real pair from the data: same zone, very different frost-free seasons.
   const same = [pf("hillsboro-or") || pdx, pf("port-townsend-wa")].filter(Boolean);
   const chip = x => `<li><a href="${rel}frost-dates/${x.slug}/">${esc(x.city)}, ${x.state}</a> <span>${x.hz}</span></li>`;
+  const zoneOf = x => `${x.city} (${x.hz})`;
   const qas = [
-    ...[pdx, sea, boi, spo, bend].filter(Boolean).map(x => [`What growing zone is ${x.city}, ${({ OR: "Oregon", WA: "Washington", ID: "Idaho" })[x.state]} in?`,
-      `${x.city} is in USDA hardiness zone ${x.hz} on the 2023 map${x.hz.indexOf("–") > 0 ? ", depending on the ZIP code" : ""}. The coldest winter night there is usually ${x.hzT.replace(/-/g, "−")}°F.`])
+    ["What hardiness zone am I in?", `Type your town or ZIP above and we'll show it. Our ${D.places.length} towns run from zone ${coldest.hz} in ${coldest.city} to ${warmest.hz} in ${warmest.city.split(" and ")[0]}. For the bigger places: ${[pdx, sea, spo, boi, bend].filter(Boolean).map(zoneOf).join(", ")}. A town with two zones has colder and warmer spots, often because of hills, so when you're not sure, buy plants rated for the colder one.`],
+    ["Does my hardiness zone tell me when to plant?", `No. It only tells you how cold your coldest winter night usually gets, which is how you know if a tree, shrub or perennial will live through winter. It says nothing about spring frost or summer length${same.length === 2 && same[0].hz === same[1].hz ? `. ${same[0].city.split(" and ")[0]} and ${same[1].city.split(" and ")[0]} are both zone ${same[0].hz}, but one gets about ${season(same[0])} frost-free days and the other about ${season(same[1])}` : ""}. For vegetables and annual flowers, go by your town's frost dates instead.`],
+    ["Why did my hardiness zone change?", "The USDA put out a new map in 2023 to replace the one from 2012. It uses weather records from 1991 to 2020 and more stations, and many places moved half a zone warmer. Your garden didn't change overnight, so there's no need to replant anything. An old plant tag may list your zone one step colder. The zone is an average too, so a hard winter can still go below it."]
   ];
   const finder = `<section class="hz-find">${townBox({ id: "hz-box", rel, button: "Find my zone", lite: true, savedLine: false })}<div id="hz-mine" class="hz-mine" hidden aria-live="polite"></div></section>`;
   const card = (h, html) => `<div class="hz-card"><h3>${h}</h3>${html}</div>`;
@@ -2215,7 +2220,7 @@ write("../", "garden-calendar/index.html", layout({
   description: "Month-by-month garden calendar for Oregon, Washington and Idaho: what to plant, start indoors, harvest and prune, for the coast, west side and east side.",
   jsonld: [crumbs("../", [["Month by month", null]]).ld],
   body: `
-<section class="hero${pageCls("garden-calendar")}">${pageBanner("garden-calendar", "../")}<p class="eyebrow">Month by month · Oregon · Washington · Idaho</p><h1>Month by month</h1>
+<section class="hero${pageCls("garden-calendar")}">${pageBanner("garden-calendar", "../")}<p class="eyebrow">Oregon · Washington · Idaho</p><h1>Month by month</h1>
 <p class="lede">Pick a month to see what to plant there in your region, or tick off this month's jobs below.</p></section>
 <nav class="mb-pick" aria-label="Pick a month">${CHORES.map(c => `<a href="${monthSlug(c.m)}/" data-m="${c.m}"><b>${P.MONTHS[c.m - 1]}</b><span>${P.MONTHS_LONG[c.m - 1]}</span></a>`).join("")}</nav>
 <script>(function(){var a=document.querySelector('.mb-pick a[data-m="'+(new Date().getMonth()+1)+'"]');if(a){a.classList.add("is-now");a.setAttribute("aria-current","date");}})();</script>
@@ -2305,7 +2310,7 @@ ${frostNotes.length ? `<p>${frostNotes.join(" ")}</p>` : ""}` : "";
   const cropLinks = list => list.map(x => `<a href="${rel}when-to-plant/${x.crop.id}/">${esc(x.crop.name)}</a>`).join(", ");
   const aheadHtml = `<h2 id="next">Coming up in ${nextName}</h2>
 ${ahead.length ? `<p class="note">Plants whose window opens in ${nextName}, in the same five towns.</p>
-<div class="ahead">${ahead.map(x => `<div class="ah-reg"><h3>${esc(x.r.name)}</h3>${x.indoor.length ? `<p class="ah-k">Start indoors</p>${cropChips(rel, x.indoor)}` : ""}${x.out.length ? `<p class="ah-k">Plant outside</p>${cropChips(rel, x.out)}` : ""}</div>`).join("")}</div>
+<div class="ahead">${ahead.map(x => `<details class="ah-reg" data-zone="${x.r.town.zone}" open><summary><h3>${esc(x.r.name)}</h3><span class="fold-n">${new Set([...x.indoor, ...x.out].map(y => y.crop.id)).size} plants</span></summary>${x.indoor.length ? `<p class="ah-k">Start indoors</p>${cropChips(rel, x.indoor)}` : ""}${x.out.length ? `<p class="ah-k">Plant outside</p>${cropChips(rel, x.out)}` : ""}</details>`).join("")}</div>${AHEAD_JS}
 <p><a href="../${monthSlug(nm)}/">See all of ${nextName}</a></p>` : `<p>No new planting windows open in ${nextName} in any region. <a href="../${monthSlug(nm)}/">See ${nextName}'s jobs</a>.</p>`}`;
   const guideHtml = MONTH_GUIDES[c.m] ? `<h2 id="guide">A ${name} guide for Northwest gardens</h2>
 ${tipCards(MONTH_GUIDES[c.m])}` : "";
@@ -2382,8 +2387,8 @@ const HOW_CLOSEST = D.places.filter(x => STATION_CHECK[x.slug].closest).length;
 const STATE_NAMES = { OR: "Oregon", WA: "Washington", ID: "Idaho" };
 const HOW_STATES = listOf(["OR", "WA", "ID"].map(st => `${D.places.filter(x => x.state === st).length} in ${STATE_NAMES[st]}`));
 const z = D.zones;
-const zoneRows = Object.keys(z).map(k => `<tr><th scope="row">${z[k].name}</th><td>${P.fmt(P.doy(z[k].anchors.coolEarly))}</td><td>${P.fmt(P.doy(z[k].anchors.coolTrans))}</td><td>${P.fmt(P.doy(z[k].anchors.warmSeed))}</td><td>${P.fmt(P.doy(z[k].anchors.warmTrans))}</td><td>${P.fmt(P.doy(z[k].anchors.hotTrans))}</td><td>${P.fmtRange(P.doy(z[k].anchors.garlicStart), P.doy(z[k].anchors.garlicEnd))}</td></tr>`).join("");
-const stationRows = D.places.map(x => { const s = D.stations[x.station]; return `<tr><th scope="row">${esc(placeLabel(x))}</th><td>${esc(s.name)} (${x.station})</td><td>${P.fmt(P.doy(s.spring50))}</td><td>${P.fmt(P.doy(s.spring10))}</td><td>${P.fmt(P.doy(s.fall50))}</td><td>${P.fmt(P.doy(s.fall10))}</td></tr>`; }).join("");
+const zoneRows = Object.keys(z).map(k => `<tr><th scope="row">${z[k].name}</th><td data-label="Hardy early crops">${P.fmt(P.doy(z[k].anchors.coolEarly))}</td><td data-label="Cool transplants">${P.fmt(P.doy(z[k].anchors.coolTrans))}</td><td data-label="Warm seeds">${P.fmt(P.doy(z[k].anchors.warmSeed))}</td><td data-label="Warm transplants">${P.fmt(P.doy(z[k].anchors.warmTrans))}</td><td data-label="Heat lovers">${P.fmt(P.doy(z[k].anchors.hotTrans))}</td><td data-label="Garlic">${P.fmtRange(P.doy(z[k].anchors.garlicStart), P.doy(z[k].anchors.garlicEnd))}</td></tr>`).join("");
+const stationRows = D.places.map(x => { const s = D.stations[x.station]; return `<tr><th scope="row">${esc(placeLabel(x))}</th><td data-label="NOAA station">${esc(s.name)} (${x.station})</td><td data-label="Last frost (50%)">${P.fmt(P.doy(s.spring50))}</td><td data-label="Last frost (10%)">${P.fmt(P.doy(s.spring10))}</td><td data-label="First frost (50%)">${P.fmt(P.doy(s.fall50))}</td><td data-label="First frost (10%)">${P.fmt(P.doy(s.fall10))}</td></tr>`; }).join("");
 write("../", "how-it-works/index.html", layout({
   rel: "../", canonical: "how-it-works/", current: "how-it-works/",
   title: "How Rainline Garden Works: Data and Sources",
