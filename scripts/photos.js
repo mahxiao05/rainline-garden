@@ -9,7 +9,7 @@
  * After adding or changing one, run `node scripts/fetch-photos.js` (downloads and resizes into assets/img/photos/)
  * and then `node scripts/build.js`. */
 module.exports = {
-  "hero": { src: "unsplash:1591857177580-dc82b9ac4e1e", alt: "A raised vegetable bed full of lettuce and flowering chives in a green backyard garden", focus: "Center" },
+  "hero": { src: "pexels:113335", alt: "Young green seedlings growing in a seed tray", focus: "Center" },
 
   "cat:salad-greens": { src: "pexels:12233423", alt: "Heads of butterhead lettuce growing close together" },
   "cat:cabbage-family": { src: "pexels:28669551", alt: "Bok choy plants growing in a garden bed" },

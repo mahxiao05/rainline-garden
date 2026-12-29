@@ -1158,7 +1158,7 @@ write("", "index.html", layout({
 ${photo("hero", "", { big: "hero", small: "heroSm", cls: "home-photo", sizes: "100vw", eager: true, phone: true })}
 <div class="hero">
 <p class="eyebrow">Oregon · Washington · Idaho</p>
-<h1>Plant on Northwest time.</h1>
+<h1>When to plant in your town.</h1>
 <p class="lede">Local frost dates, a year-round planting calendar and growing guides for ${D.crops.length} plants, on either side of the Cascades.</p>
 ${townBox({ id: "where", rel: "", button: "Show my dates", browse: true })}
 <ul class="trust"><li>${D.places.length} towns</li><li>${D.crops.length} growing guides</li><li>NOAA frost records</li><li>Free, no sign-up</li></ul>
