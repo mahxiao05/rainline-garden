@@ -1484,7 +1484,7 @@ html.tm-lock, html.tm-lock body { overflow: hidden; }
 .cat-drop-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-bottom: 8px; }
 .cat-drop-t { font-family: var(--serif, inherit); font-weight: 700; font-size: 1.1rem; color: var(--fir); }
 .cat-drop-head a { font-weight: 700; font-size: .95rem; }
-.drop-rows { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); column-gap: 20px; }
+.drop-rows { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); column-gap: 20px; }
 .drop-rows a { display: flex; align-items: center; gap: 10px; padding: 7px 4px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); border-radius: 6px; }
 .drop-rows a:hover { background: var(--teal-soft); }
 .drop-rows .ico { width: 32px; height: 32px; border-radius: 50%; flex: none; }
@@ -3013,31 +3013,15 @@ details + .plant-tags-h { margin-top: 1.25rem; }
   .article > .prose { grid-row: 3; }
   .article > .jump { grid-row: 2 / span 4; }
 }
-/* Plant-type tiles: the last one runs to the end of its row as a wide tile. */
-.cat-last { grid-column: 1 / -1; }
-.cat-last .cat-tile { display: grid; grid-template-columns: var(--pic, 38%) 1fr; grid-template-rows: 1fr auto auto 1fr; column-gap: 14px; row-gap: 2px; padding: 0 12px 0 0 !important; overflow: hidden; }
-.cat-last .cat-tile .cat-photo { grid-row: 1 / -1; width: 100%; height: auto; min-height: 84px; align-self: stretch; aspect-ratio: auto; margin: 0; border-radius: 0; }
-.cat-last .cat-tile .cat-icons { grid-column: 2; grid-row: 1; align-self: end; margin: 0; }
-.cat-last .cat-tile .card-t { grid-column: 2; grid-row: 2; }
-.cat-last .cat-tile .card-s { grid-column: 2; grid-row: 3; }
-@media (min-width: 880px) { .idx-browse .cat-tiles, .home-sec .cat-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (min-width: 1100px) {
-  .idx-browse .cat-tiles, .home-sec .cat-tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .idx-browse .cat-last, .home-sec .cat-last { grid-column: span 3; --pic: 33%; }
-}
+/* Plant-type tiles: every tile is the same size. */
+@media (min-width: 880px) { .idx-browse .cat-tiles, .home-sec .cat-tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 @media (min-width: 641px) { .gp-tiles .cat-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (min-width: 900px) { .gp-tiles .cat-tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); } .gp-tiles .cat-last { grid-column: span 3; } }
-@media (min-width: 1100px) { .gp-tiles .cat-tiles { grid-template-columns: repeat(7, minmax(0, 1fr)); } .gp-tiles .cat-last { grid-column: span 2; --pic: 48%; } }
+@media (min-width: 900px) { .gp-tiles .cat-tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .gp-tiles .cat-tiles { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
 /* Plant photo tiles */
 @media (min-width: 46rem) {
   .ptiles.pt-3 { grid-template-columns: repeat(3, 1fr); }
   .ptiles.pt-5 { grid-template-columns: repeat(5, 1fr); }
-}
-@media (max-width: 45.99rem) {
-  .ptiles > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .ptiles > li:last-child:nth-child(odd) a { flex-direction: row; }
-  .ptiles > li:last-child:nth-child(odd) .pt-img { flex: 0 0 50%; }
-  .ptiles > li:last-child:nth-child(odd) .pt-body { justify-content: center; }
 }
 .wide-fold { max-width: none; }
 @media (min-width: 40.01rem) { .wide-fold > summary { display: none !important; } }
@@ -3077,3 +3061,4 @@ h2.gp-step { margin-bottom: .75rem; }
 @media (max-width: 40rem) { .keys li, .keys:has(> li:nth-child(4):last-child) li { flex-basis: 40%; } }
 .why-dates h2 { margin-bottom: .75rem !important; }
 .plan-cta h2 { margin-bottom: .5rem !important; }
+@media (max-width: 22rem) { .replant-badge { white-space: normal; } }
