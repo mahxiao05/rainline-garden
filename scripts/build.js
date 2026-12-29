@@ -377,7 +377,7 @@ function plantHead(id, name) {
 }
 const bodyOf = h => { const m = h.indexOf("<main"), e = h.lastIndexOf("</main>"); return (m >= 0 && e > m ? h.slice(m, e) : h.slice(h.indexOf("<body"))).replace(/\?v=[0-9a-f]{8}/g, "")
   // The heading lines of a plant page are not its content: rewording them doesn't make the guide newer.
-  .replace(/<p class="eyebrow">Planting dates and growing guide<\/p>\n<h1>[^<]*<\/h1>\n|<h1 class="plant-name[^>]*>[^<]*<\/h1>\n<p class="plant-line">[^<]*<\/p>\n/g, "")
+  .replace(/<p class="eyebrow">Planting dates and growing guide<\/p>\n<h1>[^<]*<\/h1>\n<p class="lede">.*?<\/p>\n|<h1 class="plant-name[^>]*>[^<]*<\/h1>\n<p class="plant-line">[^<]*<\/p>\n<p class="lede">.*?<\/p>\n/g, "")
   .replace(/<figure class="photo-banner">[\s\S]*?<\/figure>\n?/g, "").replace(/ has-photo/g, "")
   .replace(/Town or ZIP/g, "ZIP code or town").replace(/<script>[\s\S]*?<\/script>/g, "").replace(/<details class="fold"[^>]*>|<\/details>|<\/?summary>/g, "").replace(/<h2>([^<]*)<\/h2>/g, "<h2 id>$1</h2>").replace(/<h2 id="[^"]*">/g, "<h2 id>").replace(/\n{2,}/g, "\n"); };
 // Glossary links are ignored too: adding them doesn't change what a page says.
@@ -1457,18 +1457,12 @@ function steps(c, r, g) {
   return `<ol class="steps">${out.map(s => `<li>${s}</li>`).join("")}</ol>`;
 }
 
-// Plant page intro: one town per state on each side of the Cascades (Portland, Seattle west; Spokane, Boise, Bend east).
-// Neighbors in the list with the same dates share one entry ("Portland and Seattle May 15 – Jun 12").
-// "Jun 9 – Jul 7" can break only after the dash, so a date never splits across lines ("Jul" / "7").
-const keepDates = d => d.replace(/ (?!$)/g, "\u00a0").replace(/\u00a0\u2013\u00a0/g, "\u00a0\u2013 ");
-function hubLede(c, towns, kind = "spring") {
-  const spring = p => { const w = win(rowFor(p, c.id), kind); return w ? P.fmtRange(w.start, w.end) : ""; };
-  const parts = [];
-  towns.filter(([, p]) => spring(p)).forEach(([n, p]) => {
-    const last = parts[parts.length - 1];
-    if (last && last.d === spring(p)) last.n.push(n); else parts.push({ n: [n], d: spring(p) });
-  });
-  return `${kind === "fall" ? "Plant in fall" : "Plant in the garden"}: ${parts.map(x => `${listOf(x.n)} ${keepDates(x.d)}`).join("; ")}.`;
+// Plant page intro: one short line with Portland's dates ("Around Portland: May 15 – Jun 19"). Plants with a second season
+// show both. Other cities are in the planting dates table further down; a saved town replaces this line with its own dates.
+function hubLede(c, port, fallOnly) {
+  const ds = (fallOnly ? ["fall"] : ["spring", "fall"]).map(k => win(rowFor(port, c.id), k)).filter(Boolean).map(w => P.fmtRange(w.start, w.end));
+  if (!ds.length) throw new Error(`No Portland dates for ${c.id}`);
+  return `Around Portland: ${ds.map((d, i) => `<strong>${i ? "and " : ""}${d}</strong>`).join(" ")}`;
 }
 
 // "May 15 – Jun 12 in Portland and Seattle, May 1–29 in Boise": city dates for descriptions and the FAQ answer.
@@ -1594,7 +1588,7 @@ D.crops.forEach(c => {
       body: `${crumb.html}
 <section class="hero hero-crop has-photo">${banner("crop:" + c.id, "../../")}<div>
 ${plantHead(c.id, pair.name)}
-<p class="lede">${hubLede(c, ledeTowns)}</p>
+<p class="lede">${hubLede(c, port)}</p>
 <script>try{if(/^[a-z0-9-]+$/.test(localStorage.getItem("rainline-place")||""))document.currentScript.previousElementSibling.hidden=true}catch(e){}</script>
 ${yourDates()}</div></section>
 <p class="plant-intro">${esc(pair.intro)}</p>
@@ -1630,7 +1624,7 @@ ${plantMonthLinks(c, port)}
     body: `${hb.html}
 <section class="hero hero-crop${PHOTOS["crop:" + c.id] ? " has-photo" : ""}">${banner("crop:" + c.id, "../../")}${PHOTOS["crop:" + c.id] ? "" : R.icon(c.id, "../../", 120)}<div>
 ${plantHead(c.id, c.name)}
-<p class="lede">${g.fall ? hubLede(c, ledeTowns, "fall") : hubLede(c, ledeTowns)}</p>
+<p class="lede">${hubLede(c, port, g.fall)}</p>
 <script>try{if(/^[a-z0-9-]+$/.test(localStorage.getItem("rainline-place")||""))document.currentScript.previousElementSibling.hidden=true}catch(e){}</script>
 ${yourDates()}</div></section>
 <p class="plant-intro">${esc(INTROS[c.id])}</p>

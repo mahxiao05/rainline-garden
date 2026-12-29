@@ -2986,3 +2986,4 @@ body:has(.nf-hero), body:has(.nf-hero) > main { background: var(--night); }
   .hero .plant-line { font-size: 1.2rem; }
   .hero-crop .plant-line + .lede { font-size: 1.02rem; }
 }
+.hero-crop .plant-line + .lede strong { color: #fff; white-space: nowrap; }
