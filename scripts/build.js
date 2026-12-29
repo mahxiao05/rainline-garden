@@ -309,7 +309,7 @@ ${noindex ? '<meta name="robots" content="noindex, follow">\n' : ""}${canonical 
 <meta property="og:image" content="${CONFIG.siteUrl}${image || "assets/img/og.jpg"}">
 <meta property="og:site_name" content="Rainline Garden">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0B1A15">
+<meta name="theme-color" content="#0C2219">
 <script>try{var t=localStorage.getItem("rainline-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"";if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="${base}favicon.ico?v=2" sizes="48x48">
 <link rel="icon" href="${base}assets/icon-96.png?v=2" type="image/png" sizes="96x96">
@@ -1146,7 +1146,7 @@ function cropGrid(rel, linkFor) {
 // pick(k) swaps the plant links for other drop contents (the garden planner's tick boxes).
 function categoryTiles(rel, drops, pick) {
   const drop = k => !drops ? "" : pick ? `<li class="cat-drop gp-group" id="drop-${k.id}" hidden>${pick(k)}</li>` : `<li class="cat-drop" id="drop-${k.id}" hidden><div class="cat-drop-head"><span class="cat-drop-t">${k.name}</span><a href="${rel}${WHEN_INDEX}${k.id}/">Planting order for ${lc(k.name)} &rarr;</a></div><ul class="drop-rows">${k.crops.map(id => { const c = cropById(id); return `<li><a href="${rel}${WHEN_INDEX}${id}/">${R.icon(id, rel, 32)}<span class="drop-n">${c.name}</span>${badge(G.crops[id].difficulty)}</a></li>`; }).join("")}</ul></li>`;
-  return `<ul class="cat-tiles${drops ? " cat-tiles-drop" : ""}">${D.categories.map((k, i) => `<li><a class="cat-tile" href="${rel}${WHEN_INDEX}${k.id}/"${drops ? ` data-drop="drop-${k.id}" aria-controls="drop-${k.id}"` : ""}>${PHOTOS["cat:" + k.id] ? `<img class="cat-photo" src="${rel}${photoFile("cat:" + k.id, "thumb", "webp")}" width="480" height="240" alt="${esc(PHOTOS["cat:" + k.id].alt)}" aria-hidden="true" loading="lazy" decoding="async">` : ""}<span class="cat-icons">${k.crops.slice(0, 3).map(id => R.icon(id, rel, 40)).join("")}</span> <span class="card-t">${k.name}</span> <span class="card-s${pick ? " gp-group-n" : ""}"${pick ? ` data-g="drop-${k.id}"` : ""}>${k.crops.length} plants</span></a></li>${drop(k)}`).join("")}</ul>`;
+  return `<ul class="cat-tiles${drops ? " cat-tiles-drop" : ""}">${D.categories.map((k, i) => `<li><a class="cat-tile" href="${rel}${WHEN_INDEX}${k.id}/"${drops ? ` data-drop="drop-${k.id}" aria-controls="drop-${k.id}"` : ""}>${PHOTOS["cat:" + k.id] ? `<img class="cat-photo" src="${rel}assets/img/photos/cat-${k.id}-tile.webp" width="600" height="600" alt="${esc(PHOTOS["cat:" + k.id].alt)}" aria-hidden="true" loading="lazy" decoding="async">` : ""}<span class="cat-icons">${k.crops.slice(0, 3).map(id => R.icon(id, rel, 40)).join("")}</span> <span class="card-t">${k.name}</span> <span class="card-s${pick ? " gp-group-n" : ""}"${pick ? ` data-g="drop-${k.id}"` : ""}>${k.crops.length} plants</span></a></li>${drop(k)}`).join("")}</ul>`;
 }
 
 /* Home */
@@ -2640,7 +2640,7 @@ ${pages.map(p => `  <url><loc>${CONFIG.siteUrl}${p.loc}</loc><lastmod>${p.lastmo
 `);
 /* Web app manifest: the icon phones use when someone adds the site to their home screen. */
 fs.writeFileSync(path.join(ROOT, "site.webmanifest"), JSON.stringify({
-  name: CONFIG.siteName, short_name: "Rainline", start_url: CONFIG.basePath, display: "standalone", background_color: "#FAF7F0", theme_color: "#173B2E",
+  name: CONFIG.siteName, short_name: "Rainline", start_url: CONFIG.basePath, display: "standalone", background_color: "#F1F3EC", theme_color: "#0C2219",
   icons: [{ src: "assets/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "assets/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" }]
 }, null, 2) + "\n");
 fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${CONFIG.siteUrl}sitemap.xml\n`);

@@ -3,8 +3,8 @@
   "short_name": "Rainline",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FAF7F0",
-  "theme_color": "#173B2E",
+  "background_color": "#F1F3EC",
+  "theme_color": "#0C2219",
   "icons": [
     {
       "src": "assets/icon-192.png",
