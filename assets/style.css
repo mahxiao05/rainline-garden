@@ -2975,3 +2975,14 @@ body:has(.nf-hero), body:has(.nf-hero) > main { background: var(--night); }
 .th-all{margin-bottom:2rem}
 .th-more .town-map,.th-more .prose{margin-top:14px}
 .where-list small{color:var(--muted);font-size:.88em;margin-left:4px}
+
+/* Plant pages: just the plant's name, with one line about that plant under it */
+.hero .plant-line { color: #fff; font-size: 1.3rem; font-weight: 600; line-height: 1.4; margin: .1rem 0 .6rem; max-width: 36rem; }
+.hero-crop .plant-line + .lede { font-size: 1.1rem; }
+@media (max-width: 720px) {
+  .hero-crop .plant-name { font-size: clamp(2.5rem, 13.2vw, 3.3rem); }
+  .hero-crop .plant-name-long { font-size: clamp(2.05rem, 10.6vw, 2.7rem); }
+  .hero-crop .plant-name-pair { font-size: clamp(1.8rem, 9vw, 2.3rem); }
+  .hero .plant-line { font-size: 1.2rem; }
+  .hero-crop .plant-line + .lede { font-size: 1.02rem; }
+}

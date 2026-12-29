@@ -363,7 +363,21 @@ const DATE_RE = /\d{4}-\d\d-\d\d|(?:January|February|March|April|May|June|July|A
 const ver = f => require("crypto").createHash("sha1").update(fs.readFileSync(path.join(__dirname, "../assets", f))).digest("hex").slice(0, 8);
 // Only <main> counts, so a change to the shared header, menu or footer doesn't restamp every page as updated.
 // Layout-only markup is ignored too: moving the banner photo into the page header isn't new content.
+// The plant name and its one line at the top of a plant page (scripts/hero-lines.js).
+const HERO_LINES = require("./hero-lines.js"), heroSeen = new Set();
+function plantHead(id, name) {
+  const line = HERO_LINES[id];
+  if (!line) throw new Error(`No line for ${id} in scripts/hero-lines.js`);
+  if (heroSeen.has(line)) throw new Error(`${id} repeats another plant's line in scripts/hero-lines.js`);
+  heroSeen.add(line);
+  // Long words and long names get smaller type on phones so they fit.
+  const size = name.length > 20 ? " plant-name-pair" : Math.max(...name.split(/[\s-]/).map(w => w.length)) > 10 ? " plant-name-long" : "";
+  return `<h1 class="plant-name${size}">${name.replace(/^./, x => x.toUpperCase())}</h1>
+<p class="plant-line">${line}</p>`;
+}
 const bodyOf = h => { const m = h.indexOf("<main"), e = h.lastIndexOf("</main>"); return (m >= 0 && e > m ? h.slice(m, e) : h.slice(h.indexOf("<body"))).replace(/\?v=[0-9a-f]{8}/g, "")
+  // The heading lines of a plant page are not its content: rewording them doesn't make the guide newer.
+  .replace(/<p class="eyebrow">Planting dates and growing guide<\/p>\n<h1>[^<]*<\/h1>\n|<h1 class="plant-name[^>]*>[^<]*<\/h1>\n<p class="plant-line">[^<]*<\/p>\n/g, "")
   .replace(/<figure class="photo-banner">[\s\S]*?<\/figure>\n?/g, "").replace(/ has-photo/g, "")
   .replace(/Town or ZIP/g, "ZIP code or town").replace(/<script>[\s\S]*?<\/script>/g, "").replace(/<details class="fold"[^>]*>|<\/details>|<\/?summary>/g, "").replace(/<h2>([^<]*)<\/h2>/g, "<h2 id>$1</h2>").replace(/<h2 id="[^"]*">/g, "<h2 id>").replace(/\n{2,}/g, "\n"); };
 // Glossary links are ignored too: adding them doesn't change what a page says.
@@ -380,7 +394,7 @@ const toMonthYear = s => s.replace(/(Updated|Last updated) (\d{4}-\d\d-\d\d)\./g
 const GL_LINKS = G.glossaryLinks.map(([id, re]) => [id, new RegExp(`(^|[^\\w-])(${re})(?![\\w-])`, "i")]);
 const GL_SKIP = new Set(["a", "button", "h1", "h2", "h3", "h4", "h5", "h6", "summary", "table", "nav", "script", "style", "label", "select", "textarea", "figcaption", "dt", "svg", "form", "noscript", "template", "blockquote", "aside"]);
 // Picture-calendar tiles, legends and page intros stay plain; the words get linked in the page's sentences instead.
-const GL_SKIP_CLASS = /class="[^"]*\b(hz-line|lede|plant-intro|replant|eyebrow|crumbs|count|station|owner|pc-card|pc-legend|legend|author-box|byline|th-list|th-key|th-pop|tricky-words)\b/;
+const GL_SKIP_CLASS = /class="[^"]*\b(hz-line|lede|plant-line|plant-intro|replant|eyebrow|crumbs|count|station|owner|pc-card|pc-legend|legend|author-box|byline|th-list|th-key|th-pop|tricky-words)\b/;
 const GL_TRACK = new Set(["p", "li", "dd", "ul", "ol", "div", "section"]);
 const GL_MAX = 12;
 function glossaryLinks(html, rel, file = "") {
@@ -1579,8 +1593,7 @@ D.crops.forEach(c => {
       image: photoFile("crop:" + c.id, "banner"), jsonld: [crumb.ld, faqLd(faq)],
       body: `${crumb.html}
 <section class="hero hero-crop has-photo">${banner("crop:" + c.id, "../../")}<div>
-<p class="eyebrow">Planting dates and growing guide</p>
-<h1>When to plant ${pair.name}</h1>
+${plantHead(c.id, pair.name)}
 <p class="lede">${hubLede(c, ledeTowns)}</p>
 <script>try{if(/^[a-z0-9-]+$/.test(localStorage.getItem("rainline-place")||""))document.currentScript.previousElementSibling.hidden=true}catch(e){}</script>
 ${yourDates()}</div></section>
@@ -1616,8 +1629,7 @@ ${plantMonthLinks(c, port)}
     jsonld: sci ? [hb.ld, faqLd(sci.faq)] : [hb.ld],
     body: `${hb.html}
 <section class="hero hero-crop${PHOTOS["crop:" + c.id] ? " has-photo" : ""}">${banner("crop:" + c.id, "../../")}${PHOTOS["crop:" + c.id] ? "" : R.icon(c.id, "../../", 120)}<div>
-<p class="eyebrow">Planting dates and growing guide</p>
-<h1>When to plant ${lc(c.name)}</h1>
+${plantHead(c.id, c.name)}
 <p class="lede">${g.fall ? hubLede(c, ledeTowns, "fall") : hubLede(c, ledeTowns)}</p>
 <script>try{if(/^[a-z0-9-]+$/.test(localStorage.getItem("rainline-place")||""))document.currentScript.previousElementSibling.hidden=true}catch(e){}</script>
 ${yourDates()}</div></section>
