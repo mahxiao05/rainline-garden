@@ -726,7 +726,9 @@ Object.keys(PHOTOS).forEach(key => sizesFor(key).forEach(s => formatsFor(s).forE
 D.crops.forEach(c => {
   if (!fs.existsSync(path.join(ROOT, `assets/img/crops/${c.id}.webp`))) throw new Error(`Missing icon assets/img/crops/${c.id}.webp: add a "crop:${c.id}" photo and run node scripts/fetch-photos.js (hardy-kiwi.webp is rendered from hardy-kiwi.svg, since no photo of it exists)`);
 });
-const photoFile = (key, size, ext = "jpg") => `assets/img/photos/${fileBase(key)}-${sizeTag(size)}.${ext}`;
+const photoFile = (key, size, ext = "jpg") => { const f = `img/photos/${fileBase(key)}-${sizeTag(size)}.${ext}`;
+  // The home photo keeps its file name when it is swapped, so its address carries a version: browsers fetch the new one at once.
+  return `assets/${f}${key === "hero" ? `?v=${ver(f)}` : ""}`; };
 function photo(key, rel, { big, small, cls, sizes, eager, phone }) {
   const p = PHOTOS[key];
   if (!p) return "";
