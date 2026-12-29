@@ -180,8 +180,8 @@ ${fig(1)}
       ["Skip", "Salt. It kills slugs, but it also damages your soil and plants."]
     ],
     body: ({ link, fig }) => `
-<p>You sow a row of lettuce on a mild April afternoon. A few days later, little green loops are showing all down the row. The next morning half of them are gone, and all that's left is a few stubs and a silver trail glinting across the soil. If you garden west of the Cascades, you've probably lived some version of this.</p>
-<p>The mild, damp climate that makes the Northwest so green suits slugs perfectly, and they're most active exactly when your seedlings are smallest: on cool, wet spring nights. You won't get rid of them. But once you know which slugs you're dealing with and when they breed, you can keep the damage small with surprisingly little effort.</p>
+<p>If something is clearing your lettuce seedlings overnight and leaving silver trails, it's slugs. The small gray garden slug does most of it.</p>
+<p>Our damp springs suit them, and they're busiest on cool, wet nights, right when seedlings are smallest. You won't get rid of them all. Bait at planting time and a few habits through the year will save most of your plants.</p>
 <h2>Meet the slugs (and spare the big yellow one)</h2>
 <p>Not every slug in your garden is a problem. The one doing most of the damage is usually the gray garden slug: small, often about an inch long, light gray to tan and sometimes mottled. It came from Europe, breeds fast, and eats seedlings, lettuce, strawberries and almost anything soft. Larger European slugs, some brown, black or orange, turn up in gardens too and eat plenty.</p>
 <p>The banana slug, the big yellow-green one you see on forest trails, is native to the Northwest. It mostly eats fallen leaves, fungi and rotting plant matter and is rarely the culprit in a vegetable bed. If you find one in the garden, move it to a shady corner or the compost pile and let it do its job.</p>
@@ -230,8 +230,8 @@ ${fig(1)}
     body: ({ frost, link }) => {
       const pdx = frost("portland-or");
       return `
-<p>It happens every year. A sunny, 75-degree weekend arrives in April, garden centers fill with tomato and pepper starts, and everyone plants. Then the weather turns cool and wet again, and those plants sit there for a month, yellowing, or the bean seeds simply rot.</p>
-<p>The reason is that, west of the Cascades, the soil warms up weeks after the air does. Portland's typical last frost is ${pdx.last}, but the soil a few inches down often stays cold into May. Frost dates tell you when it's safe from freezing. Soil temperature tells you when warm-season crops will actually grow.</p>
+<p>Portland's typical last frost is ${pdx.last}, but the soil a few inches down often stays cold into May. Beans sown then often rot. Tomatoes and peppers just sit there and turn yellow.</p>
+<p>That's because west of the Cascades the soil warms up weeks after the air does. The frost date tells you when plants won't freeze. For beans, tomatoes and squash, check the soil too.</p>
 <h2>Soil temperatures to wait for</h2>
 <ul>
 <li><strong>40°F and up:</strong> peas, spinach, lettuce, radishes and other cool-season crops will sprout, slowly.</li>
@@ -241,7 +241,7 @@ ${fig(1)}
 </ul>
 <h2>How much difference a few degrees makes</h2>
 <p>The numbers above aren't on-off switches. Seeds sprout faster and faster as soil warms, and the change is dramatic. In classic germination studies by the horticulturist J.F. Harrington, still reprinted in university vegetable guides, tomato seed took around six weeks to come up in 50°F soil, about two weeks at 59°F, and about a week at 68°F. Sweet corn took about three weeks at 50°F and under a week at 68°F. Lettuce, a cool-season crop, came up in about a week at 50°F and in just a few days at 60°F.</p>
-<p>A seed sitting in cold, wet soil for three weeks has three weeks for fungi, seedcorn maggots and slugs to find it. A row of beans sown into April soil often comes up patchy or not at all, and why the same seed sown two weeks later comes up in a few days.</p>
+<p>A seed sitting in cold, wet soil for three weeks has three weeks for fungi, seedcorn maggots and slugs to find it. A row of beans sown into April soil often comes up patchy or not at all, while the same seed sown a few weeks later, in warm soil, is up in days.</p>
 <h2>Why wet soil stays cold</h2>
 <p>Water takes much more energy to warm than dry soil or air does. A bed that's soaked from weeks of spring rain uses up the sun's heat warming the water in it, so it lags behind a well-drained bed next to it. This is the real reason raised beds and sandy soils are ready earlier in the Northwest, and heavy clay that holds water is ready later. Anything that helps a bed drain, from raised beds to adding compost year after year, also helps it warm.</p>
 <h2>How to measure it</h2>

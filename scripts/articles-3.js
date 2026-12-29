@@ -84,8 +84,8 @@ module.exports = [
     body: ({ D, P, link }) => {
       const tom = win(D, P, "portland-or", "tomatoes");
       return `
-<p>You've spent two months raising tomato seedlings under lights. They're green, stocky and ready. Then you carry them out on the first sunny day in May, plant them, and by evening the leaves have gone white and papery. It's one of the most disheartening moments in gardening, and it's almost always avoidable.</p>
-<p>Seedlings grown on a windowsill or under lights have lived an easy life: steady temperatures, no wind and gentle light. Even bright grow lights are far weaker than the sun. Move them straight into the garden and many will scorch, wilt or stall for weeks. Hardening off is the process of getting them used to outdoor conditions a little at a time.</p>
+<p>Give indoor seedlings 7 to 10 days to get used to the outdoors before you plant them. Skip it and the leaves can turn white and papery in one sunny afternoon.</p>
+<p>Indoors they've had steady temperatures, no wind and weak light. Even a bright grow light is far weaker than the sun. Hardening off just means adding a bit more sun, wind and cool air each day.</p>
 <h2>What can go wrong if you skip it</h2>
 <ul>
 <li><strong>Sunscald.</strong> Leaves that have never seen direct sun can turn white or papery in a single afternoon.</li>

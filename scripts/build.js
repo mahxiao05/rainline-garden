@@ -1204,7 +1204,7 @@ function townCompare(p) {
   const rank = bySeason.findIndex(x => x.frost.season <= f.season) + 1;
   const top = bySeason[0], low = bySeason[bySeason.length - 1];
   const has = /,| and /.test(p.place.city) ? "have" : "has", out = [];
-  out.push(`With ${f.season} frost-free days, ${city} ${has} the ${rank === 1 ? "longest" : rank === bySeason.length ? "shortest" : `${ordinal(rank)}-longest`} season of the ${bySeason.length} Oregon, Washington and Idaho towns we cover. ` +
+  out.push(`With ${f.season} frost-free days, ${city} ${has} the ${rank === 1 ? "longest" : rank === bySeason.length ? "shortest" : rank > bySeason.length / 2 ? `${ordinal(bySeason.length - rank + 1)}-shortest` : `${ordinal(rank)}-longest`} season of the ${bySeason.length} Oregon, Washington and Idaho towns we cover. ` +
     (rank === 1 ? `The shortest is ${esc(low.place.city)} at ${low.frost.season} days.` : rank === bySeason.length ? `The longest is ${esc(top.place.city)} at ${top.frost.season} days.` : `They run from ${low.frost.season} days in ${esc(low.place.city)} to ${top.frost.season} days in ${esc(top.place.city)}.`));
   const peers = ALL_PLANS.filter(x => x.place.area === p.place.area && x.place.slug !== p.place.slug);
   if (peers.length) {
@@ -1215,16 +1215,16 @@ function townCompare(p) {
     out.push(`The typical last frost here, ${P.fmtLong(f.spring50)}, is ${where}: ${comp}.`);
   }
   const spread = f.spring10 - f.spring50;
-  out.push(spread >= MID_SPREAD + 7 ? `Late frosts are harder to predict here than in most towns. There are ${spread} days between the typical last frost and the date it's over in 9 years out of 10, against ${MID_SPREAD} for a typical town on this site, so keep frost cover handy until ${P.fmtLong(f.spring10)}.`
-    : spread <= MID_SPREAD - 5 ? `Spring here is steadier than in most towns: the last frost is over in 9 years out of 10 just ${spread} days after the typical date, against ${MID_SPREAD} for a typical town on this site.`
-    : `The gap between the typical last frost and the date it's over in 9 years out of 10 is ${spread} days, about average for the towns on this site. Frost after the typical date still happens about half the time, so plan on covering warm crops until ${P.fmtLong(f.spring10)}.`);
+  const steady = spread >= MID_SPREAD + 7 ? `Late frosts are harder to predict here than in most towns. There are ${spread} days between the typical last frost and the date it's over in 9 years out of 10, against ${MID_SPREAD} for a typical town on this site, so keep frost cover handy until ${P.fmtLong(f.spring10)}.`
+    : spread <= MID_SPREAD - 5 ? `Spring here is steadier than in most towns: the last frost is over in 9 years out of 10 just ${spread} days after the typical date, against ${MID_SPREAD} for a typical town on this site.` : "";
+  if (steady) out.push(steady);
   const short = p.crops.filter(r => r.season === "short").map(r => lc(r.crop.name)), tight = p.crops.filter(r => r.season === "tight").map(r => lc(r.crop.name));
   out.push(short.length ? `The season is too short for ${listOf(short)} to finish from a normal planting date. Grow short-season varieties, start them indoors early, or use a cold frame or row cover to buy time.${tight.length ? ` ${listOf(tight).replace(/^./, c => c.toUpperCase())} also need most of the season.` : ""}`
     : tight.length ? `Even here, ${listOf(tight)} need nearly the whole season, so plant them on time and pick shorter-season varieties when you can.`
     : `The season is long enough for every warm crop on our list, even pumpkins and sweet potatoes, to finish from a normal planting date.`);
   const fallEnd = id => { const w = rowFor(p, id).windows.find(x => x.kind === "fall" && !x.over); return w && P.fmtLong(w.end); };
   const carrots = fallEnd("carrots"), kale = fallEnd("kale");
-  if (carrots && kale) out.push(`For a fall and winter garden, sow carrots by ${carrots} and set out kale plants by ${kale}. Fall crops here are timed to the first frost (${P.fmtLong(f.fall50)} on average) and to shortening days.`);
+  if (carrots && kale) out.push(`For a fall and winter garden, sow carrots by ${carrots} and set out kale plants by ${kale}.`);
   return phoneFold("compare", `How the season in ${city} compares`, `<div class="prose">${out.map(t => `<p>${t}</p>`).join("\n")}</div>`);
 }
 
@@ -1338,24 +1338,26 @@ function townQuestions(p) {
   const city = p.place.city, f = p.frost;
   const tom = rowFor(p, "tomatoes"), sp = win(tom, "spring");
   const peas = win(rowFor(p, "peas"), "spring");
-  const rank = ALL_PLANS.slice().sort((a, b) => b.frost.season - a.frost.season).findIndex(x => x.frost.season <= f.season) + 1;
-  const where = rank <= 10 ? "one of the longest" : rank > ALL_PLANS.length - 10 ? "one of the shortest" : rank <= ALL_PLANS.length / 2 ? "longer than most" : "shorter than most";
   const weeks = n => { const w = Math.round(n / 7); return w <= 1 ? "about a week" : `about ${w} weeks`; };
   const twice = p.crops.filter(r => r.windows.some(w => w.kind === "spring") && r.windows.some(w => w.kind === "fall"));
   const twiceEx = twice.slice(0, 3).map(r => lc(r.crop.name));
-  const afterFrost = sp.start - f.spring50;
+  const afterFrost = sp.start - f.spring50, lett = win(rowFor(p, "lettuce"), "spring") || peas;
+  const late = f.spring10 - f.spring50 >= MID_SPREAD + 7;
+  // How the last frost compares with a town people know: Portland, or Bend on Portland's own page.
+  const ref = ALL_PLANS.find(x => x.place.slug === (p.place.slug === "portland-or" ? "bend-or" : "portland-or")), dRef = f.spring50 - ref.frost.spring50;
+  const gap = Math.abs(dRef) < 11 ? "" : `, ${weeks(Math.abs(dRef))} ${dRef < 0 ? "before" : "after"} ${ref.place.city.split(" and ")[0]}'s`;
   return [
-    [`When is the last frost in ${city}?`, `${P.fmtLong(f.spring50)} in a typical year. That's the halfway date: about half of years get a frost after it. By ${P.fmtLong(f.spring10)}, frost is over in 9 years out of 10, so that's the safer date for tender plants. ` +
-      (peas.start < f.spring50 - 7 ? `Hardy crops don't need to wait for it: peas can go in from ${P.fmtLong(peas.start)}. ` : `Peas and other cool crops go in from ${P.fmtLong(peas.start)}. `) +
-      `Cold air settles in low spots, so a garden at the bottom of a slope can get frost later than the weather station does.`],
-    [`When is the first frost in ${city}?`, `Around ${P.fmtLong(f.fall50)} in a typical year, and as early as ${P.fmtLong(f.fall10)} in 1 year out of 10. That leaves about ${f.season} frost-free days, ${where} of the ${ALL_PLANS.length} towns we cover. ` +
-      `From about ${P.fmt(f.fall10)} on, watch the forecast and pick or cover tomatoes, peppers, squash and basil before a cold night. Kale, carrots and leeks can stay out, and a light frost makes kale and carrots sweeter.` +
-      (twice.length ? ` ${twice.length} plants on the calendar get a second planting for fall here, including ${listOf(twiceEx)}.` : "")],
+    [`When is the last frost in ${city}?`, `Usually around ${P.fmtLong(f.spring50)}${gap}. In 9 years out of 10 it's over by ${P.fmtLong(f.spring10)}${late ? ", a wider spread than most towns get, so keep frost cover within reach until then" : ""}. ` +
+      (peas.start < f.spring50 - 7 ? `Peas and lettuce can take a light frost, so they can go in from ${P.fmtLong(Math.min(peas.start, lett.start))}.` : `Peas go in from ${P.fmtLong(peas.start)}.`)],
+    [`When is the first frost in ${city}?`, `Usually around ${P.fmtLong(f.fall50)}, though 1 year in 10 it comes by ${P.fmtLong(f.fall10)}. ` +
+      (f.season < 130 ? `With only ${f.season} days between frosts, have row cover ready for tomatoes, squash and basil by ${P.fmt(f.fall10)}, and pick anything full size when a cold night is forecast.`
+        : f.season > 200 ? `That's ${f.season} days between frosts, enough for a second round of ${listOf(twiceEx)} in late summer. Kale and carrots can stay out after the first frost.`
+        : `That's ${f.season} days between frosts. Bring in tomatoes, peppers and basil before the first one. Kale and carrots can stay out.`)],
     [`When can I plant tomatoes in ${city}?`, `Set out tomato plants ${P.fmtRange(sp.start, sp.end)}. ` +
-      (afterFrost > 10 ? `That's ${weeks(afterFrost)} after the typical last frost, because tomatoes stop growing in cold soil. Wait until it reaches about 60°F and nights are near 50°F. ` : `Wait for soil around 60°F and nights near 50°F; tomatoes stall in cold soil. `) +
-      (tom.indoor ? `To grow your own from seed, start them indoors ${P.fmtRange(tom.indoor.start, tom.indoor.end)}, or buy young plants at planting time.` : "") +
-      (tom.cover ? ` Keep frost cover handy until about ${P.fmt(tom.coverUntil)}.` : "") +
-      (tom.season === "short" || tom.season === "tight" || f.season < 130 ? " The season is short here, so pick an early variety (under 70 days)." : "")]
+      (afterFrost > 10 ? `That's ${weeks(afterFrost)} after the last frost, because the soil here takes that long to reach about 60°F. ` : `Check that the soil is near 60°F first. `) +
+      (tom.indoor ? `From seed, start them indoors ${P.fmtRange(tom.indoor.start, tom.indoor.end)}.` : "") +
+      (tom.cover ? ` Frost is still possible until about ${P.fmt(tom.coverUntil)}, so cover them on cold nights.` : "") +
+      (tom.season === "short" || tom.season === "tight" || f.season < 130 ? ` You get ${f.season} frost-free days, so pick a tomato that ripens in under 70.` : "")]
   ];
 }
 

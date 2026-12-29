@@ -44,8 +44,8 @@
   "updated": "2026-11-08"
  },
  "hardening-off-seedlings": {
-  "hash": "46f28d4a25c7aa58",
-  "updated": "2026-11-08"
+  "hash": "f84a31b254f7c68d",
+  "updated": "2026-12-29"
  },
  "soil-ph-and-lime": {
   "hash": "3e3e72420b81cc14",
@@ -120,12 +120,12 @@
   "updated": "2026-11-25"
  },
  "slugs": {
-  "hash": "be9f94d5634b0b36",
-  "updated": "2026-11-08"
+  "hash": "d18a1c09f571c9ed",
+  "updated": "2026-12-29"
  },
  "soil-temperature": {
-  "hash": "772a01530045a19a",
-  "updated": "2026-11-09"
+  "hash": "2d8f7dbf1acd4c06",
+  "updated": "2026-12-29"
  },
  "protecting-plants-in-a-hard-freeze": {
   "hash": "611efbcead30383e",
